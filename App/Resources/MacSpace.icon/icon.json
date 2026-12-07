@@ -1,332 +1,150 @@
 {
   "features" : [
-    "refractivity",
-    "specular-location"
+    "refractivity"
   ],
   "fill" : "system-dark",
   "groups" : [
     {
+      "blend-mode" : "normal",
+      "blur-material" : null,
       "hidden" : false,
       "layers" : [
         {
+          "blend-mode" : "normal",
           "fill" : {
-            "automatic-gradient" : "srgb:0.69945,0.69945,0.69945,1.00000"
+            "solid" : "srgb:0.03137,0.45098,0.96078,1.00000"
           },
-          "glass" : false,
-          "hidden" : true,
-          "image-name" : "Interiors 2.svg",
-          "name" : "Interiors 2",
-          "position" : {
-            "scale" : 0.7,
-            "translation-in-points" : [
-              3.5103200048069993e-05,
-              0.00010377010244155827
-            ]
-          }
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "System Data 1.svg",
+          "name" : "System Data 1"
         },
         {
           "blend-mode" : "normal",
           "fill" : {
-            "automatic-gradient" : "display-p3:0.48547,0.48547,0.48547,1.00000"
+            "solid" : "srgb:0.15686,0.54902,0.98039,1.00000"
           },
-          "glass" : false,
+          "glass" : true,
           "hidden" : false,
-          "image-name" : "Circles.svg",
-          "name" : "Circles",
-          "position" : {
-            "scale" : 0.7,
-            "translation-in-points" : [
-              3.5103200048069993e-05,
-              0.00010377010244155827
-            ]
-          }
+          "image-name" : "System Data 2.svg",
+          "name" : "System Data 2"
+        },
+        {
+          "blend-mode" : "normal",
+          "fill" : {
+            "solid" : "srgb:0.14510,0.49804,0.93333,1.00000"
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "System Data 3.svg",
+          "name" : "System Data 3"
+        },
+        {
+          "blend-mode" : "normal",
+          "fill" : {
+            "solid" : "srgb:0.41961,0.70980,0.98431,1.00000"
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "System Data 4.svg",
+          "name" : "System Data 4"
         }
       ],
-      "lighting" : "combined",
+      "lighting" : "individual",
+      "name" : "System Data Squares",
       "opacity" : 1,
+      "position" : {
+        "scale" : 1.2,
+        "translation-in-points" : [
+          -25.2,
+          25.2
+        ]
+      },
       "refractivity" : {
-        "depth" : 0.4475,
+        "depth" : 0.0228515625,
         "enabled" : true,
-        "strength" : 0.198984375
+        "strength" : 0.488984375
       },
       "shadow" : {
-        "kind" : "layer-color",
+        "kind" : "neutral",
         "opacity" : 0.5
       },
-      "specular" : "inside",
+      "specular" : true,
       "translucency" : {
-        "enabled" : true,
-        "value" : 1
+        "enabled" : false,
+        "value" : 0
       }
     },
     {
       "blur-material" : null,
-      "hidden" : true,
+      "hidden" : false,
       "layers" : [
         {
           "blend-mode" : "normal",
           "fill" : {
-            "solid" : "srgb:0.76903,0.76903,0.76903,1.00000"
+            "solid" : "srgb:0.71373,0.14510,0.54902,1.00000"
           },
           "glass" : true,
           "hidden" : false,
-          "image-name" : "09.svg",
-          "name" : "09",
-          "position" : {
-            "scale" : 0.7,
-            "translation-in-points" : [
-              3.5103200048069993e-05,
-              0.00010377010244155827
-            ]
-          }
+          "image-name" : "Storage.svg",
+          "name" : "Storage"
         },
         {
           "blend-mode" : "normal",
           "fill" : {
-            "solid" : "srgb:0.76903,0.76903,0.76903,1.00000"
+            "solid" : "srgb:0.45098,0.27059,0.98039,1.00000"
           },
           "glass" : true,
           "hidden" : false,
-          "image-name" : "07.svg",
-          "name" : "07",
-          "position" : {
-            "scale" : 0.7,
-            "translation-in-points" : [
-              3.5103200048069993e-05,
-              0.00010377010244155827
-            ]
-          }
+          "image-name" : "Other System Files.svg",
+          "name" : "Other System Files"
         },
         {
           "blend-mode" : "normal",
           "fill" : {
-            "solid" : "srgb:0.76903,0.76903,0.76903,1.00000"
+            "solid" : "srgb:0.01961,0.84314,0.61961,1.00000"
           },
           "glass" : true,
           "hidden" : false,
-          "image-name" : "03.svg",
-          "name" : "03",
-          "position" : {
-            "scale" : 0.7,
-            "translation-in-points" : [
-              3.5103200048069993e-05,
-              0.00010377010244155827
-            ]
-          }
+          "image-name" : "Debloat.svg",
+          "name" : "Debloat"
+        },
+        {
+          "blend-mode" : "normal",
+          "fill" : {
+            "solid" : "srgb:0.27843,0.67451,0.98431,1.00000"
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "Settings.svg",
+          "name" : "Settings"
+        },
+        {
+          "blend-mode" : "normal",
+          "fill" : {
+            "solid" : "srgb:0.02353,0.29020,0.67059,1.00000"
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "System Data Panel.svg",
+          "name" : "System Data Panel"
         }
       ],
-      "lighting" : "combined",
+      "name" : "Dashboard",
       "opacity" : 1,
-      "position" : {
-        "scale" : 1,
-        "translation-in-points" : [
-          0,
-          0
-        ]
-      },
       "refractivity" : {
-        "depth" : 0.5078515625,
-        "enabled" : true,
-        "strength" : 0.076796875
+        "depth" : 0,
+        "enabled" : false,
+        "strength" : 0.5
       },
       "shadow" : {
-        "kind" : "layer-color",
+        "kind" : "neutral",
         "opacity" : 0.5
       },
-      "specular" : false,
+      "specular" : true,
       "translucency" : {
-        "enabled" : true,
-        "value" : 0.3
-      }
-    },
-    {
-      "blur-material" : null,
-      "hidden" : true,
-      "layers" : [
-        {
-          "blend-mode" : "normal",
-          "fill" : {
-            "solid" : "display-p3:0.26959,0.48043,0.68095,1.00000"
-          },
-          "glass" : true,
-          "hidden" : false,
-          "image-name" : "08.svg",
-          "name" : "08",
-          "position" : {
-            "scale" : 0.7,
-            "translation-in-points" : [
-              3.5103200048069993e-05,
-              0.00010377010244155827
-            ]
-          }
-        },
-        {
-          "blend-mode" : "normal",
-          "fill" : {
-            "solid" : "display-p3:0.26959,0.48043,0.68095,1.00000"
-          },
-          "glass" : true,
-          "hidden" : false,
-          "image-name" : "06.svg",
-          "name" : "06",
-          "position" : {
-            "scale" : 0.7,
-            "translation-in-points" : [
-              3.5103200048069993e-05,
-              0.00010377010244155827
-            ]
-          }
-        },
-        {
-          "blend-mode" : "normal",
-          "fill" : {
-            "solid" : "display-p3:0.26959,0.48043,0.68095,1.00000"
-          },
-          "glass" : true,
-          "hidden" : false,
-          "image-name" : "01.svg",
-          "name" : "01",
-          "position" : {
-            "scale" : 0.7,
-            "translation-in-points" : [
-              3.5103200048069993e-05,
-              0.00010377010244155827
-            ]
-          }
-        }
-      ],
-      "lighting" : "combined",
-      "name" : "Group",
-      "opacity" : 1,
-      "position" : {
-        "scale" : 1,
-        "translation-in-points" : [
-          0,
-          0
-        ]
-      },
-      "refractivity" : {
-        "depth" : 0.5078515625,
-        "enabled" : true,
-        "strength" : 0.076796875
-      },
-      "shadow" : {
-        "kind" : "layer-color",
-        "opacity" : 0.5
-      },
-      "specular" : false,
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.3
-      }
-    },
-    {
-      "blur-material" : null,
-      "hidden" : true,
-      "layers" : [
-        {
-          "blend-mode" : "normal",
-          "fill" : {
-            "solid" : "srgb:0.37056,0.37056,0.37056,1.00000"
-          },
-          "glass" : true,
-          "hidden" : false,
-          "image-name" : "05.svg",
-          "name" : "05",
-          "position" : {
-            "scale" : 0.7,
-            "translation-in-points" : [
-              3.5103200048069993e-05,
-              0.00010377010244155827
-            ]
-          }
-        }
-      ],
-      "lighting" : "combined",
-      "opacity" : 1,
-      "position" : {
-        "scale" : 1,
-        "translation-in-points" : [
-          0,
-          0
-        ]
-      },
-      "refractivity" : {
-        "depth" : 0.5078515625,
-        "enabled" : true,
-        "strength" : 0.076796875
-      },
-      "shadow" : {
-        "kind" : "layer-color",
-        "opacity" : 0.5
-      },
-      "specular" : false,
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.3
-      }
-    },
-    {
-      "blur-material" : null,
-      "hidden" : true,
-      "layers" : [
-        {
-          "blend-mode" : "normal",
-          "fill" : {
-            "solid" : "srgb:0.57046,0.57047,0.57046,1.00000"
-          },
-          "glass" : true,
-          "hidden" : false,
-          "image-name" : "04.svg",
-          "name" : "04",
-          "position" : {
-            "scale" : 0.7,
-            "translation-in-points" : [
-              3.5103200048069993e-05,
-              0.00010377010244155827
-            ]
-          }
-        },
-        {
-          "blend-mode" : "normal",
-          "fill" : {
-            "solid" : "srgb:0.57046,0.57047,0.57046,1.00000"
-          },
-          "glass" : true,
-          "hidden" : false,
-          "image-name" : "02.svg",
-          "name" : "02",
-          "position" : {
-            "scale" : 0.7,
-            "translation-in-points" : [
-              3.5103200048069993e-05,
-              0.00010377010244155827
-            ]
-          }
-        }
-      ],
-      "lighting" : "combined",
-      "opacity" : 1,
-      "position" : {
-        "scale" : 1,
-        "translation-in-points" : [
-          0,
-          0
-        ]
-      },
-      "refractivity" : {
-        "depth" : 0.5078515625,
-        "enabled" : true,
-        "strength" : 0.076796875
-      },
-      "shadow" : {
-        "kind" : "layer-color",
-        "opacity" : 0.5
-      },
-      "specular" : false,
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.3
+        "enabled" : false,
+        "value" : 0
       }
     }
   ],
