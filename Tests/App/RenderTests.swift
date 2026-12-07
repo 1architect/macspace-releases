@@ -177,26 +177,50 @@ final class RenderTests: XCTestCase {
 }
 
 final class MenuBarIconTests: XCTestCase {
-    /// The circles breathe as a loading chart's elements do: the same wave, running through them one after another.
-    func testTheCirclesBreatheAsTheChartsDoWhileTheyLoad() {
-        XCTAssertEqual(MenuBarIcon.visibility(rank: 0, at: nil), 1, "the full grid at rest")
+    func testDashboardTilesUseEvenGuttersAndLargerInnerSquares() throws {
+        let tiles = MenuBarIcon.tiles
+        let topLeft = try XCTUnwrap(tiles.first)
+        let bottomY = try XCTUnwrap(tiles.map(\.minY).max())
+        let bottom = tiles.filter { $0.minY == bottomY }.sorted { $0.minX < $1.minX }
+        XCTAssertEqual(bottom.map(\.width), [topLeft.width, topLeft.width, topLeft.width])
+        let bottomGutters = zip(bottom, bottom.dropFirst()).map { left, right in right.minX - left.maxX }
+        XCTAssertEqual(bottomGutters, [0.875, 0.875])
+        XCTAssertEqual(bottomY - topLeft.maxY, 0.875)
+
+        let inner = tiles.filter { $0.minX > topLeft.maxX && $0.maxY <= topLeft.maxY }
+        XCTAssertEqual(inner.count, 4)
+        XCTAssertTrue(inner.allSatisfy { $0.size == NSSize(width: 4.5, height: 4.5) })
+        let bounds = inner.reduce(CGRect.null) { $0.union($1) }
+        let panelLeft = try XCTUnwrap(bottom.dropFirst().first).minX
+        let panelRight = try XCTUnwrap(bottom.last).maxX
+        XCTAssertEqual(bounds.midX, (panelLeft + panelRight) / 2)
+        XCTAssertEqual(bounds.midY, topLeft.midY)
+    }
+
+    /// The tiles breathe as a loading chart's elements do, with the same wave running through them in order.
+    func testTheTilesBreatheAsTheChartsDoWhileTheyLoad() {
+        XCTAssertEqual(MenuBarIcon.tiles.count, 8)
         let date = Date(timeIntervalSinceReferenceDate: 1000)
-        for rank in 0..<9 {
-            XCTAssertEqual(MenuBarIcon.visibility(rank: rank, at: date), LoadingWave.opacity(date, index: rank, count: 9, loading: true, reduceMotion: false))
+        for rank in MenuBarIcon.tiles.indices {
+            XCTAssertEqual(MenuBarIcon.visibility(rank: rank, at: nil), 1, "every tile is visible at rest")
+            XCTAssertEqual(MenuBarIcon.visibility(rank: rank, at: date), LoadingWave.opacity(date, index: rank, count: 8, loading: true, reduceMotion: false))
         }
         XCTAssertNotEqual(MenuBarIcon.visibility(rank: 0, at: date), MenuBarIcon.visibility(rank: 4, at: date), "a wave, not all at once")
-        XCTAssertEqual(Set(MenuBarIcon.order), Set(0..<9))
+        let resting = MenuBarIcon.image(at: nil)
+        XCTAssertTrue(resting.isTemplate)
+        XCTAssertEqual(resting.size, NSSize(width: 18, height: 18))
     }
 
     /// Writes the animation as a strip to MACSPACE_SNAPSHOT_DIR/menubar-icon.png, to look at it.
     func testRendersTheAnimationStrip() throws {
         guard let directory = ProcessInfo.processInfo.environment["MACSPACE_SNAPSHOT_DIR"] else { throw XCTSkip("no snapshot folder") }
         let frames = 16, cell: CGFloat = 72
-        let strip = NSImage(size: NSSize(width: cell * CGFloat(frames), height: cell))
+        let strip = NSImage(size: NSSize(width: cell * CGFloat(frames + 1), height: cell))
         strip.lockFocus()
         NSColor.white.setFill(); NSRect(origin: .zero, size: strip.size).fill()
+        MenuBarIcon.image(at: nil).draw(in: NSRect(x: 4, y: 4, width: cell - 8, height: cell - 8))
         for index in 0..<frames {
-            MenuBarIcon.image(at: Date(timeIntervalSinceReferenceDate: LoadingWave.period * Double(index) / Double(frames))).draw(in: NSRect(x: CGFloat(index) * cell + 4, y: 4, width: cell - 8, height: cell - 8))
+            MenuBarIcon.image(at: Date(timeIntervalSinceReferenceDate: LoadingWave.period * Double(index) / Double(frames))).draw(in: NSRect(x: CGFloat(index + 1) * cell + 4, y: 4, width: cell - 8, height: cell - 8))
         }
         strip.unlockFocus()
         let data = try XCTUnwrap(NSBitmapImageRep(data: try XCTUnwrap(strip.tiffRepresentation))?.representation(using: .png, properties: [:]))

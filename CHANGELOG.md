@@ -7,6 +7,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Changed
+
+- The Dock and menu bar icons use the same tile layout as the MacSpace dashboard.
+
 ## [1.1.5] - 2026-10-21
 
 ### Changed
