@@ -34,6 +34,7 @@ MacSpaceはディスクを計測し、いくつかのシステム設定を読み
 | Apple Intelligenceの監視（オンにした場合のみ）：最後に確認した状態と変更のログ | `~/Library/Application Support/MacSpace/ai-watch-state.json`と`~/Library/Logs/MacSpace/ai-watch.jsonl` |
 | macOSのサブスクリプションデータベースのバックアップ（削除済みアカウントに残ったApple Intelligenceのサブスクリプションを削除した場合のみ） | `/Library/Application Support/MacSpace/backups/` |
 | アップデートのダウンロード | Sparkleのキャッシュフォルダ、`~/Library/Caches/com.macspace.app/` |
+| ユーザーデータのファイル名、場所、サイズ | ページを開いている間だけメモリに保持 |
 
 これらはすべて、いつでも削除できます。コマンドは[README.md](README.md#アンインストール)に
 載っています。これらのファイルを削除すると、MacSpaceは履歴と設定を忘れます。Debloatのスイッチがオフの
@@ -56,7 +57,7 @@ MacSpaceは、その役目を果たすために、Mac上の次のものを読み
 - **いくつかのシステムファイル：** Apple Intelligenceの利用資格ファイル、macOSのアセットのサブスクリプション
   データベース、インストール済みの構成プロファイルの一覧、Apple Accountのデータベース（Siriの
   iCloud同期がオンかどうかを知るための読み取り専用）。
-- **このMacのユーザアカウントの名前。** どのアカウントがApple Intelligenceをオンに保っているかを示すためです。
+- **ローカルアカウントの名前とホームフォルダ。** ユーザーデータのマップを作成し、どのアカウントがApple Intelligenceをオンに保っているかを示すためです。
 - **macOSの状態：** バージョンとビルド、システム整合性保護がオンかどうか、Macがデバイス管理に登録されて
   いるかどうか、実行中のプロセスの名前（Debloatのスイッチが反映されたかの確認用）、macOS自身の解析に関する
   判断を記録したシステムログの数行（解析のスイッチが機能したかの確認用）。

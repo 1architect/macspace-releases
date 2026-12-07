@@ -31,6 +31,7 @@ MacSpace 会测量你的磁盘，读取少量系统设置，并在你自己的�
 | Apple 智能监视（仅当你开启时）：它看到的最近状态，以及更改日志 | `~/Library/Application Support/MacSpace/ai-watch-state.json` 和 `~/Library/Logs/MacSpace/ai-watch.jsonl` |
 | macOS 订阅数据库的备份，仅当你移除已删除账户遗留的 Apple 智能订阅时 | `/Library/Application Support/MacSpace/backups/` |
 | 更新下载 | Sparkle 的缓存文件夹 `~/Library/Caches/com.macspace.app/` |
+| 用户数据中的文件名、位置和大小 | 页面打开期间保留于内存中 |
 
 你可以随时删除这些全部内容。[README.md](README.md#卸载)列出了相关命令。删除这些文件会让
 MacSpace 忘记它的历史和设置。如果你在 Debloat 开关处于关闭状态时删除了 Debloat 日志，MacSpace 将无法再恢复它
@@ -49,7 +50,7 @@ MacSpace 为完成工作而读取你 Mac 上的这些内容。它不会把其中
   Homebrew 的自动更新和分析均已关闭，并且仅在 Homebrew 已有软件包列表时运行，所以 Homebrew 不会联网。
 - **少数系统文件：** Apple 智能资格文件、macOS 的资源订阅数据库、已安装配置描述文件的列表，以及 Apple 账户
   数据库（只读，用于了解 Siri 的 iCloud 同步是否开启）。
-- **这台 Mac 上用户账户的名称**，用于说明哪个账户让 Apple 智能保持开启。
+- **本地账户的名称和个人文件夹**，用于绘制用户数据地图，并说明哪个账户让 Apple 智能保持开启。
 - **macOS 的状态：** 它的版本和构建版本、系统完整性保护是否开启、这台 Mac 是否已注册设备管理、正在运行的进程名称
   （用于检查某个 Debloat 开关是否生效），以及系统日志中记录 macOS 自身分析决定的几行（用于检查分析开关是否生效）。
 

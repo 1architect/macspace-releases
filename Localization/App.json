@@ -1,4 +1,121 @@
 {
+ "User Data": [
+  "Dados do usuário",
+  "Données utilisateur",
+  "Datos de usuario",
+  "Benutzerdaten",
+  "用户数据",
+  "ユーザーデータ",
+  "사용자 데이터"
+ ],
+ "user data": [
+  "dados do usuário",
+  "données utilisateur",
+  "datos de usuario",
+  "Benutzerdaten",
+  "用户数据",
+  "ユーザーデータ",
+  "사용자 데이터"
+ ],
+ "explore files": [
+  "explorar arquivos",
+  "explorer les fichiers",
+  "explorar archivos",
+  "Dateien erkunden",
+  "浏览文件",
+  "ファイルを見る",
+  "파일 탐색"
+ ],
+ "Shared": [
+  "Compartilhado",
+  "Partagé",
+  "Compartido",
+  "Geteilt",
+  "共享",
+  "共有",
+  "공유"
+ ],
+ "Partial": [
+  "Parcial",
+  "Partiel",
+  "Parcial",
+  "Unvollständig",
+  "不完整",
+  "一部",
+  "일부"
+ ],
+ "Allow Full Disk Access to map user files.": [
+  "Permita Acesso Total ao Disco para mapear arquivos de usuários.",
+  "Autorisez l’accès complet au disque pour cartographier les fichiers des utilisateurs.",
+  "Permite el acceso total al disco para mapear los archivos de usuario.",
+  "Erlaube den Festplattenvollzugriff, um Benutzerdateien anzuzeigen.",
+  "允许完全磁盘访问以查看用户文件分布。",
+  "ユーザファイルを表示するには、フルディスクアクセスを許可してください。",
+  "사용자 파일을 표시하려면 전체 디스크 접근을 허용하세요."
+ ],
+ "Reading user files": [
+  "Lendo arquivos de usuários",
+  "Lecture des fichiers des utilisateurs",
+  "Leyendo archivos de usuario",
+  "Benutzerdateien werden gelesen",
+  "正在读取用户文件",
+  "ユーザファイルを読み込み中",
+  "사용자 파일 읽는 중"
+ ],
+ "Could not read the users on this Mac.": [
+  "Não foi possível ler os usuários deste Mac.",
+  "Impossible de lire les utilisateurs de ce Mac.",
+  "No se pudieron leer los usuarios de este Mac.",
+  "Die Benutzer dieses Mac konnten nicht gelesen werden.",
+  "无法读取此 Mac 上的用户。",
+  "このMacのユーザを読み込めませんでした。",
+  "이 Mac의 사용자를 읽을 수 없습니다."
+ ],
+ "Try again": [
+  "Tentar novamente",
+  "Réessayer",
+  "Intentar de nuevo",
+  "Erneut versuchen",
+  "重试",
+  "再試行",
+  "다시 시도"
+ ],
+ "Some folders could not be read or are only in the cloud. Sizes are incomplete.": [
+  "Algumas pastas não puderam ser lidas ou estão apenas na nuvem. Os tamanhos estão incompletos.",
+  "Certains dossiers sont illisibles ou uniquement dans le cloud. Les tailles sont incomplètes.",
+  "Algunas carpetas no se pudieron leer o solo están en la nube. Los tamaños están incompletos.",
+  "Einige Ordner konnten nicht gelesen werden oder liegen nur in der Cloud. Die Größen sind unvollständig.",
+  "部分文件夹无法读取或仅位于云端。大小不完整。",
+  "読み取れないフォルダやクラウド上にのみあるフォルダがあります。サイズは不完全です。",
+  "일부 폴더를 읽을 수 없거나 클라우드에만 있습니다. 크기가 완전하지 않습니다."
+ ],
+ "Sizes include shared and purgeable space, so totals may exceed disk use.": [
+  "Os tamanhos incluem espaço compartilhado e liberável, por isso os totais podem superar o uso do disco.",
+  "Les tailles incluent l’espace partagé et purgeable ; les totaux peuvent donc dépasser l’espace utilisé sur le disque.",
+  "Los tamaños incluyen espacio compartido y depurable, por lo que los totales pueden superar el uso del disco.",
+  "Die Größen enthalten gemeinsamen und löschbaren Speicher. Die Summe kann deshalb die Festplattenbelegung übersteigen.",
+  "大小包含共享空间和可清除空间，因此总计可能超过磁盘使用量。",
+  "サイズには共有領域と削除可能な領域が含まれるため、合計がディスク使用量を超えることがあります。",
+  "크기에 공유 공간과 지울 수 있는 공간이 포함되므로 합계가 디스크 사용량을 초과할 수 있습니다."
+ ],
+ "No readable files found.": [
+  "Nenhum arquivo legível encontrado.",
+  "Aucun fichier lisible trouvé.",
+  "No se encontraron archivos legibles.",
+  "Keine lesbaren Dateien gefunden.",
+  "未找到可读取的文件。",
+  "読み取り可能なファイルが見つかりませんでした。",
+  "읽을 수 있는 파일이 없습니다."
+ ],
+ "Other files": [
+  "Outros arquivos",
+  "Autres fichiers",
+  "Otros archivos",
+  "Weitere Dateien",
+  "其他文件",
+  "その他のファイル",
+  "기타 파일"
+ ],
  "Restart required": [
   "Reinicialização necessária",
   "Redémarrage nécessaire",

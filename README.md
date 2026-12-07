@@ -35,7 +35,7 @@ macOS lets you control. It is free and open source, and it **collects no data ab
 
 ## What it does
 
-MacSpace has four modules. You can switch them on or off in Settings.
+MacSpace has four modules. You can switch them on or off in Settings. The **User Data** tile maps local user folders separately.
 
 **System Data.** System Data is the part of the disk that System Settings does not explain.
 MacSpace works it out the way System Settings does (used space, less macOS and every other
@@ -50,6 +50,12 @@ installed cleaner to handle app caches instead of MacSpace in the app settings.
 <p align="center">
   <img src="Docs/Screenshots/en/SystemData.png" alt="The System Data page: a chart of what fills System Data, the Free now list and the Free button with its size" width="720">
 </p>
+
+**User Data.** Map storage in each local account and the Shared folder. The map updates as the scan
+reads more files, and each block's area follows its measured size. Select a block or a row to open its
+file map. Sizes include shared and purgeable space, so totals can exceed disk use and overlap with
+other sections. Folders macOS does not allow MacSpace to read and cloud-only folders make a scan
+incomplete. File names and sizes stay on this Mac; files are not opened or deleted.
 
 **Siri & Apple Intelligence.** Switched off, MacSpace sets Siri to a language other than your
 Mac's. That is how macOS decides that Apple Intelligence is unavailable. MacSpace then deletes the
@@ -212,8 +218,11 @@ See [Security](SECURITY.md) for more info.
 - Only from the **Homebrew** row: Homebrew's own `brew cleanup`, run as you, without uninstalling
   formulae, updating or sending Homebrew's analytics.
 
-**Untouched items.** MacSpace only measures how much space your documents, Photos, Mail and Messages take. It lists large items such as unfinished downloads, macOS restore images and virtual machines. It
-leaves other apps' data alone and says how to clean it from inside the app. **It does not read or delete your personal files. It does not turn off System Integrity Protection and does not change the sealed system volume.**
+**Untouched items.** MacSpace measures how much space your documents, Photos, Mail and Messages take.
+User Data scans file names, locations and sizes to map user folders; it does not read their contents or
+delete them. It lists large items such as unfinished downloads, macOS restore images and virtual
+machines. It leaves other apps' data alone and says how to clean it from inside the app. **It does not
+turn off System Integrity Protection and does not change the sealed system volume.**
 
 **Permissions during use.** Every button that deletes more than one app's caches asks for confirmation.
 **Free** on the document version history, the system log, the Trash and Time Machine's snapshots
@@ -233,12 +242,12 @@ How macOS behaves, with measurements, is in [Docs/Research.md](Docs/Research.md)
 
 ## Privacy
 
-MacSpace has no analytics, no telemetry, no crash reporting and no account. What it measures,
-your cleanup history and your settings stay on your Mac, under
-`~/Library/Application Support/MacSpace/`. The network is used for one thing: updates. MacSpace
-reads a small update feed on GitHub and, if you accept an update, downloads it from GitHub. It
-sends no system profile and no identifier. Every file it writes, and everything it reads, is in
-the [Privacy Policy](PRIVACY.md) and the [Security Policy](SECURITY.md).
+MacSpace has no analytics, no telemetry, no crash reporting and no account. What it measures stays on
+your Mac. Your cleanup history and settings live under `~/Library/Application Support/MacSpace/`. User
+Data file maps stay in memory while the page is open. The network is used for one thing: updates.
+MacSpace reads a small update feed on GitHub and, if you accept an update, downloads it from GitHub. It
+sends no system profile and no identifier. Every file it writes, and everything it reads, is in the
+[Privacy Policy](PRIVACY.md) and the [Security Policy](SECURITY.md).
 
 ---
 

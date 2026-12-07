@@ -33,6 +33,7 @@ MacSpace는 디스크를 측정하고, 몇 가지 시스템 설정을 읽고, �
 | Apple Intelligence 감시(켠 경우에만): 마지막으로 확인한 상태와 변경 로그 | `~/Library/Application Support/MacSpace/ai-watch-state.json` 및 `~/Library/Logs/MacSpace/ai-watch.jsonl` |
 | macOS 구독 데이터베이스 백업(삭제된 계정에 남은 Apple Intelligence 구독을 제거한 경우에만) | `/Library/Application Support/MacSpace/backups/` |
 | 업데이트 다운로드 | Sparkle의 캐시 폴더, `~/Library/Caches/com.macspace.app/` |
+| 사용자 데이터에 표시되는 파일 이름, 위치, 크기 | 페이지가 열려 있는 동안 메모리에 보관 |
 
 이 모든 것은 언제든지 삭제할 수 있습니다. 명령은 [README.md](README.md#제거)에 있습니다. 이 파일을
 삭제하면 MacSpace는 기록과 설정을 잊습니다. Debloat 스위치가 꺼져 있는 동안 Debloat 저널을 삭제하면
@@ -54,7 +55,7 @@ MacSpace는 자신의 역할을 하기 위해 Mac에서 다음을 읽습니다. 
   Homebrew가 온라인에 접속하지 않습니다.
 - **몇 가지 시스템 파일:** Apple Intelligence 사용 자격 파일, macOS의 에셋 구독 데이터베이스, 설치된 구성
   프로파일 목록, Apple 계정 데이터베이스(Siri의 iCloud 동기화가 켜져 있는지 알기 위한 읽기 전용).
-- **이 Mac의 사용자 계정 이름.** 어느 계정이 Apple Intelligence를 켜 두고 있는지 알려 주기 위해서입니다.
+- **로컬 계정의 이름과 홈 폴더.** 사용자 데이터 지도를 만들고 어느 계정이 Apple Intelligence를 켜 두고 있는지 알려 주기 위해서입니다.
 - **macOS의 상태:** 버전과 빌드, 시스템 무결성 보호가 켜져 있는지, Mac이 기기 관리에 등록되어 있는지,
   실행 중인 프로세스의 이름(Debloat 스위치가 적용되었는지 확인하기 위한 것), macOS 자체의 분석 결정을
   기록한 시스템 로그의 몇 줄(분석 스위치가 작동했는지 확인하기 위한 것).

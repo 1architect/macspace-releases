@@ -54,6 +54,13 @@ place de MacSpace.
   <img src="../../../Docs/Screenshots/fr/SystemData.png" alt="La page Données système : un graphique de ce qui remplit Données système, la liste À libérer et le bouton Libérer avec sa taille" width="720">
 </p>
 
+**Données utilisateur.** La tuile affiche l’espace occupé par les dossiers de départ des comptes locaux
+et le dossier Partagé. La carte se met à jour pendant l’analyse et la surface de chaque bloc correspond
+à la taille mesurée. Sélectionnez un bloc ou une ligne pour afficher les fichiers et sous-dossiers. Les
+tailles incluent l’espace partagé et purgeable. Les totaux peuvent donc recouper d’autres catégories ou
+dépasser l’espace utilisé. La présence de dossiers illisibles ou uniquement dans le cloud rend
+l’analyse incomplète.
+
 **Siri et Apple Intelligence.** Désactivé, MacSpace règle Siri sur une autre langue que celle de
 votre Mac. C’est ainsi que macOS décide qu’Apple Intelligence n’est pas disponible. MacSpace
 supprime ensuite les modèles que macOS garde sur le disque, ce qui peut représenter environ 12 Go.
@@ -223,12 +230,12 @@ n’accepte que les clients signés par la même équipe de développement que M
 - Seulement depuis la ligne **Homebrew** : le `brew cleanup` de Homebrew, lancé en votre nom, sans
   désinstaller de formules, mettre à jour ni envoyer les statistiques de Homebrew.
 
-**Éléments qu’il ne touche pas.** MacSpace mesure seulement l’espace qu’occupent vos documents,
-Photos, Mail et Messages. Il liste les éléments volumineux, comme les téléchargements inachevés,
-les images de restauration de macOS et les machines virtuelles. Il laisse les données des autres
-apps tranquilles et dit comment les nettoyer depuis l’app elle-même. **Il ne lit ni ne supprime vos
-fichiers personnels. Il ne désactive pas la protection de l’intégrité du système et ne modifie pas
-le volume système scellé.**
+**Éléments qu’il ne touche pas.** MacSpace mesure seulement l’espace qu’occupent vos documents, Photos,
+Mail et Messages. Il liste les éléments volumineux, comme les téléchargements inachevés, les images de
+restauration de macOS et les machines virtuelles. Il laisse les données des autres apps tranquilles et
+dit comment les nettoyer depuis l’app elle-même. Données utilisateur relève le nom, l’emplacement et la
+taille des fichiers. MacSpace ne lit pas le contenu des fichiers et ne les supprime pas. **Il ne
+désactive pas la protection de l’intégrité du système et ne modifie pas le volume système scellé.**
 
 **Autorisations pendant l’utilisation.** Tout bouton qui supprime les caches de plus d’une app
 demande confirmation. **Libérer** sur l’historique des versions de documents, le journal système,
@@ -247,13 +254,13 @@ sauvegardes supprimés ne reviennent pas.
 
 ## Confidentialité
 
-MacSpace n’a ni analyse d’usage, ni télémétrie, ni rapport de plantage, ni compte. Ce qu’il
-mesure, votre historique de nettoyage et vos réglages restent sur votre Mac, dans
-`~/Library/Application Support/MacSpace/`. Le réseau ne sert qu’à une chose : les mises à jour.
-MacSpace lit un petit flux de mises à jour sur GitHub et, si vous acceptez une mise à jour, la
-télécharge depuis GitHub. Il n’envoie ni profil système ni identifiant. Chaque fichier qu’il écrit,
-et tout ce qu’il lit, figure dans la [Politique de confidentialité](PRIVACY.md) et la
-[Politique de sécurité](SECURITY.md).
+MacSpace n’a ni analyse d’usage, ni télémétrie, ni rapport de plantage, ni compte. Les mesures restent
+sur votre Mac. L’historique de nettoyage et les réglages sont conservés dans `~/Library/Application
+Support/MacSpace/`. Les cartes de Données utilisateur restent en mémoire tant que la page est ouverte.
+Le réseau ne sert qu’à une chose : les mises à jour. MacSpace lit un petit flux de mises à jour sur
+GitHub et, si vous acceptez une mise à jour, la télécharge depuis GitHub. Il n’envoie ni profil système
+ni identifiant. Chaque fichier qu’il écrit, et tout ce qu’il lit, figure dans la [Politique de
+confidentialité](PRIVACY.md) et la [Politique de sécurité](SECURITY.md).
 
 ---
 

@@ -53,6 +53,13 @@ lugar do MacSpace.
   <img src="../../../Docs/Screenshots/pt-BR/SystemData.png" alt="A página Dados do Sistema: um gráfico do que ocupa Dados do Sistema, a lista Liberar agora e o botão Liberar com o tamanho" width="720">
 </p>
 
+**Dados do usuário.** O bloco mostra o espaço ocupado pelas pastas pessoais das contas locais e pela
+pasta Compartilhado. O mapa é atualizado durante a leitura e a área de cada bloco corresponde ao
+tamanho medido. Selecione um bloco ou uma linha para ver os arquivos e as subpastas. Os tamanhos
+incluem espaço compartilhado e espaço que pode ser liberado, então podem se sobrepor a outras
+categorias ou ultrapassar o espaço usado. Pastas que não podem ser lidas ou que só existem na nuvem
+deixam a leitura incompleta.
+
 **Siri e Apple Intelligence.** Desativado, o MacSpace define a Siri para um idioma diferente do do
 seu Mac. É assim que o macOS decide que o Apple Intelligence não está disponível. Depois o MacSpace
 apaga os modelos que o macOS mantém no disco, o que pode chegar a cerca de 12 GB. Ative-o de novo e
@@ -219,11 +226,12 @@ só aceita clientes assinados pela mesma equipe de desenvolvimento do MacSpace. 
 - Somente pela linha **Homebrew**: o `brew cleanup` do próprio Homebrew, rodado como você, sem
   desinstalar fórmulas, atualizar ou enviar as estatísticas do Homebrew.
 
-**Itens que ele não toca.** O MacSpace só mede quanto espaço ocupam os seus documentos, o Fotos, o
-Mail e o Mensagens. Ele lista itens grandes, como downloads incompletos, imagens de restauração do
-macOS e máquinas virtuais. Ele não mexe nos dados de outros apps e diz como limpá-los de dentro do
-próprio app. **Ele não lê nem apaga os seus arquivos pessoais. Ele não desativa a Proteção de
-Integridade do Sistema e não altera o volume do sistema selado.**
+**Itens que ele não toca.** O MacSpace só mede quanto espaço ocupam os seus documentos, o Fotos, o Mail
+e o Mensagens. Ele lista itens grandes, como downloads incompletos, imagens de restauração do macOS e
+máquinas virtuais. Ele não mexe nos dados de outros apps e diz como limpá-los de dentro do próprio app.
+Dados do usuário consulta nomes, caminhos e tamanhos de arquivos. O MacSpace não lê o conteúdo nem
+apaga esses arquivos. **Ele não desativa a Proteção de Integridade do Sistema e não altera o volume do
+sistema selado.**
 
 **Permissões durante o uso.** Todo botão que apaga os caches de mais de um app pede confirmação.
 **Liberar** no histórico de versões de documentos, no registro do sistema, no Lixo e nos
@@ -241,13 +249,13 @@ itens do Lixo, instantâneos e backups apagados não voltam.
 
 ## Privacidade
 
-O MacSpace não tem análises de uso, telemetria, relatório de falhas nem conta. O que ele mede, o
-seu histórico de limpezas e os seus ajustes ficam no seu Mac, em
-`~/Library/Application Support/MacSpace/`. A rede é usada para uma única coisa: atualizações. O
-MacSpace lê um pequeno feed de atualizações no GitHub e, se você aceitar uma atualização, a baixa
-do GitHub. Ele não envia perfil de sistema nem identificador. Cada arquivo que ele grava, e tudo o
-que ele lê, está na [Política de Privacidade](PRIVACY.md) e na
-[Política de Segurança](SECURITY.md).
+O MacSpace não tem análises de uso, telemetria, relatório de falhas nem conta. As medições ficam no seu
+Mac. O histórico de limpezas e os ajustes ficam em `~/Library/Application Support/MacSpace/`. Os mapas
+de Dados do usuário ficam na memória enquanto a página estiver aberta. A rede é usada para uma única
+coisa: atualizações. O MacSpace lê um pequeno feed de atualizações no GitHub e, se você aceitar uma
+atualização, a baixa do GitHub. Ele não envia perfil de sistema nem identificador. Cada arquivo que ele
+grava, e tudo o que ele lê, está na [Política de Privacidade](PRIVACY.md) e na [Política de
+Segurança](SECURITY.md).
 
 ---
 

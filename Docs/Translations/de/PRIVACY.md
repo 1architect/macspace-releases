@@ -34,6 +34,7 @@ Dateien auf deinen eigenen Mac. Nichts davon verlässt deinen Mac.
 | Apple Intelligence-Überwachung (nur wenn du sie einschaltest): der zuletzt gesehene Zustand und ein Protokoll der Änderungen | `~/Library/Application Support/MacSpace/ai-watch-state.json` und `~/Library/Logs/MacSpace/ai-watch.jsonl` |
 | Ein Backup der Abonnement-Datenbank von macOS, nur wenn du übrige Apple Intelligence-Abonnements gelöschter Accounts entfernst | `/Library/Application Support/MacSpace/backups/` |
 | Update-Downloads | Der Cache-Ordner von Sparkle, `~/Library/Caches/com.macspace.app/` |
+| Dateinamen, Pfade und Größen aus Benutzerdaten | Im Arbeitsspeicher, solange die Seite offen ist |
 
 Du kannst alles jederzeit löschen. [README.md](README.md#deinstallation) listet die Befehle
 auf. Löschst du diese Dateien, vergisst MacSpace seinen Verlauf und seine Einstellungen. Löschst
@@ -62,8 +63,7 @@ irgendwohin.
   von macOS für Ressourcen-Abonnements, die Liste der installierten Konfigurationsprofile und die
   Apple Account-Datenbank (nur lesend, um herauszufinden, ob die iCloud-Synchronisierung von Siri
   an ist).
-- **Die Namen der Benutzeraccounts auf diesem Mac**, um zu sagen, welcher Account Apple
-  Intelligence an lässt.
+- **Die Namen und Benutzerordner der lokalen Accounts**, um Benutzerdaten zuzuordnen und zu zeigen, welcher Account Apple Intelligence eingeschaltet lässt.
 - **Der Zustand von macOS:** Version und Build, ob der Systemintegritätsschutz an ist, ob der Mac
   in einer Geräteverwaltung registriert ist, die Namen laufender Prozesse (um zu prüfen, ob ein
   Debloat-Schalter gewirkt hat) und einige Zeilen des Systemprotokolls, die die eigenen

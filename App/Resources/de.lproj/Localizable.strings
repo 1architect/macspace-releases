@@ -21,6 +21,7 @@
 "About MacSpace" = "Über MacSpace";
 "All done" = "Fertig";
 "Allow Full Disk Access" = "Festplattenvollzugriff erlauben";
+"Allow Full Disk Access to map user files." = "Erlaube den Festplattenvollzugriff, um Benutzerdateien anzuzeigen.";
 "Allow Notifications" = "Mitteilungen erlauben";
 "Appearance" = "Erscheinungsbild";
 "Applies the Debloat policies you turn on." = "Wendet die Debloat-Richtlinien an, die du aktivierst.";
@@ -44,6 +45,7 @@
 "Continue" = "Fortfahren";
 "Copies of cloud files kept on this Mac. Removing them keeps the files in the cloud." = "Kopien von Cloud-Dateien auf diesem Mac. Beim Entfernen bleiben die Dateien in der Cloud.";
 "Could not install the helper: %@" = "Das Hilfsprogramm konnte nicht installiert werden: %@";
+"Could not read the users on this Mac." = "Die Benutzer dieses Mac konnten nicht gelesen werden.";
 "Couldn't free space. Try again later." = "Speicher konnte nicht freigegeben werden. Versuche es später erneut.";
 "Couldn’t uninstall MacSpace" = "MacSpace konnte nicht deinstalliert werden";
 "Day" = "Tag";
@@ -102,6 +104,7 @@
 "No module needs a permission." = "Kein Modul benötigt eine Berechtigung.";
 "No modules are on" = "Keine Module aktiviert";
 "No modules were found." = "Keine Module gefunden.";
+"No readable files found." = "Keine lesbaren Dateien gefunden.";
 "Not found" = "Nicht gefunden";
 "Not in this build" = "Nicht in diesem Build";
 "Not installed" = "Nicht installiert";
@@ -115,12 +118,15 @@
 "Open Panel" = "Panel öffnen";
 "Open System Settings" = "Systemeinstellungen öffnen";
 "Open at login" = "Beim Anmelden öffnen";
+"Other files" = "Weitere Dateien";
+"Partial" = "Unvollständig";
 "Permissions" = "Berechtigungen";
 "Press Install helper. If macOS still does not recognise it, run in Terminal: /Applications/MacSpace.app/Contents/MacOS/MacSpaceCli helper --register and send the message it prints." = "Klicke auf „Hilfsprogramm installieren“. Erkennt macOS es weiterhin nicht, führe im Terminal /Applications/MacSpace.app/Contents/MacOS/MacSpaceCli helper --register aus und sende die ausgegebene Meldung.";
 "Privileged helper" = "Privilegiertes Hilfsprogramm";
 "Quit" = "Beenden";
 "Quit MacSpace" = "MacSpace beenden";
 "Quit MacSpace and copy it again. Permissions given to this copy would be lost at the next update." = "Beende MacSpace und kopiere es erneut. Berechtigungen für diese Kopie gingen beim nächsten Update verloren.";
+"Reading user files" = "Benutzerdateien werden gelesen";
 "Recent cleanups" = "Letzte Bereinigungen";
 "Refresh" = "Aktualisieren";
 "Removing %@" = "%@ werden entfernt";
@@ -140,7 +146,10 @@
 "Settings › Recent cleanups" = "Einstellungen › Letzte Bereinigungen";
 "Settings…" = "Einstellungen …";
 "Shader Studio" = "Shader Studio";
+"Shared" = "Geteilt";
 "Show in Finder" = "Im Finder zeigen";
+"Sizes include shared and purgeable space, so totals may exceed disk use." = "Die Größen enthalten gemeinsamen und löschbaren Speicher. Die Summe kann deshalb die Festplattenbelegung übersteigen.";
+"Some folders could not be read or are only in the cloud. Sizes are incomplete." = "Einige Ordner konnten nicht gelesen werden oder liegen nur in der Cloud. Die Größen sind unvollständig.";
 "System" = "System";
 "That cloud folder is no longer on this Mac" = "Dieser Cloud-Ordner ist nicht mehr auf diesem Mac";
 "The files stay in %@ and download again when you open them." = "Die Dateien bleiben in %@ und werden beim Öffnen erneut geladen.";
@@ -148,6 +157,7 @@
 "Theme" = "Thema";
 "This build of MacSpace does not contain the helper." = "Dieser Build von MacSpace enthält das Hilfsprogramm nicht.";
 "This copy of MacSpace is incomplete" = "Diese Kopie von MacSpace ist unvollständig";
+"Try again" = "Erneut versuchen";
 "Turn on MacSpace in the list. Not there? Drag this icon into it." = "Aktiviere MacSpace in der Liste. Nicht dabei? Zieh dieses Symbol hinein.";
 "Turn on MacSpace under Allow in the Background." = "Aktiviere MacSpace unter „Im Hintergrund erlauben“.";
 "Uninstall" = "Deinstallieren";
@@ -156,6 +166,7 @@
 "Uninstall…" = "Deinstallieren…";
 "Unknown" = "Unbekannt";
 "Updates" = "Updates";
+"User Data" = "Benutzerdaten";
 "Version" = "Version";
 "Version %@" = "Version %@";
 "Wait for the current task to finish, then try again." = "Warte, bis die aktuelle Aufgabe beendet ist, und versuche es erneut.";
@@ -171,6 +182,7 @@
 "disabled" = "deaktiviert";
 "disk" = "Speicher";
 "enabled" = "aktiviert";
+"explore files" = "Dateien erkunden";
 "loading" = "wird geladen";
 "macOS" = "macOS";
 "macOS is treating MacSpace as a downloaded app, so the helper cannot be installed. In Terminal run: xattr -dr com.apple.quarantine /Applications/MacSpace.app, then reopen MacSpace. (A notarized release does not need this.)" = "macOS behandelt MacSpace als geladene App, daher kann das Hilfsprogramm nicht installiert werden. Führe im Terminal xattr -dr com.apple.quarantine /Applications/MacSpace.app aus und öffne MacSpace erneut. (Eine notarisierte Version braucht das nicht.)";
@@ -179,4 +191,5 @@
 "reading" = "wird gelesen";
 "settings" = "Einstellungen";
 "undone" = "rückgängig";
+"user data" = "Benutzerdaten";
 "working" = "wird ausgeführt";

@@ -21,6 +21,7 @@
 "About MacSpace" = "MacSpaceについて";
 "All done" = "完了";
 "Allow Full Disk Access" = "フルディスクアクセスを許可";
+"Allow Full Disk Access to map user files." = "ユーザファイルを表示するには、フルディスクアクセスを許可してください。";
 "Allow Notifications" = "通知を許可";
 "Appearance" = "外観";
 "Applies the Debloat policies you turn on." = "有効にしたDebloatポリシーを適用します。";
@@ -44,6 +45,7 @@
 "Continue" = "続ける";
 "Copies of cloud files kept on this Mac. Removing them keeps the files in the cloud." = "このMacに保存されたクラウドファイルのコピーです。削除してもクラウドには残ります。";
 "Could not install the helper: %@" = "ヘルパーをインストールできませんでした：%@";
+"Could not read the users on this Mac." = "このMacのユーザを読み込めませんでした。";
 "Couldn't free space. Try again later." = "空き容量を増やせませんでした。後でもう一度お試しください。";
 "Couldn’t uninstall MacSpace" = "MacSpaceをアンインストールできませんでした";
 "Day" = "昼";
@@ -102,6 +104,7 @@
 "No module needs a permission." = "権限が必要なモジュールはありません。";
 "No modules are on" = "有効なモジュールはありません";
 "No modules were found." = "モジュールが見つかりません。";
+"No readable files found." = "読み取り可能なファイルが見つかりませんでした。";
 "Not found" = "見つかりません";
 "Not in this build" = "このビルドにはありません";
 "Not installed" = "未インストール";
@@ -115,12 +118,15 @@
 "Open Panel" = "パネルを開く";
 "Open System Settings" = "システム設定を開く";
 "Open at login" = "ログイン時に開く";
+"Other files" = "その他のファイル";
+"Partial" = "一部";
 "Permissions" = "権限";
 "Press Install helper. If macOS still does not recognise it, run in Terminal: /Applications/MacSpace.app/Contents/MacOS/MacSpaceCli helper --register and send the message it prints." = "「ヘルパーをインストール」を押してください。認識されない場合はターミナルで /Applications/MacSpace.app/Contents/MacOS/MacSpaceCli helper --register を実行し、表示されたメッセージを送ってください。";
 "Privileged helper" = "特権ヘルパー";
 "Quit" = "終了";
 "Quit MacSpace" = "MacSpaceを終了";
 "Quit MacSpace and copy it again. Permissions given to this copy would be lost at the next update." = "MacSpaceを終了してコピーし直してください。このコピーに与えた権限は次の更新で失われます。";
+"Reading user files" = "ユーザファイルを読み込み中";
 "Recent cleanups" = "最近のクリーンアップ";
 "Refresh" = "更新";
 "Removing %@" = "%@を削除中";
@@ -140,7 +146,10 @@
 "Settings › Recent cleanups" = "設定 › 最近のクリーンアップ";
 "Settings…" = "設定…";
 "Shader Studio" = "シェーダースタジオ";
+"Shared" = "共有";
 "Show in Finder" = "Finderに表示";
+"Sizes include shared and purgeable space, so totals may exceed disk use." = "サイズには共有領域と削除可能な領域が含まれるため、合計がディスク使用量を超えることがあります。";
+"Some folders could not be read or are only in the cloud. Sizes are incomplete." = "読み取れないフォルダやクラウド上にのみあるフォルダがあります。サイズは不完全です。";
 "System" = "システム";
 "That cloud folder is no longer on this Mac" = "このクラウドフォルダはこのMacにありません";
 "The files stay in %@ and download again when you open them." = "ファイルは%@に残り、開くと再ダウンロードされます。";
@@ -148,6 +157,7 @@
 "Theme" = "テーマ";
 "This build of MacSpace does not contain the helper." = "このMacSpaceにはヘルパーが含まれていません。";
 "This copy of MacSpace is incomplete" = "このMacSpaceのコピーは不完全です";
+"Try again" = "再試行";
 "Turn on MacSpace in the list. Not there? Drag this icon into it." = "リストのMacSpaceをオンにしてください。なければ、このアイコンをドラッグしてください。";
 "Turn on MacSpace under Allow in the Background." = "「バックグラウンドでの実行を許可」でMacSpaceをオンにしてください。";
 "Uninstall" = "アンインストール";
@@ -156,6 +166,7 @@
 "Uninstall…" = "アンインストール…";
 "Unknown" = "不明";
 "Updates" = "アップデート";
+"User Data" = "ユーザーデータ";
 "Version" = "バージョン";
 "Version %@" = "バージョン %@";
 "Wait for the current task to finish, then try again." = "現在の処理が終わってから再度お試しください。";
@@ -171,6 +182,7 @@
 "disabled" = "無効";
 "disk" = "ディスク";
 "enabled" = "有効";
+"explore files" = "ファイルを見る";
 "loading" = "読み込み中";
 "macOS" = "macOS";
 "macOS is treating MacSpace as a downloaded app, so the helper cannot be installed. In Terminal run: xattr -dr com.apple.quarantine /Applications/MacSpace.app, then reopen MacSpace. (A notarized release does not need this.)" = "macOSがダウンロードしたアプリとして扱っているため、ヘルパーをインストールできません。ターミナルで xattr -dr com.apple.quarantine /Applications/MacSpace.app を実行し、開き直してください。（公証済みのリリースでは不要です。）";
@@ -179,4 +191,5 @@
 "reading" = "読み取り中";
 "settings" = "設定";
 "undone" = "元に戻された項目";
+"user data" = "ユーザーデータ";
 "working" = "処理中";

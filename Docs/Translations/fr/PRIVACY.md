@@ -34,6 +34,7 @@ votre propre machine. Rien de tout cela ne quitte votre Mac.
 | Surveillance d’Apple Intelligence (seulement si vous l’activez) : le dernier état observé, et un journal des changements | `~/Library/Application Support/MacSpace/ai-watch-state.json` et `~/Library/Logs/MacSpace/ai-watch.jsonl` |
 | Une sauvegarde de la base de données d’abonnements de macOS, seulement si vous supprimez les abonnements Apple Intelligence restants de comptes supprimés | `/Library/Application Support/MacSpace/backups/` |
 | Téléchargements de mises à jour | Dossier de cache de Sparkle, `~/Library/Caches/com.macspace.app/` |
+| Noms, emplacements et tailles des fichiers dans Données utilisateur | En mémoire tant que la page est ouverte |
 
 Vous pouvez tout supprimer à tout moment. [README.md](README.md#désinstallation) donne les
 commandes. Supprimer ces fichiers fait oublier à MacSpace son historique et ses réglages. Si vous
@@ -60,8 +61,7 @@ MacSpace lit ces éléments sur votre Mac pour faire son travail. Il n’en envo
   d’abonnements aux ressources de macOS, la liste des profils de configuration installés, et la
   base de données du compte Apple (en lecture seule, pour savoir si la synchronisation iCloud de
   Siri est activée).
-- **Les noms des comptes utilisateur de ce Mac**, pour indiquer quel compte garde Apple
-  Intelligence activé.
+- **Les noms et les dossiers de départ des comptes locaux**, pour établir la carte des données utilisateur et indiquer quel compte garde Apple Intelligence activé.
 - **L’état de macOS :** sa version et son numéro de build, l’état de la protection de l’intégrité
   du système, l’inscription ou non du Mac à la gestion des appareils, les noms des processus en
   cours (pour vérifier qu’un interrupteur Debloat a pris effet), et quelques lignes du journal

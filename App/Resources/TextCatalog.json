@@ -62,7 +62,8 @@
     "key" : "%@ in total",
     "kind" : "Text",
     "places" : [
-      "App\/Renderer\/ScreenView.swift:378"
+      "App\/Renderer\/ScreenView.swift:378",
+      "App\/Shell\/UserDataView.swift:245"
     ],
     "table" : "App",
     "translations" : {
@@ -401,6 +402,25 @@
     }
   },
   {
+    "id" : "App|Allow Full Disk Access to map user files.",
+    "key" : "Allow Full Disk Access to map user files.",
+    "kind" : "Label",
+    "places" : [
+      "App\/Shell\/UserDataView.swift:162"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Erlaube den Festplattenvollzugriff, um Benutzerdateien anzuzeigen.",
+      "en" : "Allow Full Disk Access to map user files.",
+      "es" : "Permite el acceso total al disco para mapear los archivos de usuario.",
+      "fr" : "Autorisez l’accès complet au disque pour cartographier les fichiers des utilisateurs.",
+      "ja" : "ユーザファイルを表示するには、フルディスクアクセスを許可してください。",
+      "ko" : "사용자 파일을 표시하려면 전체 디스크 접근을 허용하세요.",
+      "pt-BR" : "Permita Acesso Total ao Disco para mapear arquivos de usuários.",
+      "zh-Hans" : "允许完全磁盘访问以查看用户文件分布。"
+    }
+  },
+  {
     "id" : "App|Allow Notifications",
     "key" : "Allow Notifications",
     "kind" : "Text",
@@ -557,8 +577,8 @@
     "key" : "Back",
     "kind" : "Tooltip",
     "places" : [
-      "App\/Shell\/MainView.swift:259",
-      "App\/Shell\/MainView.swift:284"
+      "App\/Shell\/MainView.swift:263",
+      "App\/Shell\/MainView.swift:294"
     ],
     "table" : "App",
     "translations" : {
@@ -749,7 +769,7 @@
     "key" : "Close Window",
     "kind" : "Button",
     "places" : [
-      "App\/Shell\/MainView.swift:286"
+      "App\/Shell\/MainView.swift:296"
     ],
     "table" : "App",
     "translations" : {
@@ -841,6 +861,25 @@
       "ko" : "보조 프로그램을 설치할 수 없음: %@",
       "pt-BR" : "Não foi possível instalar o auxiliar: %@",
       "zh-Hans" : "无法安装辅助程序：%@"
+    }
+  },
+  {
+    "id" : "App|Could not read the users on this Mac.",
+    "key" : "Could not read the users on this Mac.",
+    "kind" : "Label",
+    "places" : [
+      "App\/Shell\/UserDataView.swift:170"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Die Benutzer dieses Mac konnten nicht gelesen werden.",
+      "en" : "Could not read the users on this Mac.",
+      "es" : "No se pudieron leer los usuarios de este Mac.",
+      "fr" : "Impossible de lire les utilisateurs de ce Mac.",
+      "ja" : "このMacのユーザを読み込めませんでした。",
+      "ko" : "이 Mac의 사용자를 읽을 수 없습니다.",
+      "pt-BR" : "Não foi possível ler os usuários deste Mac.",
+      "zh-Hans" : "无法读取此 Mac 上的用户。"
     }
   },
   {
@@ -1019,7 +1058,7 @@
     "key" : "Finishing in the background",
     "kind" : "Result message",
     "places" : [
-      "App\/Shell\/MainView.swift:178"
+      "App\/Shell\/MainView.swift:180"
     ],
     "table" : "App",
     "translations" : {
@@ -1152,7 +1191,7 @@
     "key" : "Freeing space",
     "kind" : "Result message",
     "places" : [
-      "App\/Shell\/MainView.swift:176"
+      "App\/Shell\/MainView.swift:178"
     ],
     "table" : "App",
     "translations" : {
@@ -1476,7 +1515,8 @@
     "kind" : "Tooltip",
     "places" : [
       "App\/Renderer\/ScreenView.swift:193",
-      "App\/Renderer\/ScreenView.swift:698"
+      "App\/Renderer\/ScreenView.swift:698",
+      "App\/Shell\/UserDataView.swift:218"
     ],
     "table" : "App",
     "translations" : {
@@ -1496,7 +1536,7 @@
     "kind" : "Message",
     "places" : [
       "App\/Settings\/AboutMacSpace.swift:15",
-      "App\/Shell\/HomeView.swift:22",
+      "App\/Shell\/HomeView.swift:23",
       "App\/Shell\/MenuBarContent.swift:101",
       "App\/Updates\/UpdateController.swift:67",
       "App\/Main\/MacSpaceMain.swift:69"
@@ -1841,7 +1881,7 @@
     "key" : "Needs attention",
     "kind" : "Tooltip",
     "places" : [
-      "App\/Shell\/TileArt.swift:976"
+      "App\/Shell\/TileArt.swift:981"
     ],
     "table" : "App",
     "translations" : {
@@ -1948,6 +1988,25 @@
       "ko" : "모듈을 찾을 수 없습니다.",
       "pt-BR" : "Nenhum módulo encontrado.",
       "zh-Hans" : "未找到模块。"
+    }
+  },
+  {
+    "id" : "App|No readable files found.",
+    "key" : "No readable files found.",
+    "kind" : "Label",
+    "places" : [
+      "App\/Shell\/UserDataView.swift:198"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Keine lesbaren Dateien gefunden.",
+      "en" : "No readable files found.",
+      "es" : "No se encontraron archivos legibles.",
+      "fr" : "Aucun fichier lisible trouvé.",
+      "ja" : "読み取り可能なファイルが見つかりませんでした。",
+      "ko" : "읽을 수 있는 파일이 없습니다.",
+      "pt-BR" : "Nenhum arquivo legível encontrado.",
+      "zh-Hans" : "未找到可读取的文件。"
     }
   },
   {
@@ -2166,6 +2225,7 @@
     "kind" : "Button",
     "places" : [
       "App\/Settings\/SettingsView.swift:194",
+      "App\/Shell\/UserDataView.swift:164",
       "App\/Shell\/Onboarding.swift:245"
     ],
     "table" : "App",
@@ -2197,6 +2257,45 @@
       "ko" : "로그인 시 열기",
       "pt-BR" : "Abrir ao iniciar sessão",
       "zh-Hans" : "登录时打开"
+    }
+  },
+  {
+    "id" : "App|Other files",
+    "key" : "Other files",
+    "kind" : "Chart part",
+    "places" : [
+      "App\/Renderer\/MeasuredBlocks.swift:43"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Weitere Dateien",
+      "en" : "Other files",
+      "es" : "Otros archivos",
+      "fr" : "Autres fichiers",
+      "ja" : "その他のファイル",
+      "ko" : "기타 파일",
+      "pt-BR" : "Outros arquivos",
+      "zh-Hans" : "其他文件"
+    }
+  },
+  {
+    "id" : "App|Partial",
+    "key" : "Partial",
+    "kind" : "Pill",
+    "places" : [
+      "App\/Shell\/UserDataView.swift:219",
+      "App\/Shell\/UserDataView.swift:251"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Unvollständig",
+      "en" : "Partial",
+      "es" : "Parcial",
+      "fr" : "Partiel",
+      "ja" : "一部",
+      "ko" : "일부",
+      "pt-BR" : "Parcial",
+      "zh-Hans" : "不完整"
     }
   },
   {
@@ -2315,6 +2414,26 @@
     }
   },
   {
+    "id" : "App|Reading user files",
+    "key" : "Reading user files",
+    "kind" : "Label",
+    "places" : [
+      "App\/Shell\/UserDataView.swift:196",
+      "App\/Shell\/UserDataView.swift:249"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Benutzerdateien werden gelesen",
+      "en" : "Reading user files",
+      "es" : "Leyendo archivos de usuario",
+      "fr" : "Lecture des fichiers des utilisateurs",
+      "ja" : "ユーザファイルを読み込み中",
+      "ko" : "사용자 파일 읽는 중",
+      "pt-BR" : "Lendo arquivos de usuários",
+      "zh-Hans" : "正在读取用户文件"
+    }
+  },
+  {
     "id" : "App|Recent cleanups",
     "key" : "Recent cleanups",
     "kind" : "Title",
@@ -2338,7 +2457,8 @@
     "key" : "Refresh",
     "kind" : "Tooltip",
     "places" : [
-      "App\/Shell\/MainView.swift:51"
+      "App\/Shell\/MainView.swift:52",
+      "App\/Shell\/MainView.swift:281"
     ],
     "table" : "App",
     "translations" : {
@@ -2588,8 +2708,8 @@
     "places" : [
       "App\/Settings\/ScreenshotToolView.swift:93",
       "App\/Settings\/ScreenshotToolView.swift:93",
-      "App\/Shell\/MainView.swift:244",
-      "App\/Shell\/MainView.swift:285"
+      "App\/Shell\/MainView.swift:246",
+      "App\/Shell\/MainView.swift:295"
     ],
     "table" : "App",
     "translations" : {
@@ -2608,7 +2728,7 @@
     "key" : "Settings › Permissions",
     "kind" : "Text",
     "places" : [
-      "App\/Shell\/MainView.swift:243"
+      "App\/Shell\/MainView.swift:245"
     ],
     "table" : "App",
     "translations" : {
@@ -2627,7 +2747,7 @@
     "key" : "Settings › Recent cleanups",
     "kind" : "Text",
     "places" : [
-      "App\/Shell\/MainView.swift:242"
+      "App\/Shell\/MainView.swift:244"
     ],
     "table" : "App",
     "translations" : {
@@ -2680,13 +2800,32 @@
     }
   },
   {
+    "id" : "App|Shared",
+    "key" : "Shared",
+    "kind" : "Title",
+    "places" : [
+      "App\/Shell\/UserDataScanner.swift:51"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Geteilt",
+      "en" : "Shared",
+      "es" : "Compartido",
+      "fr" : "Partagé",
+      "ja" : "共有",
+      "ko" : "공유",
+      "pt-BR" : "Compartilhado",
+      "zh-Hans" : "共享"
+    }
+  },
+  {
     "id" : "App|Show in Finder",
     "key" : "Show in Finder",
     "kind" : "Button",
     "places" : [
       "App\/Settings\/ScreenshotToolView.swift:27",
-      "App\/Renderer\/WidgetView.swift:622",
-      "App\/Renderer\/WidgetView.swift:623"
+      "App\/Renderer\/WidgetView.swift:624",
+      "App\/Renderer\/WidgetView.swift:625"
     ],
     "table" : "App",
     "translations" : {
@@ -2698,6 +2837,46 @@
       "ko" : "Finder에서 보기",
       "pt-BR" : "Mostrar no Finder",
       "zh-Hans" : "在访达中显示"
+    }
+  },
+  {
+    "id" : "App|Sizes include shared and purgeable space, so totals may exceed disk use.",
+    "key" : "Sizes include shared and purgeable space, so totals may exceed disk use.",
+    "kind" : "Text",
+    "places" : [
+      "App\/Shell\/UserDataView.swift:246"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Die Größen enthalten gemeinsamen und löschbaren Speicher. Die Summe kann deshalb die Festplattenbelegung übersteigen.",
+      "en" : "Sizes include shared and purgeable space, so totals may exceed disk use.",
+      "es" : "Los tamaños incluyen espacio compartido y depurable, por lo que los totales pueden superar el uso del disco.",
+      "fr" : "Les tailles incluent l’espace partagé et purgeable ; les totaux peuvent donc dépasser l’espace utilisé sur le disque.",
+      "ja" : "サイズには共有領域と削除可能な領域が含まれるため、合計がディスク使用量を超えることがあります。",
+      "ko" : "크기에 공유 공간과 지울 수 있는 공간이 포함되므로 합계가 디스크 사용량을 초과할 수 있습니다.",
+      "pt-BR" : "Os tamanhos incluem espaço compartilhado e liberável, por isso os totais podem superar o uso do disco.",
+      "zh-Hans" : "大小包含共享空间和可清除空间，因此总计可能超过磁盘使用量。"
+    }
+  },
+  {
+    "id" : "App|Some folders could not be read or are only in the cloud. Sizes are incomplete.",
+    "key" : "Some folders could not be read or are only in the cloud. Sizes are incomplete.",
+    "kind" : "Text",
+    "places" : [
+      "App\/Shell\/UserDataView.swift:202",
+      "App\/Shell\/UserDataView.swift:204",
+      "App\/Shell\/UserDataView.swift:252"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Einige Ordner konnten nicht gelesen werden oder liegen nur in der Cloud. Die Größen sind unvollständig.",
+      "en" : "Some folders could not be read or are only in the cloud. Sizes are incomplete.",
+      "es" : "Algunas carpetas no se pudieron leer o solo están en la nube. Los tamaños están incompletos.",
+      "fr" : "Certains dossiers sont illisibles ou uniquement dans le cloud. Les tailles sont incomplètes.",
+      "ja" : "読み取れないフォルダやクラウド上にのみあるフォルダがあります。サイズは不完全です。",
+      "ko" : "일부 폴더를 읽을 수 없거나 클라우드에만 있습니다. 크기가 완전하지 않습니다.",
+      "pt-BR" : "Algumas pastas não puderam ser lidas ou estão apenas na nuvem. Os tamanhos estão incompletos.",
+      "zh-Hans" : "部分文件夹无法读取或仅位于云端。大小不完整。"
     }
   },
   {
@@ -2831,6 +3010,25 @@
       "ko" : "이 MacSpace 사본이 불완전함",
       "pt-BR" : "Esta cópia do MacSpace está incompleta",
       "zh-Hans" : "此 MacSpace 副本不完整"
+    }
+  },
+  {
+    "id" : "App|Try again",
+    "key" : "Try again",
+    "kind" : "Button",
+    "places" : [
+      "App\/Shell\/UserDataView.swift:172"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Erneut versuchen",
+      "en" : "Try again",
+      "es" : "Intentar de nuevo",
+      "fr" : "Réessayer",
+      "ja" : "再試行",
+      "ko" : "다시 시도",
+      "pt-BR" : "Tentar novamente",
+      "zh-Hans" : "重试"
     }
   },
   {
@@ -2984,6 +3182,25 @@
       "ko" : "업데이트",
       "pt-BR" : "Atualizações",
       "zh-Hans" : "更新"
+    }
+  },
+  {
+    "id" : "App|User Data",
+    "key" : "User Data",
+    "kind" : "Text",
+    "places" : [
+      "App\/Shell\/MainView.swift:249"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Benutzerdaten",
+      "en" : "User Data",
+      "es" : "Datos de usuario",
+      "fr" : "Données utilisateur",
+      "ja" : "ユーザーデータ",
+      "ko" : "사용자 데이터",
+      "pt-BR" : "Dados do usuário",
+      "zh-Hans" : "用户数据"
     }
   },
   {
@@ -3223,7 +3440,7 @@
     "key" : "disabled",
     "kind" : "Text",
     "places" : [
-      "App\/Shell\/HomeView.swift:235"
+      "App\/Shell\/HomeView.swift:244"
     ],
     "table" : "App",
     "translations" : {
@@ -3263,7 +3480,7 @@
     "places" : [
       "App\/Settings\/SettingsStore.swift:17",
       "App\/Settings\/SettingsStore.swift:21",
-      "App\/Shell\/HomeView.swift:236"
+      "App\/Shell\/HomeView.swift:245"
     ],
     "table" : "App",
     "translations" : {
@@ -3278,11 +3495,30 @@
     }
   },
   {
+    "id" : "App|explore files",
+    "key" : "explore files",
+    "kind" : "Tile status",
+    "places" : [
+      "App\/Shell\/HomeView.swift:24"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Dateien erkunden",
+      "en" : "explore files",
+      "es" : "explorar archivos",
+      "fr" : "explorer les fichiers",
+      "ja" : "ファイルを見る",
+      "ko" : "파일 탐색",
+      "pt-BR" : "explorar arquivos",
+      "zh-Hans" : "浏览文件"
+    }
+  },
+  {
     "id" : "App|loading",
     "key" : "loading",
     "kind" : "Tile status",
     "places" : [
-      "App\/Shell\/HomeView.swift:43"
+      "App\/Shell\/HomeView.swift:45"
     ],
     "table" : "App",
     "translations" : {
@@ -3358,7 +3594,7 @@
     "key" : "of %@",
     "kind" : "Text",
     "places" : [
-      "App\/Shell\/HomeView.swift:70",
+      "App\/Shell\/HomeView.swift:72",
       "App\/Shell\/StorageOverview.swift:27"
     ],
     "table" : "App",
@@ -3397,7 +3633,7 @@
     "key" : "settings",
     "kind" : "Tile status",
     "places" : [
-      "App\/Shell\/HomeView.swift:22",
+      "App\/Shell\/HomeView.swift:23",
       "App\/Shell\/Notifications.swift:156"
     ],
     "table" : "App",
@@ -3417,7 +3653,7 @@
     "key" : "undone",
     "kind" : "Text",
     "places" : [
-      "App\/Shell\/HomeView.swift:237"
+      "App\/Shell\/HomeView.swift:246"
     ],
     "table" : "App",
     "translations" : {
@@ -3432,12 +3668,31 @@
     }
   },
   {
+    "id" : "App|user data",
+    "key" : "user data",
+    "kind" : "Title",
+    "places" : [
+      "App\/Shell\/HomeView.swift:24"
+    ],
+    "table" : "App",
+    "translations" : {
+      "de" : "Benutzerdaten",
+      "en" : "user data",
+      "es" : "datos de usuario",
+      "fr" : "données utilisateur",
+      "ja" : "ユーザーデータ",
+      "ko" : "사용자 데이터",
+      "pt-BR" : "dados do usuário",
+      "zh-Hans" : "用户数据"
+    }
+  },
+  {
     "id" : "App|working",
     "key" : "working",
     "kind" : "Text",
     "places" : [
-      "App\/Shell\/HomeView.swift:54",
-      "App\/Shell\/MainView.swift:176"
+      "App\/Shell\/HomeView.swift:56",
+      "App\/Shell\/MainView.swift:178"
     ],
     "table" : "App",
     "translations" : {
@@ -5962,7 +6217,7 @@
       "Modules\/OtherSystemFiles\/Module\/OtherSystemFilesModule.swift:143",
       "Modules\/OtherSystemFiles\/Module\/OtherSystemFilesModule.swift:158",
       "Modules\/OtherSystemFiles\/Module\/OtherSystemFilesModule.swift:163",
-      "App\/Shell\/MainView.swift:179"
+      "App\/Shell\/MainView.swift:181"
     ],
     "table" : "OtherSystemFiles",
     "translations" : {
@@ -8146,7 +8401,7 @@
       "Modules\/Siri\/Module\/Presentation\/SiriScreenBuilder.swift:112",
       "Modules\/Siri\/Module\/Presentation\/SiriScreenBuilder.swift:236",
       "Modules\/Siri\/Module\/Presentation\/SiriScreenBuilder.swift:305",
-      "App\/Shell\/MainView.swift:176"
+      "App\/Shell\/MainView.swift:178"
     ],
     "table" : "Siri",
     "translations" : {

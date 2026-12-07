@@ -11,6 +11,7 @@ struct TileInfo: Equatable {
     var status: String
     var needsAttention = false
     var graphic: TileGraphic?
+    var symbol: String?
     var loading = false
     /// The figures are being read anew: last session's, none yet, or the user's Refresh (not a cleanup's reading, nor one in the
     /// background); and how far it has come (`LoadFill`). The chart opens out with it (`ChartMotion`).
@@ -20,6 +21,7 @@ struct TileInfo: Equatable {
     var switchAction: Action?
 
     static let settings = TileInfo(title: "MacSpace", status: String(localized: "settings"))
+    static let userData = TileInfo(title: String(localized: "user data"), status: String(localized: "explore files"), symbol: "folder.fill")
 
     @MainActor
     init(_ handle: ModuleHandle) {
@@ -72,13 +74,14 @@ struct TileInfo: Equatable {
         self.init(title: status.title, status: status.detail, graphic: graphic, loading: !storage.isLoaded)
     }
 
-    init(title: String, figure: String? = nil, status: String, needsAttention: Bool = false, graphic: TileGraphic? = nil, loading: Bool = false,
+    init(title: String, figure: String? = nil, status: String, needsAttention: Bool = false, graphic: TileGraphic? = nil, symbol: String? = nil, loading: Bool = false,
          switchAction: Action? = nil) {
         self.title = title
         self.figure = figure
         self.status = status
         self.needsAttention = needsAttention
         self.graphic = graphic
+        self.symbol = symbol
         self.loading = loading
         self.switchAction = switchAction
     }
@@ -176,6 +179,12 @@ struct TileFace: View {
                     chart(graphic, in: proxy.size)
                 }
                 .opacity(chartOpacity)
+            } else if chartOpacity > 0, let symbol = info.symbol {
+                Image(systemName: symbol)
+                    .font(.system(size: 24, weight: .medium))
+                    .foregroundStyle(design.palette(tint).soft)
+                    .padding(Self.margin)
+                    .opacity(chartOpacity)
             }
         }
         .overlay {
@@ -329,7 +338,10 @@ struct HomeView: View {
     }
 
     static func needed(rows: Int) -> CGFloat {
-        CGFloat(rows) * minimumRowHeight + CGFloat(max(rows - 1, 0)) * Theme.spacing
+        // The extra User Data tile makes a fourth row at the standard window size. A slightly shorter row keeps every tile visible;
+        // the usual minimum still applies to the three-row layout.
+        let rowHeight = rows >= 4 ? CGFloat(109) : minimumRowHeight
+        return CGFloat(rows) * rowHeight + CGFloat(max(rows - 1, 0)) * Theme.spacing
     }
 
     /// The disk is rose and Settings slate; each module brings its own color, else takes the next free one. The disk and Settings
@@ -347,6 +359,7 @@ struct HomeView: View {
             let size = handle.id == large ? Bento.Size(width: 2, height: 2) : Bento.Size(width: 1, height: 1)
             tiles.append(DashboardTile(destination: .module(handle.id), size: size, tint: tint ?? .blue))
         }
+        tiles.append(DashboardTile(destination: .userData, size: Bento.Size(width: 1, height: 1), tint: .teal))
         tiles.append(DashboardTile(destination: .settings, size: Bento.Size(width: 1, height: 1), tint: .slate))
         return tiles
     }
@@ -599,7 +612,7 @@ private struct DashboardGround: View {
                 TileGround(tint: tint, lifted: lifted)
             }
         case .storage: TileGround(tint: tint, lifted: lifted, loading: !storage.isLoaded)
-        case .settings, .home: TileGround(tint: tint, lifted: lifted)
+        case .settings, .home, .userData: TileGround(tint: tint, lifted: lifted)
         }
     }
 }
@@ -730,6 +743,7 @@ struct TileContent: View {
         case let .module(id):
             if let handle = host.handle(for: id) { ModuleTileContent(handle: handle, content: self) }
         case .settings: layout(TileInfo.settings)
+        case .userData: layout(TileInfo.userData)
         case .storage: layout(TileInfo(storage))
         case .home: EmptyView()
         }
