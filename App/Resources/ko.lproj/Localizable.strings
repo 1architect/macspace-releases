@@ -21,6 +21,7 @@
 "About MacSpace" = "MacSpace 정보";
 "All done" = "모두 완료";
 "Allow Full Disk Access" = "전체 디스크 접근 허용";
+"Allow Full Disk Access to map user files." = "사용자 파일을 표시하려면 전체 디스크 접근을 허용하세요.";
 "Allow Notifications" = "알림 허용";
 "Appearance" = "모양";
 "Applies the Debloat policies you turn on." = "활성화한 Debloat 정책을 적용합니다.";
@@ -44,6 +45,7 @@
 "Continue" = "계속";
 "Copies of cloud files kept on this Mac. Removing them keeps the files in the cloud." = "이 Mac에 보관된 클라우드 파일 사본입니다. 제거해도 파일은 클라우드에 유지됩니다.";
 "Could not install the helper: %@" = "보조 프로그램을 설치할 수 없음: %@";
+"Could not read the users on this Mac." = "이 Mac의 사용자를 읽을 수 없습니다.";
 "Couldn't free space. Try again later." = "공간을 확보하지 못했습니다. 나중에 다시 시도하세요.";
 "Couldn’t uninstall MacSpace" = "MacSpace를 제거하지 못함";
 "Day" = "주간";
@@ -102,6 +104,7 @@
 "No module needs a permission." = "권한이 필요한 모듈이 없습니다.";
 "No modules are on" = "켜진 모듈 없음";
 "No modules were found." = "모듈을 찾을 수 없습니다.";
+"No readable files found." = "읽을 수 있는 파일이 없습니다.";
 "Not found" = "찾을 수 없음";
 "Not in this build" = "이 빌드에 없음";
 "Not installed" = "설치되지 않음";
@@ -115,12 +118,15 @@
 "Open Panel" = "패널 열기";
 "Open System Settings" = "시스템 설정 열기";
 "Open at login" = "로그인 시 열기";
+"Other files" = "기타 파일";
+"Partial" = "일부";
 "Permissions" = "권한";
 "Press Install helper. If macOS still does not recognise it, run in Terminal: /Applications/MacSpace.app/Contents/MacOS/MacSpaceCli helper --register and send the message it prints." = "보조 프로그램 설치를 누르세요. macOS가 인식하지 못하면 터미널에서 /Applications/MacSpace.app/Contents/MacOS/MacSpaceCli helper --register 를 실행하고 출력 메시지를 보내주세요.";
 "Privileged helper" = "권한 보조 프로그램";
 "Quit" = "종료";
 "Quit MacSpace" = "MacSpace 종료";
 "Quit MacSpace and copy it again. Permissions given to this copy would be lost at the next update." = "MacSpace를 종료하고 다시 복사하세요. 이 사본에 부여한 권한은 다음 업데이트 시 사라집니다.";
+"Reading user files" = "사용자 파일 읽는 중";
 "Recent cleanups" = "최근 정리";
 "Refresh" = "새로 고침";
 "Removing %@" = "%@ 제거 중";
@@ -140,7 +146,10 @@
 "Settings › Recent cleanups" = "설정 › 최근 정리";
 "Settings…" = "설정…";
 "Shader Studio" = "셰이더 스튜디오";
+"Shared" = "공유";
 "Show in Finder" = "Finder에서 보기";
+"Sizes include shared and purgeable space, so totals may exceed disk use." = "크기에 공유 공간과 지울 수 있는 공간이 포함되므로 합계가 디스크 사용량을 초과할 수 있습니다.";
+"Some folders could not be read or are only in the cloud. Sizes are incomplete." = "일부 폴더를 읽을 수 없거나 클라우드에만 있습니다. 크기가 완전하지 않습니다.";
 "System" = "시스템";
 "That cloud folder is no longer on this Mac" = "이 클라우드 폴더가 더 이상 이 Mac에 없음";
 "The files stay in %@ and download again when you open them." = "파일은 %@에 유지되며 열 때 다시 다운로드됩니다.";
@@ -148,6 +157,7 @@
 "Theme" = "테마";
 "This build of MacSpace does not contain the helper." = "이 MacSpace 빌드에는 보조 프로그램이 없습니다.";
 "This copy of MacSpace is incomplete" = "이 MacSpace 사본이 불완전함";
+"Try again" = "다시 시도";
 "Turn on MacSpace in the list. Not there? Drag this icon into it." = "목록에서 MacSpace를 켜세요. 없으면 이 아이콘을 목록으로 드래그하세요.";
 "Turn on MacSpace under Allow in the Background." = "백그라운드에서 허용 아래에서 MacSpace를 켜세요.";
 "Uninstall" = "제거";
@@ -156,6 +166,7 @@
 "Uninstall…" = "제거…";
 "Unknown" = "알 수 없음";
 "Updates" = "업데이트";
+"User Data" = "사용자 데이터";
 "Version" = "버전";
 "Version %@" = "버전 %@";
 "Wait for the current task to finish, then try again." = "현재 작업이 끝난 후 다시 시도하세요.";
@@ -171,6 +182,7 @@
 "disabled" = "꺼짐";
 "disk" = "디스크";
 "enabled" = "켜짐";
+"explore files" = "파일 탐색";
 "loading" = "로드 중";
 "macOS" = "macOS";
 "macOS is treating MacSpace as a downloaded app, so the helper cannot be installed. In Terminal run: xattr -dr com.apple.quarantine /Applications/MacSpace.app, then reopen MacSpace. (A notarized release does not need this.)" = "macOS가 MacSpace를 다운로드한 앱으로 취급하여 보조 프로그램을 설치할 수 없습니다. 터미널에서 xattr -dr com.apple.quarantine /Applications/MacSpace.app 를 실행한 후 다시 여세요. (공증된 릴리스에는 필요하지 않습니다.)";
@@ -179,4 +191,5 @@
 "reading" = "읽는 중";
 "settings" = "설정";
 "undone" = "되돌려짐";
+"user data" = "사용자 데이터";
 "working" = "작업 중";

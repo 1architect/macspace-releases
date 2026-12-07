@@ -9,6 +9,7 @@ public enum MacSpaceWindow {
 public enum Destination: Hashable {
     case home
     case storage
+    case userData
     case module(String)
     case settings
 }
@@ -89,6 +90,7 @@ public struct MainView: View {
     @State private var swapForward = true
     @State private var refreshCanvas = UUID()
     @State private var refreshWindow = WindowBox()
+    @State private var userData = UserDataBrowser()
 
     public init(host: ModuleHost, updates: UpdateController) {
         self.host = host
@@ -243,6 +245,8 @@ public struct MainView: View {
             case .permissions?: return String(localized: "Settings › Permissions")
             case nil: return String(localized: "Settings")
             }
+        case .userData:
+            return ([String(localized: "User Data")] + userData.path.map(\.name)).joined(separator: " › ")
         case .home, .storage: return ""
         }
     }
@@ -273,6 +277,12 @@ public struct MainView: View {
             if isOpen, case let .module(id)? = layer?.destination, let handle = host.handle(for: id) {
                 RefreshButton(handle: handle)
                     .transition(.opacity)
+            } else if isOpen, layer?.destination == .userData, userData.allowed {
+                GlassCircleButton(symbol: "arrow.clockwise", help: String(localized: "Refresh"), busy: userData.isScanning) {
+                    userData.refresh()
+                }
+                .disabled(userData.isScanning)
+                .transition(.opacity)
             }
         }
         .animation(Theme.hover, value: isOpen)
@@ -312,6 +322,9 @@ public struct MainView: View {
         case .settings:
             SettingsPages(host: host, updates: updates)
                 .modifier(ZoomReveal(index: 1, reveal: reveal))
+        case .userData:
+            UserDataView(browser: userData, permissions: host.permissions, tint: layer?.tint ?? .teal)
+                .modifier(ZoomReveal(index: 1, reveal: reveal))
         case .home, .storage:
             EmptyView()
         }
@@ -320,6 +333,7 @@ public struct MainView: View {
     /// Opens a page: the tile grows into it. From another page (Command-comma over a module's page) the new page slides in over it,
     /// and Back slides back to the page it came from.
     private func present(_ destination: Destination) {
+        if destination == .userData, layer == nil { userData.resetPath() }
         guard destination != .storage, destination != .home else { return }
         if case let .module(id) = destination, host.handle(for: id) == nil { return }
         let tint = HomeView.tiles(for: host.dashboardHandles).first { $0.destination == destination }?.tint ?? .slate
@@ -364,6 +378,7 @@ public struct MainView: View {
     /// The page goes first, then the card shrinks back into its tile. Works mid-opening too: the card turns around where it is.
     private func close() {
         guard let open = layer, isOpen else { return }
+        if open.destination == .userData, userData.goBack() { return }
         // Back on All done returns to this module, without closing its tile or rescanning it.
         if case let .module(id) = open.destination, let handle = host.handle(for: id), handle.isShowingCompletion {
             handle.dismissCompletion()

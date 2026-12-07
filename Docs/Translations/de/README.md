@@ -53,6 +53,13 @@ der App einen anderen installierten Reiniger, der die App-Caches statt MacSpace 
   <img src="../../../Docs/Screenshots/de/SystemData.png" alt="Die Seite „Systemdaten“: ein Diagramm dessen, was „Systemdaten“ füllt, die Liste „Jetzt freigeben“ und die Schaltfläche „Freigeben“ mit ihrer Größe" width="720">
 </p>
 
+**Benutzerdaten.** Die Kachel zeigt den Speicherbedarf der lokalen Benutzerordner und des geteilten
+Ordners. Die Karte aktualisiert sich beim Scan. Die Fläche jedes Blocks entspricht der gemessenen
+Größe. Wähle einen Block oder eine Zeile, um die zugehörigen Dateien und Unterordner zu sehen. Die
+Werte enthalten gemeinsam genutzten und freigebbaren Speicher. Daher können sie sich mit anderen
+Kategorien überschneiden oder den belegten Speicher überschreiten. Bei unlesbaren oder ausschließlich
+in der Cloud verfügbaren Ordnern bleibt der Scan unvollständig.
+
 **Siri & Apple Intelligence.** Ausgeschaltet, stellt MacSpace Siri auf eine andere Sprache als die
 deines Macs. So entscheidet macOS, dass Apple Intelligence nicht verfügbar ist. Danach löscht
 MacSpace die Modelle, die macOS auf dem Speicher behält; das können etwa 12 GB sein. Schaltest du
@@ -224,9 +231,10 @@ nur Clients, die vom selben Entwicklerteam wie MacSpace signiert sind. Mehr dazu
 
 **Unangetastete Objekte.** MacSpace misst nur, wie viel Platz deine Dokumente, Fotos, Mail und
 Nachrichten belegen. Es listet große Objekte wie unvollständige Downloads, macOS-Wiederherstellungs-
-images und virtuelle Maschinen auf. Daten anderer Apps lässt es in Ruhe und sagt, wie du sie
-innerhalb der App bereinigst. **Es liest oder löscht deine persönlichen Dateien nicht. Es schaltet
-den Systemintegritätsschutz nicht aus und verändert das versiegelte Systemvolume nicht.**
+images und virtuelle Maschinen auf. Daten anderer Apps lässt es in Ruhe und sagt, wie du sie innerhalb
+der App bereinigst. Benutzerdaten erfasst Dateinamen, Pfade und Größen. Dateiinhalte werden nicht
+gelesen und Dateien nicht gelöscht. **Es schaltet den Systemintegritätsschutz nicht aus und verändert
+das versiegelte Systemvolume nicht.**
 
 **Berechtigungen während der Nutzung.** Jede Schaltfläche, die die Caches von mehr als einer App
 löscht, fragt nach. **Freigeben** beim Versionsverlauf von Dokumenten, beim Systemprotokoll, beim
@@ -245,13 +253,13 @@ Schnappschüsse und Backups kommen nicht zurück.
 
 ## Datenschutz
 
-MacSpace hat keine Analyse, keine Telemetrie, keine Absturzberichte und keinen Account. Was es
-misst, dein Bereinigungsverlauf und deine Einstellungen bleiben auf deinem Mac, unter
-`~/Library/Application Support/MacSpace/`. Das Netzwerk wird für eine einzige Sache genutzt:
-Updates. MacSpace liest einen kleinen Update-Feed auf GitHub und lädt, wenn du ein Update
-annimmst, es von GitHub herunter. Es sendet kein Systemprofil und keine Kennung. Jede Datei, die
-es schreibt, und alles, was es liest, steht in der [Datenschutzerklärung](PRIVACY.md) und in
-der [Sicherheitsrichtlinie](SECURITY.md).
+MacSpace hat keine Analyse, keine Telemetrie, keine Absturzberichte und keinen Account. Die Messwerte
+bleiben auf deinem Mac. Dein Bereinigungsverlauf und deine Einstellungen liegen unter
+`~/Library/Application Support/MacSpace/`. Karten der Benutzerdaten bleiben im Arbeitsspeicher, solange
+die Seite offen ist. Das Netzwerk wird für eine einzige Sache genutzt: Updates. MacSpace liest einen
+kleinen Update-Feed auf GitHub und lädt, wenn du ein Update annimmst, es von GitHub herunter. Es sendet
+kein Systemprofil und keine Kennung. Jede Datei, die es schreibt, und alles, was es liest, steht in der
+[Datenschutzerklärung](PRIVACY.md) und in der [Sicherheitsrichtlinie](SECURITY.md).
 
 ---
 

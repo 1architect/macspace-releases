@@ -8,18 +8,19 @@ import SwiftUI
 /// form's own timing and never moved, while the row's text slid in with the cascade (**measured**, 2026-10-20). Drawn here, the
 /// whole row, its AppKit controls included, arrives and leaves together.
 struct PageForm<Content: View>: View {
+    /// Use an eager section stack when one section contains a long, lazy list of its own.
+    var lazySections = true
     @ViewBuilder var content: Content
     @Environment(\.pageBottomRoom) private var bottomRoom
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 20) {
-                ForEach(subviews: content) { section in
-                    section
-                        .geometryGroup()
-                        .transition(section.containerValues.rowCascades ? PageCascade.transition(index: 0, count: 1) : .opacity)
+            Group {
+                if lazySections {
+                    LazyVStack(alignment: .leading, spacing: 20) { sections }
+                } else {
+                    VStack(alignment: .leading, spacing: 20) { sections }
                 }
-                Color.clear.frame(height: max(bottomRoom - 20, 0))
             }
             // The grouped form's insets, as module pages draw them (`WidgetForm`).
             .padding(.top, 20)
@@ -31,6 +32,15 @@ struct PageForm<Content: View>: View {
         .font(.system(size: 13))
         .toggleStyle(PageSwitchStyle())
         .labeledContentStyle(PageLabeledContentStyle())
+    }
+
+    @ViewBuilder private var sections: some View {
+        ForEach(subviews: content) { section in
+            section
+                .geometryGroup()
+                .transition(section.containerValues.rowCascades ? PageCascade.transition(index: 0, count: 1) : .opacity)
+        }
+        Color.clear.frame(height: max(bottomRoom - 20, 0))
     }
 }
 

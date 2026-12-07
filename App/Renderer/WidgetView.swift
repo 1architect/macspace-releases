@@ -512,6 +512,7 @@ struct BannerRow: View {
 /// the module's symbols (`Row.symbol`): text alone, as Settings lists things.
 struct RowView: View {
     let row: Row
+    var opensGroup = false
     private var placement: RowFlagPlacement { .for(hasTrailingFigure: row.trailing != nil) }
     @Environment(\.rowActivity) private var activity
 
@@ -529,7 +530,7 @@ struct RowView: View {
 
     var body: some View {
         Group {
-            if !row.children.isEmpty { groupRow } else { itemRow }
+            if opensGroup || !row.children.isEmpty { groupRow } else { itemRow }
         }
         .modifier(RowAppeared(appeared: $appeared))
     }
@@ -541,6 +542,7 @@ struct RowView: View {
             TitleLine(title: row.title, note: row.subtitle)
             // The (i) first, then the pills (`itemRow`).
             InfoButton(text: row.detail)
+            if opensGroup, !row.paths.isEmpty { RevealButton(paths: row.paths) }
             RowBadges(badges: row.badges, gap: 10, arrives: appeared)
             Spacer(minLength: 8)
             if let trailing = row.trailing { ChangingText(text: trailing, alignment: .trailing).monospacedDigit().foregroundStyle(.secondary) }

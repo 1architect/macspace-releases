@@ -52,6 +52,12 @@ encargue de las cachés de las apps en lugar de MacSpace.
   <img src="../../../Docs/Screenshots/es/SystemData.png" alt="La página Datos del sistema: un gráfico de lo que llena Datos del sistema, la lista Liberar ahora y el botón Liberar con su tamaño" width="720">
 </p>
 
+**Datos de usuario.** El mosaico muestra el espacio que ocupan las carpetas de cada cuenta local y la
+carpeta Compartido. El mapa se actualiza durante el análisis y el área de cada bloque refleja su tamaño
+medido. Selecciona un bloque o una fila para ver los archivos y subcarpetas. Los tamaños incluyen
+espacio compartido y purgable, por lo que pueden solaparse con otras categorías o superar el espacio
+usado. Si hay carpetas ilegibles o disponibles solo en la nube, el análisis queda incompleto.
+
 **Siri y Apple Intelligence.** Desactivado, MacSpace pone Siri en un idioma distinto del de tu Mac.
 Así es como macOS decide que Apple Intelligence no está disponible. Después MacSpace elimina los
 modelos que macOS conserva en el disco, que pueden ocupar unos 12 GB. Vuelve a activarlo y MacSpace
@@ -222,8 +228,9 @@ acepta clientes firmados por el mismo equipo de desarrollo que MacSpace. Consult
 **Elementos que no toca.** MacSpace solo mide cuánto espacio ocupan tus documentos, Fotos, Mail y
 Mensajes. Lista elementos grandes, como descargas sin terminar, imágenes de restauración de macOS y
 máquinas virtuales. Deja en paz los datos de otras apps y dice cómo limpiarlos desde la propia app.
-**No lee ni elimina tus archivos personales. No desactiva la Protección de integridad del sistema ni
-cambia el volumen del sistema sellado.**
+Datos de usuario registra los nombres, las rutas y los tamaños de los archivos. No lee su contenido ni
+los elimina. **No desactiva la Protección de integridad del sistema ni cambia el volumen del sistema
+sellado.**
 
 **Permisos durante el uso.** Todo botón que elimina las cachés de más de una app pide confirmación.
 **Liberar** en el historial de versiones de documentos, el registro del sistema, la Papelera y las
@@ -242,13 +249,13 @@ no se recuperan.
 
 ## Privacidad
 
-MacSpace no tiene análisis de uso, ni telemetría, ni informes de fallos, ni cuentas. Lo que mide,
-tu historial de limpiezas y tus ajustes se quedan en tu Mac, en
-`~/Library/Application Support/MacSpace/`. La red se usa para una sola cosa: las actualizaciones.
-MacSpace lee un pequeño feed de actualizaciones en GitHub y, si aceptas una actualización, la
-descarga de GitHub. No envía ningún perfil del sistema ni ningún identificador. Todos los
-archivos que escribe, y todo lo que lee, están en la [Política de Privacidad](PRIVACY.md) y en
-la [Política de Seguridad](SECURITY.md).
+MacSpace no tiene análisis de uso, ni telemetría, ni informes de fallos, ni cuentas. Las mediciones se
+quedan en tu Mac. El historial de limpiezas y los ajustes se guardan en `~/Library/Application
+Support/MacSpace/`. Los mapas de Datos de usuario se mantienen en memoria mientras la página está
+abierta. La red se usa para una sola cosa: las actualizaciones. MacSpace lee un pequeño feed de
+actualizaciones en GitHub y, si aceptas una actualización, la descarga de GitHub. No envía ningún
+perfil del sistema ni ningún identificador. Todos los archivos que escribe, y todo lo que lee, están en
+la [Política de Privacidad](PRIVACY.md) y en la [Política de Seguridad](SECURITY.md).
 
 ---
 

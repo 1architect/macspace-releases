@@ -35,11 +35,13 @@ enum DirectoryWalk {
     /// several threads at once, each with a `State` of its own (`makeState`); every state is returned, for the caller to add up.
     /// `unreadable` counts the folders that could not be listed (no permission, SIP), whose contents are left out.
     static func walk<State>(_ root: String, extended: Bool, pool: ScanPool? = nil, refusesLinks: Bool = false, makeState: @escaping () -> State,
+                            willListFolder: ((inout State, String) -> Void)? = nil,
                             visit: @escaping (inout State, _ path: () -> String, Entry) -> Step) -> (states: [State], unreadable: Int) {
         var rootInfo = stat()
         // A folder still only in the cloud is not listed: listing it would make the cloud app fetch it.
         guard lstat(root, &rootInfo) == 0, rootInfo.st_mode & S_IFMT == S_IFDIR, rootInfo.st_flags & UInt32(SF_DATALESS) == 0 else { return ([], 0) }
-        let walk = Walk(root: root, device: rootInfo.st_dev, extended: extended, pool: pool, refusesLinks: refusesLinks, makeState: makeState, visit: visit)
+        let walk = Walk(root: root, device: rootInfo.st_dev, extended: extended, pool: pool, refusesLinks: refusesLinks,
+                        makeState: makeState, willListFolder: willListFolder, visit: visit)
         walk.work(helper: false)
         walk.helpers.wait()
         return walk.result()
@@ -47,8 +49,9 @@ enum DirectoryWalk {
 
     /// Sequential walk with one state.
     static func walk<State>(_ root: String, extended: Bool, initial: State,
+                            willListFolder: ((inout State, String) -> Void)? = nil,
                             visit: @escaping (inout State, _ path: () -> String, Entry) -> Step) -> (state: State, unreadable: Int) {
-        let result = walk(root, extended: extended, pool: nil, makeState: { initial }, visit: visit)
+        let result = walk(root, extended: extended, pool: nil, makeState: { initial }, willListFolder: willListFolder, visit: visit)
         return (result.states.first ?? initial, result.unreadable)
     }
 
@@ -59,6 +62,7 @@ enum DirectoryWalk {
         let device: Int32
         let pool: ScanPool?
         let makeState: () -> State
+        let willListFolder: ((inout State, String) -> Void)?
         let visit: (inout State, () -> String, Entry) -> Step
         let helpers = DispatchGroup()
         private var states: [State] = []
@@ -72,6 +76,7 @@ enum DirectoryWalk {
         private let openFlags: Int32
 
         init(root: String, device: Int32, extended: Bool, pool: ScanPool?, refusesLinks: Bool, makeState: @escaping () -> State,
+             willListFolder: ((inout State, String) -> Void)?,
              visit: @escaping (inout State, () -> String, Entry) -> Step) {
             // One of the two: `open` refuses `O_NOFOLLOW` together with `O_NOFOLLOW_ANY` (EINVAL on 26B5101f), which made every folder
             // unreadable to the helper and every place it measures 0 bytes (the version history, the Spotlight index and the system
@@ -81,6 +86,7 @@ enum DirectoryWalk {
             self.device = device
             self.pool = pool
             self.makeState = makeState
+            self.willListFolder = willListFolder
             self.visit = visit
             folders = [root]
             list.bitmapcount = u_short(ATTR_BIT_MAP_COUNT)
@@ -132,6 +138,7 @@ enum DirectoryWalk {
             defer { buffer.deallocate() }
             var request = list
             while let folder = next(helper: helper) {
+                willListFolder?(&state, folder)
                 var found: [String] = []
                 let complete = Self.list(folder, &request, flags: openFlags, options: options, buffer: buffer, capacity: capacity, rootDevice: device) { name, entry in
                     var built: String?

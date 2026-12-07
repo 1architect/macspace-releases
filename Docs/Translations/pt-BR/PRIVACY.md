@@ -34,6 +34,7 @@ própria máquina. Nada disso sai do seu Mac.
 | Monitoramento do Apple Intelligence (só se você o ativar): o último estado que ele viu e um registro das mudanças | `~/Library/Application Support/MacSpace/ai-watch-state.json` e `~/Library/Logs/MacSpace/ai-watch.jsonl` |
 | Um backup do banco de dados de assinaturas do macOS, só se você remover assinaturas restantes do Apple Intelligence de contas apagadas | `/Library/Application Support/MacSpace/backups/` |
 | Downloads de atualizações | A pasta de cache do Sparkle, `~/Library/Caches/com.macspace.app/` |
+| Nomes, caminhos e tamanhos de arquivos em Dados do usuário | Na memória enquanto a página estiver aberta |
 
 Você pode apagar tudo isso quando quiser. O [README.md](README.md#desinstalar) lista os
 comandos. Apagar esses arquivos faz o MacSpace esquecer o histórico e os ajustes. Se você apagar os
@@ -61,8 +62,7 @@ lugar nenhum.
   dados de assinaturas de recursos do macOS, a lista de perfis de configuração instalados e o banco
   de dados da Conta Apple (somente leitura, para saber se a sincronização da Siri com o iCloud está
   ativada).
-- **Os nomes das contas de usuário deste Mac**, para dizer qual conta mantém o Apple Intelligence
-  ativado.
+- **Os nomes e as pastas pessoais das contas locais**, para mapear Dados do usuário e mostrar qual conta mantém o Apple Intelligence ativado.
 - **O estado do macOS:** a versão e o build, se a Proteção de Integridade do Sistema está ativada,
   se o Mac está inscrito em gerenciamento de dispositivo, os nomes dos processos em execução (para
   conferir se um interruptor do Debloat fez efeito) e algumas linhas do registro do sistema que

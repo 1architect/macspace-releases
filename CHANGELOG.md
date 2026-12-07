@@ -7,6 +7,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Added
+
+- User Data maps the space used by each local account and the Shared folder as it scans. Select a block or row to see what takes up space inside.
+
 ## [1.1.5] - 2026-10-21
 
 ### Changed

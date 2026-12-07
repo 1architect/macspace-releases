@@ -143,6 +143,9 @@ About MacSpace is the app menu’s About command (also in the status menu), usin
     still lands in it. The page's items are only the breakdown: what they leave out of the total is a "Not identified" block, so a
     rule that goes wrong shows as a measured amount instead of a wrong total. The same places decide which items are System Data
     (`SystemDataItem.elsewhereBytes`). The debug command `settings:<file.json>` writes the reading.
+    The dashboard also opens User Data, an on-demand view over local homes and Shared. `UserDataBrowser` owns the scan tasks
+    and drops their in-memory results when the page closes. `FileTreeMap` walks metadata via `DirectoryWalk` and publishes
+    snapshots for the current folder. The view uses the shell's Back button for both the dashboard and folder navigation.
 13. **Onboarding** (`Onboarding`): on a new install, in place of the dashboard, one screen per missing permission (Full Disk Access,
     the helper, notifications), then a last one saying how much can be freed; each an animated symbol, a headline, one line and one
     button. No welcome screen: it starts with what MacSpace needs. Steps already granted are left out (all granted: no onboarding);

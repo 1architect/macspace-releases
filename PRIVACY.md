@@ -34,6 +34,7 @@ own machine. None of it leaves your Mac.
 | Apple Intelligence watch (only if you turn it on): the last state it saw, and a log of changes | `~/Library/Application Support/MacSpace/ai-watch-state.json` and `~/Library/Logs/MacSpace/ai-watch.jsonl` |
 | A backup of macOS's subscription database, only if you remove leftover Apple Intelligence subscriptions of deleted accounts | `/Library/Application Support/MacSpace/backups/` |
 | Update downloads | Sparkle's cache folder, `~/Library/Caches/com.macspace.app/` |
+| User Data file names, locations and sizes | In memory while the User Data page is open |
 
 You can delete all of it at any time. [README.md](README.md#uninstall) lists the commands.
 Deleting these files makes MacSpace forget its history and settings. If you delete the Debloat
@@ -57,7 +58,7 @@ MacSpace reads these things on your Mac, to do its job. It does not send any of 
 - **A few system files:** the Apple Intelligence eligibility file, macOS's database of asset
   subscriptions, the list of installed configuration profiles, and the Apple Account database
   (read only, to learn whether Siri's iCloud sync is on).
-- **The names of the user accounts on this Mac**, to say which account keeps Apple Intelligence on.
+- **The names and home folders of local user accounts on this Mac**, to map User Data and say which account keeps Apple Intelligence on.
 - **The state of macOS:** its version and build, whether System Integrity Protection is on, whether
   the Mac is enrolled in device management, the names of running processes (to check that a
   Debloat switch took effect), and a few lines of the system log that record macOS's own analytics
