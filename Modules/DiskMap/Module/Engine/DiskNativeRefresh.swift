@@ -64,7 +64,6 @@ extension DiskDatabase {
         }
     }
     func finishNativeRefresh(cancelled: () -> Bool, progress: ((Double) -> Void)? = nil) throws -> Bool {
-        let started = Date()
         if cancelled() { throw CancellationError() }
         try resolvePendingParents()
         let changedBundle = try query("SELECT 1 FROM refresh_dirs r JOIN dirs d ON d.id=r.id WHERE r.complete=1 AND COALESCE(d.bundle,'') IS NOT r.bundle LIMIT 1") > 0
@@ -81,12 +80,8 @@ extension DiskDatabase {
             if cancelled() { throw CancellationError() }
             try Task.checkCancellation()
         }
-        DiskScanMetrics.phase("native-missing-branches", since: started)
-        let linksStarted = Date()
         try refreshUnreadableLinks()
-        DiskScanMetrics.phase("native-retained-links", since: linksStarted)
         progress?(0.2)
-        let mergeStarted = Date()
         // Drive both sides of the merge in primary-key order. The staged rows for a complete
         // directory are independent once retained aliases have received their updated allocation.
         var count: UInt64 = 0
@@ -110,7 +105,6 @@ extension DiskDatabase {
         }
         if cancelled() { throw CancellationError() }
         try Task.checkCancellation()
-        DiskScanMetrics.phase("native-entry-merge", since: mergeStarted)
         try execute("UPDATE dirs SET direct=r.direct,bundle=r.bundle,readable=r.readable,uid=COALESCE(r.uid,dirs.uid),items=r.items FROM refresh_dirs r WHERE dirs.id=r.id AND r.complete=1 AND (dirs.direct IS NOT r.direct OR COALESCE(dirs.bundle,'') IS NOT r.bundle OR dirs.readable IS NOT r.readable OR dirs.uid IS NOT COALESCE(r.uid,dirs.uid) OR dirs.items IS NOT r.items)")
         try execute("UPDATE dirs SET readable=0 WHERE id IN (SELECT id FROM refresh_dirs WHERE complete=0) AND readable<>0")
         try execute("DROP TABLE refresh_entries; DROP TABLE refresh_dirs")

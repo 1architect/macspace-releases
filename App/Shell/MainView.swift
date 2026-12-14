@@ -384,13 +384,13 @@ public struct MainView: View {
     private func close() {
         guard let open = layer, isOpen else { return }
         // Back on All done returns to this module, without closing its tile or rescanning it.
-        if let handle = open.destination.moduleID.flatMap { host.handle(for: $0) }, handle.isShowingCompletion {
+        if let handle = open.destination.moduleID.flatMap({ host.handle(for: $0) }), handle.isShowingCompletion {
             handle.dismissCompletion()
             handle.groupPath = []
             return
         }
         // A group's page goes back to the page under it: another group's, or its module's.
-        if let handle = open.destination.moduleID.flatMap { host.handle(for: $0) }, !handle.groupPath.isEmpty {
+        if let handle = open.destination.moduleID.flatMap({ host.handle(for: $0) }), !handle.groupPath.isEmpty {
             handle.popGroup()
             return
         }
@@ -430,7 +430,7 @@ private struct PageTitle: View {
     let title: (Destination) -> String
 
     var body: some View {
-        if let handle = destination.moduleID.flatMap { host.handle(for: $0) } {
+        if let handle = destination.moduleID.flatMap({ host.handle(for: $0) }) {
             ModulePageTitle(handle: handle, usesScreenTitle: destination == .storage)
         } else if destination == .settings {
             let parts = title(destination).components(separatedBy: " › ")

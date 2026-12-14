@@ -62,10 +62,20 @@ public enum AppNames {
 
     private static let cache = NameCache()
 
-    /// `raw` as people read it: the app's name when it is an identifier (or a folder named after one), `raw` itself otherwise.
+    /// `raw` as people read it: the app's name when it is an identifier (or a folder named after one), `raw` normalized otherwise.
     public static func display(_ raw: String, lookup: Lookup? = nil) -> String {
-        guard looksLikeBundleIdentifier(raw) else { return raw }
-        return name(for: raw, lookup: lookup)
+        guard looksLikeBundleIdentifier(raw) else { return normalizedCase(raw) }
+        return normalizedCase(name(for: raw, lookup: lookup))
+    }
+
+    /// Normalizes all-uppercase words of 4+ letters (e.g. "PODCAST" -> "Podcast") while keeping short acronyms (UTM, AI, PDF) intact.
+    public static func normalizedCase(_ raw: String) -> String {
+        raw.split(separator: " ", omittingEmptySubsequences: false).map { part -> String in
+            let letters = part.filter(\.isLetter)
+            guard letters.count >= 4, letters.allSatisfy(\.isUppercase) else { return String(part) }
+            guard let first = part.first else { return "" }
+            return first.uppercased() + part.dropFirst().lowercased()
+        }.joined(separator: " ")
     }
 
     /// The app's name for a bundle identifier: the installed app's own, else a running app's, else the app an extension or a helper
@@ -128,7 +138,7 @@ public enum AppNames {
         }
         let text = words.trimmingCharacters(in: .whitespaces)
         guard let first = text.first else { return identifier }
-        return first.uppercased() + text.dropFirst()
+        return normalizedCase(first.uppercased() + text.dropFirst())
     }
 
     /// `com.example.App`: two dots or more, no spaces.

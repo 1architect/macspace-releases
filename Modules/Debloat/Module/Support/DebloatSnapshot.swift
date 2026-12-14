@@ -70,28 +70,21 @@ actor DebloatStore {
         let profiles = LockedArray<[InstalledProfile]?>(repeating: nil, count: 1)
         // The profile command has no dependency on the environment or on the process list.
         DispatchQueue.global(qos: LoadWorkPriority.current).async(group: profilesReady) {
-            let result = ModuleLoadMetrics.measure("debloat", "installed-profiles") {
-                LiveDebloatSystem(targetUser: nil).installedProfiles()
-            }
-            profiles.set(0, result)
+            profiles.set(0, LiveDebloatSystem(targetUser: nil).installedProfiles())
         }
         var processes: [RunningProcess]?
-        let environment = ModuleLoadMetrics.measure("debloat", "environment") {
-            system.environment {
-                let observed = ModuleLoadMetrics.measure("debloat", "processes") { system.processes() }
-                processes = observed
-                return observed
-            }
+        let environment = system.environment {
+            let observed = system.processes()
+            processes = observed
+            return observed
         }
         progress.report(0.15)
         // Only the controls meant for this build (the analytics switch on a release build, its profile on a beta), and a retired
         // one only where it is still applied.
         let offered = engine.controls.filter { $0.isOffered(in: environment) }
-        let inspection = ModuleLoadMetrics.measure("debloat", "inspection") {
-            profilesReady.wait()
-            return engine.inspection(of: offered, installedProfiles: profiles.values[0], processes: processes,
-                                     progress: progress.part(0.15...0.85))
-        }
+        profilesReady.wait()
+        let inspection = engine.inspection(of: offered, installedProfiles: profiles.values[0], processes: processes,
+                                           progress: progress.part(0.15...0.85))
         let statuses = Dictionary(inspection.statuses.map { ($0.controlID, $0) }, uniquingKeysWith: { first, _ in first })
         let controls = offered.filter { control in isShown(control, in: environment, status: { statuses[control.id] ?? engine.status(of: control) }) }
         progress.report(0.9)

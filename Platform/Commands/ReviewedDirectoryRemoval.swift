@@ -18,14 +18,19 @@ public enum ReviewedDirectoryRemoval {
         public init?(_ path: String) {
             var value = stat()
             guard lstat(path, &value) == 0, value.st_mode & S_IFMT == S_IFDIR,
-                  value.st_uid == getuid(), value.st_flags & ReviewedDirectoryRemoval.protectedFlags == 0 else { return nil }
+                  value.st_uid == getuid(), value.st_flags & ReviewedDirectoryRemoval.protectedDirectoryFlags == 0 else { return nil }
             self.init(value)
         }
         fileprivate init(_ value: stat) {
             self.init(device: value.st_dev, inode: value.st_ino, uid: value.st_uid,
                       modifiedSeconds: Int64(value.st_mtimespec.tv_sec), modifiedNanos: Int64(value.st_mtimespec.tv_nsec))
         }
-        fileprivate func matches(_ value: stat) -> Bool { self == Identity(value) }
+        fileprivate func matches(_ value: stat) -> Bool {
+            if value.st_mode & S_IFMT == S_IFDIR {
+                return device == value.st_dev && inode == value.st_ino && uid == value.st_uid
+            }
+            return self == Identity(value)
+        }
     }
     public struct Target: Sendable {
         public let path: String
@@ -44,7 +49,8 @@ public enum ReviewedDirectoryRemoval {
         }
     }
 
-    private static let protectedFlags = UInt32(SF_DATALESS | SF_RESTRICTED | SF_IMMUTABLE | UF_IMMUTABLE | SF_APPEND | UF_APPEND | SF_NOUNLINK | UF_DATAVAULT | SF_FIRMLINK)
+    private static let protectedFlags = UInt32(SF_RESTRICTED | SF_IMMUTABLE | UF_IMMUTABLE | SF_APPEND | UF_APPEND | SF_NOUNLINK | UF_DATAVAULT | SF_FIRMLINK)
+    private static let protectedDirectoryFlags = protectedFlags | UInt32(SF_DATALESS)
     private static let maxDepth = 48, maxEntries = 100_000, maxTargets = 32
     private static let maxManifestBytes = 64 * 1024 * 1024
 
@@ -124,8 +130,10 @@ public enum ReviewedDirectoryRemoval {
     /// Narrow cleanup adapters authorize roots independently before calling the descriptor primitive.
     public static func cleanupIdentity(_ path: String) -> Identity? {
         var info = stat()
-        guard lstat(path, &info) == 0, info.st_uid == getuid(),
-              [S_IFREG, S_IFDIR].contains(info.st_mode & S_IFMT), info.st_flags & protectedFlags == 0 else { return nil }
+        guard lstat(path, &info) == 0, info.st_uid == getuid() else { return nil }
+        let kind = info.st_mode & S_IFMT
+        let blocked = kind == S_IFDIR ? protectedDirectoryFlags : protectedFlags
+        guard [S_IFREG, S_IFDIR].contains(kind), info.st_flags & blocked == 0 else { return nil }
         return Identity(info)
     }
     private static func canonicalCleanupPath(_ path: String) -> String {
@@ -159,7 +167,7 @@ public enum ReviewedDirectoryRemoval {
             guard target.expected.uid == uid || (getuid() == 0 && target.expected.uid == 0) else {
                 throw Failure(target.path, "Authorized target has a different owner")
             }
-            let item = try Prepared(target, home: home, permitsSymbolicLinks: true, authorizedUID: uid)
+            let item = try Prepared(target, home: home, permitsSymbolicLinks: true, permitsOrphanedSockets: true, authorizedUID: uid)
             try item.preflight(entries: &entries)
             items.append(item)
         }
@@ -236,19 +244,31 @@ public enum ReviewedDirectoryRemoval {
     private static func sameObject(_ a: stat, _ b: stat) -> Bool {
         a.st_dev == b.st_dev && a.st_ino == b.st_ino && a.st_uid == b.st_uid && a.st_mode == b.st_mode
     }
-    private static func unchanged(_ a: stat, _ b: stat, afterRename: Bool = false) -> Bool {
-        guard sameObject(a, b), a.st_flags == b.st_flags, a.st_size == b.st_size, a.st_nlink == b.st_nlink,
+    private static func unchanged(_ a: stat, _ b: stat, afterRename: Bool = false, expectedLinkDelta: Int = 0) -> Bool {
+        let expectedLinks = Int(b.st_nlink) - expectedLinkDelta
+        guard sameObject(a, b), a.st_flags == b.st_flags, a.st_size == b.st_size,
+              expectedLinks > 0, Int(a.st_nlink) == expectedLinks,
               a.st_mtimespec.tv_sec == b.st_mtimespec.tv_sec, a.st_mtimespec.tv_nsec == b.st_mtimespec.tv_nsec else { return false }
-        return afterRename || (a.st_ctimespec.tv_sec == b.st_ctimespec.tv_sec && a.st_ctimespec.tv_nsec == b.st_ctimespec.tv_nsec)
+        return afterRename || expectedLinkDelta > 0 || (a.st_ctimespec.tv_sec == b.st_ctimespec.tv_sec && a.st_ctimespec.tv_nsec == b.st_ctimespec.tv_nsec)
     }
     private static func safe(_ value: stat, device: Int32, path: String, permitsSymbolicLinks: Bool = false,
                              permitsSocket: Bool = false, authorizedUID: uid_t? = nil) throws {
+        guard value.st_uid == getuid() || authorizedUID == value.st_uid else {
+            throw Failure(path, "Owned by another account")
+        }
+        guard value.st_dev == device else {
+            throw Failure(path, "Crosses a mount point")
+        }
         let kind = value.st_mode & S_IFMT
-        let allowedType = kind == S_IFDIR || (value.st_nlink == 1 && (kind == S_IFREG || permitsSocket && kind == S_IFSOCK))
+        let blocked = kind == S_IFDIR ? protectedDirectoryFlags : protectedFlags
+        guard value.st_flags & blocked == 0 else {
+            throw Failure(path, "Protected by macOS")
+        }
+        let allowedType = kind == S_IFDIR || kind == S_IFREG
+            || (permitsSocket && kind == S_IFSOCK && value.st_nlink == 1)
             || (permitsSymbolicLinks && kind == S_IFLNK)
-        guard value.st_uid == getuid() || authorizedUID == value.st_uid,
-              value.st_dev == device, value.st_flags & protectedFlags == 0, allowedType else {
-            throw Failure(path, "Unsafe owner, mount, flags, link, or file type")
+        guard allowedType else {
+            throw Failure(path, "Unsupported file type")
         }
     }
 
@@ -380,6 +400,7 @@ public enum ReviewedDirectoryRemoval {
         var top: Descriptor?
         var mount = ""
         var bytes: UInt64 = 0
+        var unlinkedHardLinks: [UInt64: Int] = [:]
         var parent: Int32 { ancestors.last!.fd }
         var leaf: String { parts.last! }
 
@@ -528,14 +549,15 @@ public enum ReviewedDirectoryRemoval {
             let permitsSocket = permitsOrphanedSockets && depth > 0
             try safe(current, device: top!.initial.st_dev, path: path, permitsSymbolicLinks: permitsSymbolicLinks,
                      permitsSocket: permitsSocket, authorizedUID: authorizedUID)
-            guard unchanged(current, expected) else { throw Failure(path, "Entry changed since preflight") }
+            let linkDelta = expected.st_mode & S_IFMT == S_IFREG ? (unlinkedHardLinks[expected.st_ino] ?? 0) : 0
+            guard unchanged(current, expected, expectedLinkDelta: linkDelta) else { throw Failure(path, "Entry changed since preflight") }
             try validateSocket(current, parent: source, name: name, path: path)
             let slot = UUID().uuidString
             guard renameatx_np(source, name, stage, slot, UInt32(RENAME_EXCL)) == 0 else { throw failure(path, "Cannot guard directory entry") }
             let preserved = stagePath + "/" + slot
             do {
                 let moved = try named(stage, slot, path: path)
-                guard unchanged(moved, expected, afterRename: true) else { throw Failure(path, "Entry replaced during guarded rename") }
+                guard unchanged(moved, expected, afterRename: true, expectedLinkDelta: linkDelta) else { throw Failure(path, "Entry replaced during guarded rename") }
                 if expected.st_mode & S_IFMT == S_IFDIR {
                     let directory = try Descriptor(openat(stage, slot, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC), path: path)
                     guard unchanged(directory.initial, moved) else { throw Failure(path, "Staged directory changed") }
@@ -557,6 +579,9 @@ public enum ReviewedDirectoryRemoval {
                     guard unchanged(final, moved) else { throw Failure(path, "Staged file changed") }
                     try validateSocket(final, parent: stage, name: slot, path: path)
                     guard unlinkat(stage, slot, 0) == 0 else { throw failure(path, "Cannot unlink reviewed file") }
+                    if expected.st_mode & S_IFMT == S_IFREG, expected.st_nlink > 1 {
+                        unlinkedHardLinks[expected.st_ino, default: 0] += 1
+                    }
                 }
             } catch {
                 // EXCL preserves any new entry at the original name. A failed restore stays visible in Failure.

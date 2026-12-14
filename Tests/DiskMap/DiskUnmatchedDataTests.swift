@@ -182,16 +182,52 @@ final class DiskUnmatchedDataTests: DiskSecurityFixtureCase {
         try guardedFixture { home, first in
             let second = home + "/Library/Application Support/org.example.second"
             try FileManager.default.createDirectory(atPath: second, withIntermediateDirectories: true)
-            let outside = home + "/outside"
-            try Data("keep".utf8).write(to: URL(fileURLWithPath: outside))
-            try FileManager.default.createSymbolicLink(atPath: second + "/alias", withDestinationPath: outside)
+            XCTAssertEqual(mkfifo(second + "/pipe", 0o600), 0)
             let candidates = [first, second].map { AppLeftover(identifier: ($0 as NSString).lastPathComponent, path: $0, bytes: 8, identity: AppFileIdentity(path: $0)) }
             var removed: [String] = []
             let result = try XCTUnwrap(DiskUnmatchedRemoval.execute(ids: Set(candidates.map(\.choiceID)), candidates: candidates, home: home, remove: { removed.append($0) }))
             XCTAssertEqual(removed, [first])
-            XCTAssertTrue(result.failures.contains { $0.contains(second + "/alias") })
+            XCTAssertTrue(result.failures.contains { $0.contains(second + "/pipe") })
             XCTAssertTrue(FileManager.default.fileExists(atPath: first + "/nested/payload"))
-            XCTAssertEqual(try String(contentsOfFile: outside, encoding: .utf8), "keep")
+        }
+    }
+
+    func testUnmatchedRemovalHandlesContainerSymlinksHardLinksOrphanedSocketsAndBenignMtimeDrift() throws {
+        try guardedFixture { home, path in
+            let outside = home + "/outside"
+            try FileManager.default.createDirectory(atPath: outside, withIntermediateDirectories: false)
+            let externalFile = outside + "/keep.txt"
+            try Data("keep".utf8).write(to: URL(fileURLWithPath: externalFile))
+            // Standard macOS container symlink + hard-linked cache blob + orphaned Unix socket
+            try FileManager.default.createSymbolicLink(atPath: path + "/Music", withDestinationPath: outside)
+            let blobSource = path + "/nested/blob-a"
+            let blobLink = path + "/nested/blob-b"
+            try Data("webkit-blob".utf8).write(to: URL(fileURLWithPath: blobSource))
+            XCTAssertEqual(link(blobSource, blobLink), 0)
+            let socketPath = path + "/bridge.sock"
+            let fd = socket(AF_UNIX, SOCK_STREAM, 0)
+            XCTAssertGreaterThanOrEqual(fd, 0)
+            var address = sockaddr_un()
+            address.sun_family = sa_family_t(AF_UNIX)
+            let pathCapacity = MemoryLayout.size(ofValue: address.sun_path)
+            withUnsafeMutablePointer(to: &address.sun_path) {
+                $0.withMemoryRebound(to: CChar.self, capacity: pathCapacity) { dest in
+                    _ = socketPath.withCString { strncpy(dest, $0, pathCapacity - 1) }
+                }
+            }
+            let bindResult = withUnsafePointer(to: &address) {
+                $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { Darwin.bind(fd, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) }
+            }
+            XCTAssertEqual(bindResult, 0)
+            close(fd)
+
+            let candidate = AppLeftover(identifier: "org.example.unmatched", path: path, bytes: 8, identity: AppFileIdentity(path: path))
+            // Simulate benign macOS mtime touch on the container root after review.
+            try FileManager.default.setAttributes([.modificationDate: Date().addingTimeInterval(60)], ofItemAtPath: path)
+            let result = try XCTUnwrap(DiskUnmatchedRemoval.execute(ids: [candidate.choiceID], candidates: [candidate], home: home))
+            XCTAssertTrue(result.failures.isEmpty, result.failures.joined(separator: "\n"))
+            XCTAssertFalse(FileManager.default.fileExists(atPath: path))
+            XCTAssertEqual(try String(contentsOfFile: externalFile, encoding: .utf8), "keep")
         }
     }
 

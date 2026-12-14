@@ -209,11 +209,20 @@ public struct SystemDataModule: MacSpaceModule, ModulePresentationReading {
         let working = loc("Freeing space")
         // The bar moves at once, and through the quitting too: an app that asks to save can take a while, and the button stood still.
         func at(_ share: Double) -> Double { span.lowerBound + (span.upperBound - span.lowerBound) * share }
-        let quitting = quitApps ? entries.indices.filter { entries[$0].open } : []
+        let liveApps = quitApps ? SystemDataInspector.liveRunningApps() : []
+        let liveProcesses = quitApps ? (ProcessCheck.live.processes() ?? []) : []
+        func isRunningNow(_ entry: CacheEntry) -> Bool {
+            guard !entry.owners.isEmpty else { return false }
+            return (entry.exactOwners
+                ? ProcessCheck.runningApp(entry.owners, apps: liveApps, processes: liveProcesses, appPath: ProcessCheck.liveAppPath)
+                : ProcessCheck.runningOwner(entry.owners, apps: liveApps, processes: liveProcesses, appPath: ProcessCheck.liveAppPath)) != nil
+        }
+        let quitting = quitApps ? entries.indices.filter { entries[$0].open || isRunningNow(entries[$0]) } : []
         let quitShare = quitting.isEmpty ? 0.0 : 0.3
         progress(ActionProgress(fraction: at(0.03), message: working))
         for (step, index) in quitting.enumerated() {
             if await AppQuitter.quit(entries[index].owners, exact: entries[index].exactOwners) { entries[index].open = false }
+            else { entries[index].open = true }
             progress(ActionProgress(fraction: at(0.03 + (quitShare - 0.03) * Double(step + 1) / Double(quitting.count)), message: working))
         }
         let before = DataVolume.freeBytes()
@@ -525,8 +534,16 @@ extension SymbolicationCacheResult: HelperCleanup {
 
 extension SystemDataCleanupResult {
     var summary: String {
-        if movedToTrash == true { return "\(itemID): \(detail)" }
-        return "\(deleted ? "Deleted" : "Skipped"): \(itemID). \(detail)"
+        let label = Self.displayLabel(for: itemID)
+        if movedToTrash == true { return "\(label): \(detail)" }
+        return deleted ? "\(label): \(detail)" : "\(label): \(detail)"
+    }
+
+    private static func displayLabel(for id: String) -> String {
+        for prefix in ["appcache:", "containercache:", "supportcache:", "usercache:", "clone:", "dev:"] where id.hasPrefix(prefix) {
+            return AppNames.display(String(id.dropFirst(prefix.count)))
+        }
+        return AppNames.display(id)
     }
 }
 

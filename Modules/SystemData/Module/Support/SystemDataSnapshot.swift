@@ -277,35 +277,22 @@ actor SystemDataStore {
     /// and what was read beside it (`progress`, up to `scanned`).
     static func liveSnapshot(progress: LoadProgressRelay) -> SystemDataSnapshot {
         let cloudRevision = CloudDownloadRemovals.shared.changes().revision
-        let lease = DirectoryListingArchive.experimentalLease()
-        defer { lease?.finish() }
-        let archive = lease?.archive
-        let sizingPool = ScanPool(free: SystemDataInspector.scanHelpers, archive: archive)
-        // Read while the disk is: Homebrew's dry runs take a second or two, System Settings' categories added 10 seconds to every
-        // scan one after the other, and CacheDelete computes a fresh figure for each of its services.
-        let homebrew = Background { ModuleLoadMetrics.measure("system-data", "homebrew") { HomebrewCleanup.plan() } }
-        let developer = Background { ModuleLoadMetrics.measure("system-data", "developer-caches") { DeveloperCaches.scan() } }
-        let categoryPlan = Background {
-            ModuleLoadMetrics.measure("system-data", "category-plan") { SettingsStorageMeter().prepareCategories() }
-        }
-        let settings = Background { ModuleLoadMetrics.measure("system-data", "storage-categories") {
+        let sizingPool = ScanPool(free: SystemDataInspector.scanHelpers)
+        // Read while the disk is: Homebrew's dry runs, System Settings' categories, and CacheDelete estimates run concurrently.
+        let homebrew = Background { HomebrewCleanup.plan() }
+        let developer = Background { DeveloperCaches.scan() }
+        let categoryPlan = Background { SettingsStorageMeter().prepareCategories() }
+        let settings = Background {
             var meter = SettingsStorageMeter()
             meter.sizingPool = sizingPool
             return meter.measure(using: categoryPlan.value)
-        } }
-        let purgeableServices = Background {
-            ModuleLoadMetrics.measure("system-data", "cache-delete") {
-                SnapshotEstimateScheduling.shared.broad { livePurgeableServices() }
-            }
         }
-        let assetFamilies = Background { ModuleLoadMetrics.measure("system-data", "asset-families") { AssetFamilyScanner().scan() } }
-        // The cloud folders' uploaded copies too: walked after the disk, they held the scan at 75% for 2.5 seconds (2026-10-22).
-        let cloudSources = Background { ModuleLoadMetrics.measure("system-data", "cloud-copies") { PurgeableDocuments.scan(maxAge: 600) } }
-        let report = ModuleLoadMetrics.measure("system-data", "inspect") {
-            var inspector = SystemDataInspector(claimedPlaces: { categoryPlan.value.claimedPlaces })
-            inspector.sizingPool = sizingPool
-            return inspector.inspect(progress: progress.part(0...0.65))
-        }
+        let purgeableServices = Background { SnapshotEstimateScheduling.shared.broad { livePurgeableServices() } }
+        let assetFamilies = Background { AssetFamilyScanner().scan() }
+        let cloudSources = Background { PurgeableDocuments.scan(maxAge: 600) }
+        var inspector = SystemDataInspector(claimedPlaces: { categoryPlan.value.claimedPlaces })
+        inspector.sizingPool = sizingPool
+        let report = inspector.inspect(progress: progress.part(0...0.65))
         let services = purgeableServices.value
         progress.report(0.7)
         let purgeable = services[CacheDeleteService.mobileAsset].map { PurgeHoldouts.shared.freeable(CacheDeleteService.mobileAsset, estimate: $0) }

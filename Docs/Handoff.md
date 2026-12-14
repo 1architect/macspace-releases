@@ -311,7 +311,6 @@ released on 2026-10-07: GitHub release `v1.0.0`, the update feed, and the cask `
 
 ## Open work
 
-- Security fixes and implementation backlog: maintain the [single security handoff](Disk-Final-Security-Review.md), including database encryption, the no-Keychain-popup requirement, cleanup consent and verification. Do not create separate security task documents.
 - Siri screen: a button for "remove orphan subscriptions" through the helper (today it points to a command that needs `sudo`).
 - Debloat in a virtual machine still shows controls that cannot take effect there.
 - Per-document breakdown of the version history, so users can choose what to delete.

@@ -56,6 +56,9 @@
 "Deleting" = "削除中";
 "Desktop" = "デスクトップ";
 "Developer cleanup" = "開発用データのクリーンアップ";
+"Disk inventory changed. Refresh and try again." = "ディスク一覧が変更されました。更新してもう一度お試しください。";
+"Disk inventory is incomplete. Wait for the scan to finish." = "ディスク一覧が不完全です。スキャンの完了をお待ちください。";
+"Disk inventory is unavailable." = "ディスク一覧を利用できません。";
 "Documents" = "書類";
 "Documents and media, including smaller files, not modified for over a year. This does not establish when they were last used or whether they can be deleted." = "小さいファイルを含む、1年以上変更されていない書類とメディアです。最終使用日や削除の可否を示すものではありません。";
 "Downloads" = "ダウンロード";
@@ -66,6 +69,7 @@
 "Explore disk" = "ディスクを調べる";
 "Explore disk usage, uninstall apps and remove large files." = "ディスク使用量を調べ、アプリをアンインストールし、大きなファイルを削除します。";
 "File changed since selection. Review it again." = "選択後にファイルが変更されました。再確認してください。";
+"File removal is using this selection. Wait for it to finish." = "ファイル削除でこの選択を使用中です。完了までお待ちください。";
 "File removal settings changed. Reopen the list and confirm again." = "ファイル削除の設定が変更されました。リストを開き直して確認してください。";
 "File types" = "ファイルの種類";
 "Files changed. Reopen the list and review your selection again." = "ファイルが変更されました。リストを開き直して選択内容を確認してください。";
@@ -88,6 +92,7 @@
 "Install the helper in Settings" = "設定でヘルパーをインストール";
 "Installed app. Removal is limited to the exact reviewed targets." = "インストール済みアプリです。確認した対象のみ削除します。";
 "Installers" = "インストーラ";
+"Invalid selection." = "無効な選択です。";
 "Inventory incomplete" = "一覧が不完全です";
 "Large files" = "大きなファイル";
 "Large files and duplicates" = "大きなファイルと重複ファイル";
@@ -151,8 +156,8 @@
 "Quit the selected apps before uninstalling them." = "選択したアプリを終了してからアンインストールしてください。";
 "Quits the apps and permanently deletes selected data." = "アプリを終了し、選択したデータを完全に削除します。";
 "Quits the apps and trashes selected data." = "アプリを終了し、選択したデータをゴミ箱に移動します。";
-"Reading apps…" = "アプリを読み込み中…";
-"Reading files…" = "ファイルを読み取り中…";
+"Reading apps" = "アプリを読み込み中";
+"Reading files" = "ファイルを読み取り中";
 "Recommended" = "おすすめ";
 "Removal was canceled." = "削除はキャンセルされました。";
 "Reopen the list and confirm deletion again." = "リストを開き直して削除を確認してください。";
@@ -178,6 +183,8 @@
 "Selected files" = "選択したファイル";
 "Selected files changed or are open. Review them again." = "選択したファイルが変更されたか開かれています。再確認してください。";
 "Selected files changed or are unavailable. Review your selection again." = "選択したファイルが変更されたか利用できません。選択内容を再確認してください。";
+"Selected files changed. Review them again." = "選択したファイルが変更されました。もう一度確認してください。";
+"Selection is not locked for removal." = "選択項目を削除する準備ができていません。";
 "Shared data" = "共有データ";
 "Show files smaller than 100 MB" = "100 MB未満のファイルを表示";
 "Show smaller files" = "小さいファイルを表示";
@@ -211,11 +218,13 @@
 "This folder and all its contents will be moved to Trash." = "このフォルダとそのすべての内容をゴミ箱に移動します。";
 "This folder cannot be deleted here." = "このフォルダはここでは削除できません。";
 "This folder is empty." = "このフォルダは空です。";
+"This folder is unreadable. Its files were not added to the selection." = "このフォルダは読み取れません。中のファイルは選択に追加されませんでした。";
 "This permanently deletes only the selected app-data folders." = "選択したアプリデータのフォルダのみを完全に削除します。";
 "This permanently deletes only the selected app-data locations." = "選択したアプリデータの場所のみを完全に削除します。";
 "This permanently deletes the file." = "このファイルは完全に削除されます。";
 "This permanently deletes the folder and all its contents." = "このフォルダとそのすべての内容を完全に削除します。";
 "This permanently deletes the selected files." = "選択したファイルは完全に削除されます。";
+"This selection expired. Review the files again." = "この選択は期限切れになりました。ファイルをもう一度確認してください。";
 "Uncertain ownership" = "所有関係が不明";
 "Uninstall" = "アンインストール";
 "Uninstall %@?" = "%@をアンインストールしますか？";

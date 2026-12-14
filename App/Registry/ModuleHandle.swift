@@ -2,7 +2,6 @@ import Foundation
 import MacSpacePlatform
 import MacSpaceSdk
 import SwiftUI
-import OSLog
 
 private final class FinishedChoiceProgress: @unchecked Sendable {
     private let lock = NSLock()
@@ -16,21 +15,6 @@ private final class FinishedChoiceProgress: @unchecked Sendable {
 /// One module as the app sees it: its manifest, whether it is running, and the latest screen it produced.
 @MainActor
 public final class ModuleHandle: ObservableObject, Identifiable {
-    #if MACSPACE_DEV
-    private static let loadLogger = Logger(subsystem: "com.macspace", category: "LoadContinuity")
-    #endif
-    static func logLoad(_ event: @autoclosure () -> String) {
-        #if MACSPACE_DEV
-        let message = event()
-        loadLogger.notice("\(message, privacy: .public)")
-        #endif
-    }
-    func traceLoad(_ event: @autoclosure () -> String) {
-        #if MACSPACE_DEV
-        guard id == "com.macspace.disk-map" else { return }
-        Self.logLoad("\(event()) gen=\(refreshGeneration) flight=\(readFlight != nil) watched=\(isWatched) windowVisible=\(windowIsVisible) pageVisible=\(screenIsVisible) screen=\(screen != nil) reloading=\(isReloading) refreshing=\(isRefreshing) progress=\(loading?.reported ?? -1)")
-        #endif
-    }
     public enum State: Equatable {
         case off
         case incompatible(String)
@@ -61,7 +45,7 @@ public final class ModuleHandle: ObservableObject, Identifiable {
     @Published public private(set) var isRereading = false
     private var rereadGeneration: Int?
     @Published public private(set) var progress: ActionProgress?
-    @Published public private(set) var lastResult: ActionResult?
+    @Published public internal(set) var lastResult: ActionResult?
     /// An action the user started from a page button, or automatic cleanup, is running: the menu bar icon animates, and
     /// block charts use `ChartMotion` until the figures after it are in.
     @Published public private(set) var isCleaning = false
@@ -95,24 +79,13 @@ public final class ModuleHandle: ObservableObject, Identifiable {
         didSet {
             cancelRequestedPage()
             invalidatePendingSelections()
-            let scopes = [screen?.selection?.scope].compactMap { $0 } + groupPath.compactMap { id in
-                pages[id]?.selection?.scope ?? navigationRow(id)?.selection?.scope
-            }
-            let retained = Set(groupPath + scopes).union(sessionScopes).union(chosen.keys.filter { id in
-                screen.flatMap { ScreenView.row(id, in: $0) }?.selection?.save != nil
-            })
-            chosen = chosen.filter { retained.contains($0.key) }
-            chosenAll = chosenAll.filter { retained.contains($0.key) }
-            scopedChoices = scopedChoices.filter { retained.contains($0.key) }
-            scopedReviewed = scopedReviewed.filter { retained.contains($0.key) }
-            scopedOrigins = scopedOrigins.filter { retained.contains($0.key) }
-            ephemeralScopes.formIntersection(retained)
+            pruneSelectionsForGroupPath()
         }
     }
     /// The group page on top, if any.
     public var openGroup: String? { groupPath.last }
 
-    private var durableChoiceScopes: Set<String> = []
+    var durableChoiceScopes: Set<String> = []
     @Published public private(set) var pages: [String: Screen] = [:] { didSet { if oldValue != pages { contractRevision &+= 1 } } }
     private var contractRevision: UInt64 = 0
     private var moduleEpoch = UUID()
@@ -207,7 +180,7 @@ public final class ModuleHandle: ObservableObject, Identifiable {
         if screen != nil && screenIsVisible { Task { await openRequestedPage() } }
     }
     private func openRequestedPage() async {
-        guard let id = requestedPage, let module, screenIsVisible, state == .ready else { return }
+        guard let id = requestedPage, module != nil, screenIsVisible, state == .ready else { return }
         let generation = requestedPageGeneration, parent = groupPath, action = actionGeneration, reading = refreshGeneration
         let loaded = await preparedPage(await loadPage(id))
         guard requestedPage == id,
@@ -333,421 +306,34 @@ public final class ModuleHandle: ObservableObject, Identifiable {
 
     /// What the user checked on group pages that let them choose (`Row.selection`), by group id; nil until a box is clicked, when
     /// the module's suggestion (`Selection.checked`) stands.
-    @Published public private(set) var chosen: [String: Set<String>] = [:]
+    @Published public internal(set) var chosen: [String: Set<String>] = [:]
     /// The sections whose header box the user turned on or off, by group id (`SelectionSection.all`); nil until one is clicked.
-    @Published public private(set) var chosenAll: [String: Set<String>] = [:]
-    private var scopedChoices: [String: [String: UInt64]] = [:]
-    private var ephemeralScopes = Set<String>()
+    @Published public internal(set) var chosenAll: [String: Set<String>] = [:]
+    var scopedChoices: [String: [String: UInt64]] = [:]
+    var ephemeralScopes = Set<String>()
     /// Per-visit overrides for cleanup operations whose consent is never stored in preferences.
     var transientCleanupChoices: [String: (selected: Bool, defaultSelected: Bool)] = [:]
-    private var sessionScopes = Set<String>()
-    private var scopedReviewed: [String: [String: String]] = [:]
-    private var scopedOrigins: [String: [String: String]] = [:]
-    @Published private var sessionBulk: [String: SelectionBulk] = [:]
-    private var bulkVisible: [String: Set<String>] = [:]
-    @Published private var bulkMembershipRevision = 0
-    private var bulkSections: [String: Set<String>] = [:]
-    private var bulkEdit: Task<Void, Never>?
-    private var sessionGroup: Row?
-    @Published private var selectingSections = Set<String>()
+    var sessionScopes = Set<String>()
+    var scopedReviewed: [String: [String: String]] = [:]
+    var scopedOrigins: [String: [String: String]] = [:]
+    @Published var sessionBulk: [String: SelectionBulk] = [:]
+    var bulkVisible: [String: Set<String>] = [:]
+    @Published var bulkMembershipRevision = 0
+    var bulkSections: [String: Set<String>] = [:]
+    var bulkEdit: Task<Void, Never>?
+    var sessionGroup: Row?
+    @Published var selectingSections = Set<String>()
     public var isSelectingFiles: Bool { !selectingSections.isEmpty }
-    private struct PendingFileToggle {
+    struct PendingFileToggle {
         var key: UUID
         var id: String
         var bytes: UInt64
     }
-    @Published private var pendingFileToggles: [String: [PendingFileToggle]] = [:]
+    @Published var pendingFileToggles: [String: [PendingFileToggle]] = [:]
     public var isEditingSelection: Bool { isSelectingFiles || pendingFileToggles.values.contains { !$0.isEmpty } }
-    private var selectionGeneration = 0
-    private func invalidatePendingSelections() {
-        selectionGeneration += 1
-        selectingSections.removeAll()
-        pendingFileToggles.removeAll()
-    }
-    private var sessionSections: [String: [String: Set<String>]] = [:]
-    private var sessionSectionPages: [String: [String: String]] = [:]
-
-    /// A page-wide selection and a legacy choosing group share one renderer and action dock.
-    public func pageSelection(_ page: Screen, id: String) -> Row? {
-        guard var selection = page.selection ?? cleanupSelection(page.cleanupTargets) else { return nil }
-        func addHeaders(_ widgets: [ScreenWidget]) {
-            for widget in widgets {
-                if case let .list(list) = widget, list.title != nil,
-                   !selection.sections.contains(where: { $0.id == list.id }),
-                   list.rows.contains(where: { selection.choices[$0.id] != nil }) {
-                    selection.sections.append(.init(id: list.id, title: list.title ?? page.title, rows: list.rows.map(\.id)))
-                }
-                if case let .section(section) = widget { addHeaders(section.widgets) }
-            }
-        }
-        addHeaders(page.widgets)
-        func rows(_ widgets: [ScreenWidget]) -> [Row] {
-            widgets.flatMap { widget -> [Row] in
-                if case let .list(list) = widget { return list.rows }
-                if case let .section(section) = widget { return rows(section.widgets) }
-                return []
-            }
-        }
-        return selectionGroup(Row(id: id, title: page.title, children: rows(page.widgets), selection: selection))
-    }
-    public func selectionGroup(_ group: Row) -> Row {
-        var group = group
-        if group.selection == nil { group.selection = cleanupSelection(cleanupTargets(in: group.children)) }
-        guard var selection = group.selection else { return group }
-        if let key = selection.persistenceKey {
-            selection.scope = selection.scope ?? "persistent:" + id + ":" + key
-            group.selection = selection
-        }
-        if selection.save != nil || selection.persistenceKey != nil { durableChoiceScopes.insert(selection.scope ?? group.id) }
-        guard let scope = selection.scope else { return group }
-        group.id = scope
-        if selection.partial || selection.session {
-            let visible = Set(group.children.map(\.id))
-            let retained = (scopedChoices[scope] ?? [:]).filter { !visible.contains($0.key) || selection.choices[$0.key] != nil }
-            let session = selection.session
-            selection.choices.merge(retained) { current, original in session ? original : current }
-            selection.reviewed.merge(scopedReviewed[scope] ?? [:]) { _, original in original }
-            selection.origins.merge(scopedOrigins[scope] ?? [:]) { _, original in original }
-        }
-        if let bulk = sessionBulk[scope] { selection.bulk = bulk }
-        if let pending = pendingFileToggles[scope], !pending.isEmpty {
-            let explicit = chosen[scope] ?? []
-            var display = selection.bulk ?? SelectionBulk(token: "", count: UInt64(explicit.count),
-                bytes: explicit.compactMap { selection.choices[$0] }.reduce(0, +), checked: Array(explicit))
-            var checked = Set(display.checked)
-            for edit in pending {
-                if checked.remove(edit.id) != nil {
-                    display.count -= min(display.count, 1); display.bytes -= min(display.bytes, edit.bytes)
-                } else {
-                    checked.insert(edit.id); display.count += 1; display.bytes += edit.bytes
-                }
-            }
-            display.checked = checked.sorted(); display.all = []
-            selection.bulk = display
-        }
-        group.selection = selection
-        return group
-    }
-    public var activeSelection: Row? {
-        if let id = groupPath.last {
-            if let page = pages[id], let selection = pageSelection(page, id: id) { return selection }
-            if let group = navigationRow(id), group.selection != nil || !cleanupTargets(in: group.children).isEmpty { return selectionGroup(group) }
-        } else if let screen, let selection = pageSelection(screen, id: "screen:root") { return selection }
-        return sessionGroup.map { group in
-            var group = group
-            group.children = []
-            group.selection?.choices = scopedChoices[group.id] ?? [:]
-            group.selection?.reviewed = scopedReviewed[group.id] ?? [:]
-            group.selection?.origins = scopedOrigins[group.id] ?? [:]
-            return selectionGroup(group)
-        }
-    }
-    public func clearPageSelections() {
-        transientCleanupChoices.removeAll()
-        for scope in ephemeralScopes where !sessionScopes.contains(scope) {
-            chosen.removeValue(forKey: scope); chosenAll.removeValue(forKey: scope); scopedChoices.removeValue(forKey: scope)
-        }
-        ephemeralScopes.removeAll()
-        for page in ([screen].compactMap { $0 } + Array(pages.values)) {
-            if let selection = page.selection, selection.save == nil, !selection.session, let scope = selection.scope {
-                chosen.removeValue(forKey: scope); chosenAll.removeValue(forKey: scope)
-                scopedChoices.removeValue(forKey: scope)
-            }
-        }
-    }
-
-    /// The rows checked on a group's page: the user's choice, or the module's suggestion, among the rows that can still be chosen.
-    public func checked(_ group: Row) -> Set<String> {
-        guard let selection = group.selection else { return [] }
-        if let key = selection.persistenceKey {
-            let preferences = settings.cleanupChoices(module: id)
-            if key == "cleanup" {
-                let targets = currentCleanupTargets
-                return Set(targets.filter { selection.choices[$0.id] != nil && cleanupIsSelected($0, preferences: preferences) }.map(\.id))
-            }
-            return Set(selection.choices.keys.filter { preferences[CleanupTarget.preferenceKey(scope: key, id: $0)] ?? selection.checked.contains($0) })
-        }
-        if let bulk = selection.bulk { return Set(bulk.checked).intersection(selection.choices.keys) }
-        return selection.effectiveIDs(storedChecked(group))
-    }
-
-    private func storedChecked(_ group: Row) -> Set<String> {
-        guard let selection = group.selection else { return [] }
-        if selection.persistenceKey != nil { return checked(group) }
-        return (chosen[group.id] ?? (selection.session ? [] : Set(selection.checked))).intersection(selection.choices.keys)
-    }
-
-    /// The sections of a group's page whose header box is on.
-    public func allChecked(_ group: Row) -> Set<String> {
-        guard let selection = group.selection else { return [] }
-        if let bulk = selection.bulk {
-            return Set(selection.sections.filter { $0.pageID.map(Set(bulk.all).contains) == true }.map(\.id))
-        }
-        guard selection.session else {
-            let all = chosenAll[group.id] ?? Set(selection.sections.filter(\.all).map(\.id))
-            guard !selection.parents.isEmpty else { return all }
-            let checked = checked(group)
-            return Set(selection.sections.filter { all.contains($0.id) && Set($0.rows).intersection(selection.choices.keys).isSubset(of: checked) }.map(\.id))
-        }
-        let ids = checked(group)
-        return Set(selection.sections.compactMap { section in
-            guard let pageID = section.pageID,
-                  sessionSectionPages[group.id]?[section.id] == pageID,
-                  let rows = sessionSections[group.id]?[section.id], !rows.isEmpty,
-                  rows.isSubset(of: ids) else { return nil }
-            return section.id
-        })
-    }
-
-    public func toggle(_ id: String, in group: Row) {
-        guard group.selection?.choices[id] != nil else { return }
-        if group.selection?.bulkResolver != nil {
-            queueBulkChange("toggle", in: group, toggledID: id)
-            return
-        }
-        var ids = storedChecked(group)
-        var all = allChecked(group)
-        if ids.contains(id) {
-            ids.remove(id)
-            // A row cleared by hand turns its section's box off: new rows there are no longer checked by themselves.
-            for section in group.selection?.sections ?? [] where section.rows.contains(id) { all.remove(section.id) }
-        } else {
-            ids.insert(id)
-        }
-        choose(ids, all: all, in: group)
-    }
-
-    /// The header box of a section: checks every row of it that can be chosen, or clears them.
-    public func toggleAll(_ sectionID: String, in group: Row) {
-        guard let selection = group.selection, let section = selection.sections.first(where: { $0.id == sectionID }) else { return }
-        guard section.unavailableReason == nil else { return }
-        if selection.bulkResolver != nil {
-            queueBulkChange("toggleAll", in: group, scopePageID: section.pageID, ids: section.pageID == nil ? section.rows : [])
-            return
-        }
-        if let pageID = section.pageID {
-            let key = group.id + ":" + sectionID
-            let cancel = selectingSections.contains(key)
-            invalidatePendingSelections()
-            guard !cancel else { return }
-            selectingSections.insert(key)
-            let generation = selectionGeneration
-            Task { [weak self] in
-                guard let self else { return }
-                defer { if self.selectionGeneration == generation { self.selectingSections.remove(key) } }
-                guard let page = await self.module?.page(id: pageID, context: self.context()),
-                      let inventory = page.selection, inventory.scope == selection.scope else {
-                    if self.state == .ready, self.selectionGeneration == generation {
-                        self.lastResult = .failed(String(localized: "This selection is unavailable. Refresh and try again."))
-                    }
-                    return
-                }
-                guard self.state == .ready, self.screenIsVisible, self.selectionGeneration == generation else { return }
-                var resolved = selection
-                resolved.choices = inventory.choices
-                resolved.reviewed = inventory.reviewed
-                resolved.origins = inventory.origins
-                resolved.sections = [.init(id: sectionID, title: section.title, rows: Array(inventory.choices.keys))]
-                self.sessionSections[group.id, default: [:]][sectionID] = Set(inventory.choices.keys)
-                self.sessionSectionPages[group.id, default: [:]][sectionID] = pageID
-                var complete = group; complete.children = []; complete.selection = resolved
-                self.toggleAll(sectionID, in: self.selectionGroup(complete))
-            }
-            return
-        }
-        var ids = storedChecked(group)
-        var all = allChecked(group)
-        let rows = Set(section.rows).intersection(selection.choices.keys)
-        let previous = ids
-        if (!selection.session && all.contains(sectionID)) || (!rows.isEmpty && rows.isSubset(of: ids)) {
-            ids.subtract(rows)
-            all.remove(sectionID)
-        } else {
-            ids.formUnion(rows)
-            all.insert(sectionID)
-        }
-        // Clearing a nested category also clears overlapping select-all flags.
-        // Otherwise its app heading stays checked and the next click cannot select all.
-        let removed = previous.subtracting(ids)
-        if !removed.isEmpty {
-            for section in selection.sections where !Set(section.rows).isDisjoint(with: removed) { all.remove(section.id) }
-        }
-        choose(ids, all: all, in: group)
-    }
-
-    /// Visible checkbox membership comes from the frozen snapshot, never from a live category predicate.
-    public func choosableIDs(_ group: Row) -> Set<String> {
-        guard let selection = group.selection else { return [] }
-        let ids = Set(selection.choices.keys)
-        guard group.selection?.bulk != nil else { return ids }
-        return ids
-    }
-
-    public var bulkMembershipKey: [String] {
-        guard !performing, !isCleaning, !isEditingSelection else { return [] }
-        guard let group = activeSelection, let bulk = group.selection?.bulk else { return [] }
-        return [bulk.token, String(bulkMembershipRevision)] + groupPath + (group.selection?.choices.keys.sorted() ?? [])
-    }
-
-    public func refreshBulkMembership() async {
-        guard !performing, !isCleaning, !isEditingSelection else { return }
-        guard let group = activeSelection, let selection = group.selection,
-              let bulk = selection.bulk, let prefix = selection.bulkResolver else { return }
-        let visible = Set(selection.choices.keys), sections = Set(selection.sections.compactMap(\.pageID))
-        guard !visible.isSubset(of: bulkVisible[group.id] ?? []) || !sections.isSubset(of: bulkSections[group.id] ?? []) else { return }
-        let generation = selectionGeneration
-        let request = SelectionBulkRequest(token: bulk.token, visible: visible.sorted(), sections: sections.sorted())
-        guard let page = await module?.page(id: requestPageID(request, prefix: prefix), context: context()),
-              let snapshot = page.selection?.bulk else {
-            if selectionGeneration == generation, state == .ready {
-                lastResult = .failed(String(localized: "This selection is unavailable. Refresh and try again."))
-            }
-            return
-        }
-        guard snapshot.token == bulk.token, selectionGeneration == generation,
-              sessionBulk[group.id]?.token == bulk.token, state == .ready, !performing, !isCleaning else { return }
-        bulkVisible[group.id] = visible; bulkSections[group.id] = sections
-        sessionBulk[group.id] = snapshot
-    }
-
-    private func requestPageID(_ request: SelectionBulkRequest, prefix: String) -> String {
-        prefix + String(request.pageID.dropFirst("selection:".count))
-    }
-
-    /// Serial edits use the last accepted token. Navigation and actions invalidate their whole pending generation.
-    private func queueBulkChange(_ operation: String, in group: Row, scopePageID: String? = nil,
-                                 toggledID: String? = nil, ids: [String] = []) {
-        guard let selection = group.selection, let prefix = selection.bulkResolver else { return }
-        let key = group.id + ":" + (scopePageID ?? toggledID ?? ids.joined(separator: "\n"))
-        if operation == "toggleAll" {
-            let cancel = selectingSections.contains(key)
-            invalidatePendingSelections()
-            guard !cancel else { return }
-            selectingSections.insert(key)
-        } else if !selectingSections.isEmpty { invalidatePendingSelections() }
-        let pendingKey = UUID()
-        if operation == "toggle", let id = toggledID, let bytes = selection.choices[id] {
-            pendingFileToggles[group.id, default: []].append(.init(key: pendingKey, id: id, bytes: bytes))
-        }
-        let generation = selectionGeneration, previous = bulkEdit
-        bulkEdit = Task { [weak self] in
-            await previous?.value
-            guard let self, self.selectionGeneration == generation, self.state == .ready else { return }
-            defer {
-                if self.selectionGeneration == generation { self.selectingSections.remove(key) }
-                self.pendingFileToggles[group.id]?.removeAll { $0.key == pendingKey }
-            }
-            let current = self.sessionBulk[group.id]
-            let explicit = current == nil ? Array(self.chosen[group.id] ?? []).sorted() : ids
-            let request = SelectionBulkRequest(token: current?.token, operation: operation, scopePageID: scopePageID,
-                toggledID: toggledID, ids: explicit.isEmpty ? ids : explicit,
-                reviewed: selection.reviewed, origins: selection.origins,
-                visible: selection.choices.keys.sorted(), sections: selection.sections.compactMap(\.pageID))
-            guard let page = await self.module?.page(id: self.requestPageID(request, prefix: prefix), context: self.context()),
-                  let snapshot = page.selection?.bulk, page.selection?.scope == selection.scope else {
-                if self.selectionGeneration == generation, self.state == .ready {
-                    self.lastResult = .failed(String(localized: "This selection is unavailable. Refresh and try again."))
-                }
-                return
-            }
-            guard self.selectionGeneration == generation, self.state == .ready, self.screenIsVisible else { return }
-            self.sessionScopes.insert(group.id)
-            var template = group; template.children = []
-            template.selection?.choices = [:]; template.selection?.reviewed = [:]; template.selection?.origins = [:]
-            template.selection?.sections = []; template.selection?.bulk = snapshot
-            self.sessionGroup = template
-            self.chosen[group.id] = []; self.scopedChoices[group.id] = [:]
-            self.scopedReviewed[group.id] = [:]; self.scopedOrigins[group.id] = [:]
-            self.bulkVisible[group.id] = Set(request.visible); self.bulkSections[group.id] = Set(request.sections)
-            self.sessionBulk[group.id] = snapshot
-        }
-    }
-
-    /// Keeps the choice for the page and, when the module keeps it (`Selection.save`), sends it, quietly.
-    private func choose(_ ids: Set<String>, all: Set<String>, in group: Row) {
-        invalidatePendingSelections()
-        if let selection = group.selection, let key = selection.persistenceKey {
-            var visible = Set(selection.choices.keys)
-            if key == "cleanup" {
-                for target in currentCleanupTargets where visible.contains(target.id) && !target.remembersSelection {
-                    transientCleanupChoices[target.id] = (ids.contains(target.id), target.defaultSelected)
-                    visible.remove(target.id)
-                }
-            }
-            settings.saveCleanupChoices(module: id, scope: key, visible: visible, selected: ids)
-            settings.saveCleanupChoices(module: id, scope: key + ":sections", visible: Set(selection.sections.map(\.id)), selected: all)
-            durableChoiceScopes.insert(group.id)
-            chosen[group.id] = ids; chosenAll[group.id] = all
-            if selection.save == nil { return }
-        }
-        if let selection = group.selection, selection.scope != nil, selection.save == nil {
-            if selection.session {
-                sessionScopes.insert(group.id)
-                var template = group; template.children = []
-                template.selection?.choices = [:]; template.selection?.reviewed = [:]; template.selection?.origins = [:]
-                template.selection?.sections = []
-                sessionGroup = template
-            }
-            else { ephemeralScopes.insert(group.id) }
-            if selection.partial || selection.session {
-                scopedChoices[group.id] = selection.choices.filter { ids.contains($0.key) }
-                scopedReviewed[group.id] = selection.reviewed.filter { ids.contains($0.key) }
-                scopedOrigins[group.id] = selection.origins.filter { ids.contains($0.key) }
-            }
-        }
-        chosen[group.id] = ids
-        chosenAll[group.id] = group.selection?.session == true ? [] : all
-        guard let save = group.selection?.save else { return }
-        let parameters = ["ids": Selection.parameter(ids.sorted()), "all": Selection.parameter(all.sorted())]
-        Task { await perform(save, extraParameters: parameters, quiet: true) }
-    }
-
-    /// A refreshed visible row that loses eligibility cannot reappear in the retained selection later.
-    private func reconcileSelection(_ page: Screen) {
-        if let selection = page.selection, let scope = selection.scope, let bulk = selection.bulk {
-            sessionBulk[scope] = bulk
-            bulkVisible[scope] = Set(selection.choices.keys)
-            bulkSections[scope] = Set(selection.sections.compactMap(\.pageID))
-        }
-        func reconcile(_ selection: Selection?, rows: [Row]) {
-            guard let selection, selection.session, let scope = selection.scope else { return }
-            let invalid = Set(rows.map(\.id)).subtracting(selection.choices.keys)
-            guard !invalid.isEmpty else { return }
-            scopedChoices[scope] = scopedChoices[scope]?.filter { !invalid.contains($0.key) }
-            scopedReviewed[scope] = scopedReviewed[scope]?.filter { !invalid.contains($0.key) }
-            scopedOrigins[scope] = scopedOrigins[scope]?.filter { !invalid.contains($0.key) }
-            chosen[scope]?.subtract(invalid)
-        }
-        func rows(_ widgets: [ScreenWidget]) -> [Row] {
-            widgets.flatMap { widget -> [Row] in
-                if case let .list(list) = widget { return list.rows }
-                if case let .section(section) = widget { return rows(section.widgets) }
-                return []
-            }
-        }
-        reconcile(page.selection, rows: rows(page.widgets))
-        for segment in page.hero?.segments ?? [] { reconcile(segment.selection, rows: segment.items) }
-    }
-
-    private func forgetFinishedChoices(_ ids: Set<String>) {
-        for target in currentCleanupTargets where ids.contains(target.id) && !target.remembersSelection {
-            transientCleanupChoices[target.id] = (target.defaultSelected, target.defaultSelected)
-        }
-        if !ids.isEmpty {
-            bulkMembershipRevision += 1
-            for scope in sessionBulk.keys {
-                bulkVisible[scope] = []; bulkSections[scope] = []
-            }
-        }
-        for scope in Array(scopedChoices.keys) {
-            scopedChoices[scope] = scopedChoices[scope]?.filter { !ids.contains($0.key) }
-        }
-        for scope in Array(chosen.keys) where !durableChoiceScopes.contains(scope) {
-            chosen[scope]?.subtract(ids)
-        }
-        for scope in Array(scopedReviewed.keys) { scopedReviewed[scope] = scopedReviewed[scope]?.filter { !ids.contains($0.key) } }
-        for scope in Array(scopedOrigins.keys) { scopedOrigins[scope] = scopedOrigins[scope]?.filter { !ids.contains($0.key) } }
-    }
+    var selectionGeneration = 0
+    var sessionSections: [String: [String: Set<String>]] = [:]
+    var sessionSectionPages: [String: [String: String]] = [:]
 
     private var preparingForUninstall = false
 
@@ -761,7 +347,7 @@ public final class ModuleHandle: ObservableObject, Identifiable {
 
     func cancelUninstall() { preparingForUninstall = false }
 
-    private var module: (any MacSpaceModule)?
+    var module: (any MacSpaceModule)?
     private var activityTask: Task<Void, Never>?
     private var activityGeneration = 0
     private var appliedModuleActivity: Bool?
@@ -776,7 +362,6 @@ public final class ModuleHandle: ObservableObject, Identifiable {
     /// Serialize/coalesce updates so a queued old suspension cannot cancel a newer foreground read.
     private func syncModuleActivity() async {
         if finishingHiddenRead, !hasPendingReads {
-            traceLoad("hidden-read-finished")
             cancelHiddenReadGrace()
         }
         guard let module else { return }
@@ -787,7 +372,6 @@ public final class ModuleHandle: ObservableObject, Identifiable {
             guard let self, self.activityGeneration == generation else { return }
             let active = self.needsModuleActivity
             guard self.appliedModuleActivity != active else { return }
-            self.traceLoad("activity active=\(active) appActive=\(Self.isAppActive())")
             await module.setActive(active)
             self.appliedModuleActivity = active
         }
@@ -806,7 +390,7 @@ public final class ModuleHandle: ObservableObject, Identifiable {
     private var blockingRefreshes: Set<Int> = []
     private var refreshRequests: Set<Int> = []
     private var loadingGeneration: Int?
-    private var performing = false
+    var performing = false
     private var actionNeedsModuleActivity = false
     /// Bumped by each refresh: a slower, older one that finishes last must not put back figures older than the newest.
     private var refreshGeneration = 0
@@ -920,10 +504,7 @@ public final class ModuleHandle: ObservableObject, Identifiable {
         viewStates = [:]; viewStateUse = []
         lastRefreshed = nil; lastScreenRefreshed = nil
         groupPath = []
-        sessionScopes = []; sessionGroup = nil; scopedReviewed = [:]; scopedOrigins = [:]; sessionSections = [:]; sessionSectionPages = [:]
-        sessionBulk = [:]; bulkVisible = [:]; bulkSections = [:]; bulkEdit = nil
-        chosen = [:]; chosenAll = [:]; scopedChoices = [:]; ephemeralScopes = []
-        transientCleanupChoices = [:]
+        resetAllSelections()
     }
 
     /// `reload` asks the module to forget what it cached first (the Refresh button); after an action the module already did.
@@ -955,7 +536,6 @@ public final class ModuleHandle: ObservableObject, Identifiable {
 
     private func read(reload: Bool = false, quiet: Bool = false, following: Bool = false,
                       navigation: Bool = false, superseding: Bool = false) async {
-        traceLoad("read-request reload=\(reload) quiet=\(quiet) following=\(following) navigation=\(navigation) superseding=\(superseding)")
         if reload || !quiet { invalidatePendingSelections() }
         guard !Task.isCancelled, !preparingForUninstall, state == .ready, let module else { return }
         guard !quiet || !performing else { return }
@@ -1068,7 +648,6 @@ public final class ModuleHandle: ObservableObject, Identifiable {
             newScreen = await flight.screenTask?.value
         }
         flight.hasReadPresentation = true; flight.startScreen = nil
-        traceLoad("read-result resultGen=\(generation) cancelled=\(Task.isCancelled)")
         guard generation == refreshGeneration, state == .ready, !Task.isCancelled else { return }
         if refreshes.contains(generation) { settings.setLoadDuration(Date().timeIntervalSince(started), module: id, reload: reload) }
         lastRefreshed = refreshClock()
@@ -1100,7 +679,6 @@ public final class ModuleHandle: ObservableObject, Identifiable {
         refreshes.insert(generation)
         if blocking { blockingRefreshes.insert(generation) }
         if loadingGeneration != generation {
-            traceLoad("loading-start newGen=\(generation) blocking=\(blocking)")
             loading = LoadFill(started: started, expected: expected)
             loadingGeneration = generation
         }
@@ -1117,8 +695,7 @@ public final class ModuleHandle: ObservableObject, Identifiable {
     }
 
     /// A newer read or action supersedes old reads immediately; their late completion must not keep the widget loading.
-    private func clearRefreshPresentation(reason: String = #function) {
-        traceLoad("loading-clear source=\(reason)")
+    private func clearRefreshPresentation() {
         refreshes.removeAll()
         blockingRefreshes.removeAll()
         if loading != nil { loading = nil }
@@ -1261,12 +838,10 @@ public final class ModuleHandle: ObservableObject, Identifiable {
         guard !finishingHiddenRead else { return }
         finishingHiddenRead = true
         let delay = hiddenReadGrace
-        traceLoad("hidden-read-grace-start duration=\(delay)")
         hiddenReadDeadline = Task { @MainActor [weak self] in
             do { try await Task.sleep(for: delay) } catch { return }
             guard !Task.isCancelled, let self, !self.windowIsVisible, self.finishingHiddenRead else { return }
             self.hiddenReadDeadline = nil; self.finishingHiddenRead = false
-            self.traceLoad("hidden-read-grace-expired")
             if !self.actionNeedsModuleActivity, !self.performing { self.retireHiddenReads() }
             self.requestModuleActivityUpdate()
         }
@@ -1278,7 +853,6 @@ public final class ModuleHandle: ObservableObject, Identifiable {
         let windowVisible = windowVisible ?? watched
         let openedPage = watched && screenVisible && !screenIsVisible
         guard watched != isWatched || screenVisible != screenIsVisible || windowVisible != windowIsVisible else { return }
-        traceLoad("watch-change newWatched=\(watched) newPageVisible=\(screenVisible) newWindowVisible=\(windowVisible)")
         if !watched || !screenVisible { cancelRequestedPage() }
         invalidatePendingSelections()
         isWatched = watched

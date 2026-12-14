@@ -169,9 +169,6 @@ actor DiskStore {
         await applyActivity(desiredActive && !protectedStorageSuspended)
     }
     private func applyActivity(_ value: Bool) async {
-        #if MACSPACE_DEV
-        DiskScanMetrics.write("DISK_ACTIVITY active=\(value) inFlight=\(flight != nil) historyValidated=\(historyValidated)")
-        #endif
         active = value
         if value, reader != nil, watcher == nil { watcher = DiskEvents(root: root, since: published?.index.eventID ?? 0, excluded: excluded); historyValidated = false }
         if !value {
@@ -302,8 +299,6 @@ actor DiskStore {
     /// Prepare bounded metadata projections before the main page exposes its navigation links.
     func prepareNavigation() {
         guard active, let index = published?.index, let reader else { return }
-        let started = Date()
-        defer { DiskScanMetrics.phase("navigation-projections", since: started) }
         var requests = [DiskBrowseRequest(folder: root, kind: .category, category: .largeFiles)]
         requests += (index.categories ?? []).filter { $0.count > 0 }.map { .init(folder: root, kind: .category, category: $0.category) }
         for request in requests {
@@ -367,7 +362,7 @@ actor DiskStore {
     func selection(_ request: SelectionBulkRequest) async throws -> SelectionBulk {
         if published == nil { _ = await view() }
         if request.operation != "membership", let flight { await flight.value }
-        guard let source = readerLocation else { throw DiskDatabase.Failure(message: "Disk inventory is unavailable.") }
+        guard let source = readerLocation else { throw DiskDatabase.Failure(message: loc("Disk inventory is unavailable.")) }
         return try await selections.apply(request, sourceURL: source)
     }
     func pinSelection(token: String) async throws { try await selections.pin(token: token) }
@@ -377,7 +372,7 @@ actor DiskStore {
     func selectionFiles(token: String, after: String = "", limit: Int = 200) async throws -> [DiskFile] { try await selections.files(token: token, after: after, limit: limit) }
     func selectionContains(token: String, path: String) async throws -> Bool { try await selections.contains(token: token, path: path) }
     func resolveSelection(_ files: [DiskFile], token: String) async throws -> [DiskFile] {
-        guard let source = readerLocation else { throw DiskDatabase.Failure(message: "Disk inventory is unavailable.") }
+        guard let source = readerLocation else { throw DiskDatabase.Failure(message: loc("Disk inventory is unavailable.")) }
         return try await selections.resolved(files, token: token, sourceURL: source)
     }
     func recordPreflight(_ files: [DiskFile], token: String) async throws { try await selections.recordPreflight(files, token: token) }
@@ -422,17 +417,13 @@ actor DiskStore {
         guard evidenceRevision != catalog.catalogReadAt else { return }
         if let ownershipFlight { await ownershipFlight.value; return }
         let writer = writer
-        let writeStarted = Date()
         let task = Task.detached(priority: .utility) { () -> Bool in
             do { try await writer.ownership(catalog); return true } catch { return false }
         }
         ownershipFlight = Task { _ = await task.value }
         if await task.value { evidenceRevision = catalog.catalogReadAt }
-        DiskScanMetrics.phase("ownership-write", since: writeStarted)
         ownershipFlight = nil
-        let projectionStarted = Date()
         publishDuplicates()
-        DiskScanMetrics.phase("ownership-projection", since: projectionStarted)
     }
     func flushPersistence() async { await writer.flush() }
     func snapshot(progress: LoadProgressSink? = nil) async -> DiskIndex {
@@ -451,13 +442,9 @@ actor DiskStore {
     }
     private func boot() async {
         do {
-            let bootStarted = Date()
             let metadata = try await writer.boot(), location = await writer.location()
-            DiskScanMetrics.phase("cache-open", since: bootStarted)
-            let snapshotStarted = Date()
             reader = try DiskDatabase(url: location, root: root, home: home); readerLocation = location
             if try reader?.state() != nil { published = try reader?.snapshot() }
-            DiskScanMetrics.phase("cached-snapshot", since: snapshotStarted)
             if active { watcher = DiskEvents(root: root, since: metadata.eventID, excluded: excluded) }
             historyValidated = false
         } catch { loadFailed = true; published = failureSnapshot() }
@@ -501,20 +488,15 @@ actor DiskStore {
             reports.report(0.02)
             let previous = duplicateFlight; previous?.cancel(); _ = try? await previous?.value
             duplicateFlight = nil; duplicateScope = nil
-            let eventStarted = Date()
             if deferredChanges.recursive.contains(root) { watcher?.mark([root], recursive: true) }
             let consumedThrough = watcher?.flush() ?? published?.index.eventID ?? 0
-            DiskScanMetrics.phase("event-replay", since: eventStarted)
             changes = watcher?.drain() ?? .init()
             changes.shallow.formUnion(deferredChanges.shallow)
             changes.recursive.formUnion(deferredChanges.recursive)
             deferredChanges = .init()
             if explicitlyInvalidated { changes.shallow.insert(root); explicitlyInvalidated = false }
-            DiskScanMetrics.write("DISK_SCOPES shallow=\(changes.shallow.count) recursive=\(changes.recursive.count) root=\(changes.recursive.contains(root))")
             reports.report(0.04)
-            let loadStarted = Date()
             let destination = try await writer.load(changes, cursor: consumedThrough, progress: reports, cancellation: scanCancellation)
-            DiskScanMetrics.phase("metadata-load", since: loadStarted)
             invalidateBrowse(changes)
             folderViews.removeAll(); folderUse.removeAll()
             if readerLocation != destination {
@@ -523,9 +505,7 @@ actor DiskStore {
             }
             if let snapshot = try reader?.snapshot() { published = snapshot }
             loadFailed = false; historyValidated = true
-            let duplicateStarted = Date()
             try await verifyDuplicates(folder: root, scoped: false, progress: reports.part(0.94...1))
-            DiskScanMetrics.phase("duplicate-verification", since: duplicateStarted)
             if let snapshot = try reader?.snapshot() {
                 var index = snapshot.index; index.duplicateUnknown = duplicateUnknown; index.duplicateFailure = duplicateFailure
                 published = DiskSnapshot(index)

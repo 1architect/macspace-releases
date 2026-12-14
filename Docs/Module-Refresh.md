@@ -178,8 +178,6 @@ Lexical path checks use a single UTF-8 pass with the same absolute-path, NUL, du
 
 A full-root reconciliation already recalculates every directory, so it avoids per-directory hard-link parent expansion and repeated dirty-ancestor insertion. Per-directory savepoints track seen entry names, retain unchanged rows, remove absent names only after a complete enumeration, and preserve the prior cache on unreadable directories. Global depth-ordered totals still cover hard-link allocation transfers, including aliases beneath an unreadable directory. Conditional updates avoid rewriting identical directory, file and total rows.
 
-Opt-in `MACSPACE_DISK_METRICS=1` phase timings can also be written to `MACSPACE_DISK_METRICS_FILE`, allowing a complete native replay from an isolated SQLite backup to be profiled without controlling the app UI. The measured stale-cache full-root pass over about 386,000 directories fell from approximately 150 seconds to 69 seconds; a new module/store reopening the completed checkpoint took approximately 5.7 seconds. This is an end-to-end backend measurement, not an animation or a synthetic percentage.
-
 ## Further loading reductions (2026-11-04)
 
 An already-required full-root read can begin without waiting for historical FSEvents delivery. The watcher records a current-event coverage boundary before that read; historical IDs through the boundary are covered by the forthcoming full scan, while newer IDs remain tracked. Native loss/wrap/root-change control flags and history completion are processed even for covered batches. Wrapped IDs clear the old boundary, including combined completion/wrap flags. Cancelled full-root scopes retain this coverage rule on retry. This removes the old replay wait without advancing a completed index before its scan actually commits.
@@ -313,7 +311,6 @@ The host now supplies app-window visibility separately from whether a module is 
 cache their result without starting periodic reads; foreground observers remain active to preserve filesystem event coverage.
 Joining an existing refresh also retains its loading state, including with a cached page. Two regressions reproduced these
 failures before correction and cover module switching, progress/start-time preservation and last-canvas cancellation.
-Development builds record these lifecycle transitions through the `com.macspace` / `LoadContinuity` unified-log category.
 
 ## Closing to the menu bar: read completion headroom
 

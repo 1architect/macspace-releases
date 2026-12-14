@@ -42,29 +42,6 @@ public final class CloneLedger: @unchecked Sendable {
     }
 
     private var links = Set<UInt64>()
-    private var files: [Int32: Set<UInt64>] = [:]
-    private var hardlinked: [Int32: Set<UInt64>] = [:]
-
-    /// Cached link counts can precede a new alias in another directory. Track file IDs as well as observed hard links;
-    /// repeated ordinary paths remain countable, as they were in independent overlapping measurements.
-    func claimFile(_ inode: UInt64, device: Int32, linkCount: UInt32, path: () -> String) -> Bool {
-        lock.lock()
-        let first = files[device, default: []].insert(inode).inserted
-        if linkCount > 1 || hardlinked[device]?.contains(inode) == true {
-            hardlinked[device, default: []].insert(inode)
-            let unique = links.insert(inode).inserted
-            lock.unlock()
-            return first && unique
-        }
-        lock.unlock()
-        guard !first else { return true }
-        var info = stat()
-        if lstat(path(), &info) == 0 && info.st_nlink > 1 {
-            lock.withLock { hardlinked[device, default: []].insert(inode); links.insert(inode) }
-            return false
-        }
-        return true
-    }
 
     /// True the first time a family is seen.
     func claim(_ family: UInt64) -> Bool {
@@ -206,13 +183,11 @@ public struct FileTreeSizer: Sendable {
         // Strict helper reads keep private sizes in the pinned directory batch. A later path lookup would not preserve
         // O_NOFOLLOW_ANY's refusal of intermediate symlinks if a parent changed during the walk.
         let walk = DirectoryWalk.walk(root, extended: extended, pool: pool, refusesLinks: refusesLinks,
-            privateSizes: refusesLinks, archive: pool?.archive, rootMetadata: metadata, makeState: { Sums() }) { sums, path, entry in
+            privateSizes: refusesLinks, rootMetadata: metadata, makeState: { Sums() }) { sums, path, entry in
             if entry.isDirectory { return entry.isDataless ? .skip : .descend }
             guard entry.isRegularFile else { return .skip }
             // A file reached by several hard links counts at its first path only.
-            if entry.fileID != 0 {
-                guard links.claimFile(entry.fileID, device: entry.device, linkCount: entry.linkCount, path: path) else { return .skip }
-            } else if entry.linkCount > 1, let inode = HardLinks.inode(path()), !links.claimLink(inode) { return .skip }
+            if entry.linkCount > 1, let inode = HardLinks.inode(path()), !links.claimLink(inode) { return .skip }
             sums.sawFile = true
             sums.logical += entry.logicalBytes
             var value = entry.allocatedBytes

@@ -33,7 +33,7 @@ public enum BoundedCommand {
         let configured = [posix_spawnattr_setflags(&attrs, Int16(POSIX_SPAWN_SETPGROUP)), posix_spawnattr_setpgroup(&attrs, 0),
             posix_spawn_file_actions_adddup2(&actions, out[1], STDOUT_FILENO), posix_spawn_file_actions_adddup2(&actions, err[1], STDERR_FILENO),
             posix_spawn_file_actions_addopen(&actions, STDIN_FILENO, "/dev/null", O_RDONLY, 0),
-            posix_spawn_file_actions_addchdir_np(&actions, "/")]
+            posix_spawn_file_actions_addchdir(&actions, "/")]
         guard configured.allSatisfy({ $0 == 0 }) else { return Result(status: -1, stdout: Data(), stderr: Data(), timedOut: false, truncated: false) }
         var argv = ([executable] + arguments).map { strdup($0) } + [nil]
         var envp = environment.sorted { $0.key < $1.key }.map { strdup($0.key + "=" + $0.value) } + [nil]

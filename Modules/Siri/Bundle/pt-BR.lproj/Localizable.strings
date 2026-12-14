@@ -96,8 +96,8 @@
 "Or delete the account in System Settings > Users & Groups." = "Ou apague a conta em Ajustes do Sistema > Usuários e Grupos.";
 "Other accounts" = "Outras contas";
 "Re-enable features?" = "Reativar os recursos?";
-"Released Apple Intelligence models" = "Modelos do Apple Intelligence liberados";
-"Released Apple Intelligence models and unused system assets" = "Modelos do Apple Intelligence liberados e recursos do sistema sem uso";
+"Released Apple Intelligence models" = "Modelos sem uso do Apple Intelligence";
+"Released Apple Intelligence models and unused system assets" = "Modelos sem uso do Apple Intelligence e recursos do sistema";
 "Restart to finish" = "Reinicie para concluir";
 "Restart to free %@" = "Reiniciar para liberar %@";
 "Restart your Mac to apply this change." = "Reinicie o Mac para aplicar esta alteração.";

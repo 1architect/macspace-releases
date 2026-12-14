@@ -91,25 +91,21 @@ public enum PurgeableDocuments {
         progress(0)
         // Enumerating first gives metadata inspection a real denominator. A bounded number of resource reads run together,
         // and parent Keep Downloaded markers are read once per scan rather than once per file.
-        let candidates = ModuleLoadMetrics.measure("cloud-documents", "enumeration") {
-            localCopies(rootPath, started: started)
-        }
+        let candidates = localCopies(rootPath, started: started)
         guard let candidates else { return nil }
         progress(0.05)
         let queue = JobCounter(count: candidates.count)
         let pinned = ScanPins(root: root)
         let totals = CloudScanTotals()
-        ModuleLoadMetrics.measure("cloud-documents", "eligibility") {
-            DispatchQueue.concurrentPerform(iterations: min(4, max(candidates.count, 1))) { _ in
-                while let index = queue.next(), Date().timeIntervalSince(started) <= timeLimit {
-                    let candidate = candidates[index]
-                    let url = URL(fileURLWithPath: candidate.path)
-                    let eligible = !pinned.isKept(url) && state(url).canEvict
-                    let relative = candidate.path.dropFirst(rootPath.count).drop { $0 == "/" }
-                    let top = relative.contains("/") ? String(relative.prefix { $0 != "/" }) : "(top level)"
-                    let done = totals.record(bytes: candidate.bytes, folder: top, eligible: eligible)
-                    progress(0.05 + 0.95 * Double(done) / Double(candidates.count))
-                }
+        DispatchQueue.concurrentPerform(iterations: min(4, max(candidates.count, 1))) { _ in
+            while let index = queue.next(), Date().timeIntervalSince(started) <= timeLimit {
+                let candidate = candidates[index]
+                let url = URL(fileURLWithPath: candidate.path)
+                let eligible = !pinned.isKept(url) && state(url).canEvict
+                let relative = candidate.path.dropFirst(rootPath.count).drop { $0 == "/" }
+                let top = relative.contains("/") ? String(relative.prefix { $0 != "/" }) : "(top level)"
+                let done = totals.record(bytes: candidate.bytes, folder: top, eligible: eligible)
+                progress(0.05 + 0.95 * Double(done) / Double(candidates.count))
             }
         }
         progress(1)

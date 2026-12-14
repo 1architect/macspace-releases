@@ -67,7 +67,7 @@ extension DiskMapScreenBuilder {
             }
         }
         if page.files.isEmpty {
-            let message = page.loadingFraction != nil ? loc("Reading files…") : page.unavailableReason ?? (page.request.kind == .duplicates ? loc("No verified duplicate copies yet") : loc("No files match this size and type scope."))
+            let message = page.loadingFraction != nil ? loc("Reading files") : page.unavailableReason ?? (page.request.kind == .duplicates ? loc("No verified duplicate copies yet") : loc("No files match this size and type scope."))
             widgets.append(.list(ListWidget(id: categoryID, title: title, emptyMessage: message, rows: [])))
         }
         if let reason = page.unavailableReason {

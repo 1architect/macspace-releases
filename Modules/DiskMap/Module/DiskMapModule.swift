@@ -125,15 +125,11 @@ public struct DiskMapModule: MacSpaceModule, ModulePresentationReading {
         self.inventory = inventory ?? DiskInventory(receiptCache: store.receiptCacheURL)
     }
     private func browsing(_ index: DiskIndex, progress: @escaping LoadProgressSink = { _ in }) async -> DiskApplications {
-        let start = Date()
         let apps = await inventory.browsing(index, progress: { progress(0.85 * $0) }) { [store] apps in
             await store.recordOwnership(apps)
             progress(0.95)
         }
-        DiskScanMetrics.phase("application-inventory-and-ownership", since: start)
-        let accountingStarted = Date()
         let measured = await inventory.measurements(apps, index: store.navigation().index)
-        DiskScanMetrics.phase("application-allocation-reconciliation", since: accountingStarted)
         progress(1)
         return measured
     }

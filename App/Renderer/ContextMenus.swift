@@ -1,18 +1,37 @@
 import MacSpaceSdk
 import SwiftUI
 
-/// The owning module supplies refresh and action execution to every graph, including dashboard graphs and lazy pages.
+/// Dashboard context menu over a module tile.
+struct DashboardContextMenu: ViewModifier {
+    let handle: ModuleHandle?
+    var refreshStorage: (@MainActor () async -> Void)?
+
+    func body(content: Content) -> some View {
+        if let handle {
+            content.contextMenu { DashboardMenu(handle: handle, refreshStorage: refreshStorage) }
+        } else { content }
+    }
+}
+
+private struct DashboardMenu: View {
+    @ObservedObject var handle: ModuleHandle
+    let refreshStorage: (@MainActor () async -> Void)?
+
+    var body: some View {
+        Button {
+            Task { await handle.refresh(reload: true); await refreshStorage?() }
+        } label: { Label(String(localized: "Refresh"), systemImage: "arrow.clockwise") }
+        .disabled(handle.isReloading || handle.isCleaning)
+    }
+}
+
+/// Supplies refresh and action execution to every graph, including dashboard graphs and lazy pages.
 @MainActor
 struct GraphInteraction {
     let handle: ModuleHandle
-
     var busy: Bool { handle.isReloading || handle.isCleaning }
-
     func refresh() async { await handle.refresh(reload: true) }
-
-    func delete(_ action: Action) async {
-        _ = await handle.perform(action)
-    }
+    func delete(_ action: Action) async { _ = await handle.perform(action) }
 }
 
 extension EnvironmentValues {
@@ -20,7 +39,6 @@ extension EnvironmentValues {
     @Entry var graphContextMenusEnabled = true
 }
 
-/// Navigation actions review the item before asking for destructive confirmation.
 enum GraphMenuPolicy {
     static func deletion(_ action: Action?) -> Action? {
         guard var action else { return nil }
@@ -45,8 +63,7 @@ private struct GraphContextMenu: ViewModifier {
                 let paths = (actions?.paths ?? []).filter { $0.hasPrefix("/") && FileManager.default.fileExists(atPath: $0) }
                 if !paths.isEmpty {
                     Button {
-                        let existing = paths.filter { FileManager.default.fileExists(atPath: $0) }
-                        RevealTarget.show(existing.map { URL(fileURLWithPath: $0) })
+                        RevealTarget.show(paths.filter { FileManager.default.fileExists(atPath: $0) }.map { URL(fileURLWithPath: $0) })
                     } label: { Label(String(localized: "Open in Finder"), systemImage: "folder") }
                 }
                 if let action = GraphMenuPolicy.deletion(actions?.delete) {

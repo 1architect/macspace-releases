@@ -60,7 +60,6 @@ struct DiskDatabaseScanner {
         if try db.state() == nil { try db.clearIncomplete() }
         if let info = metadata(db.root) { devices.insert(info.st_dev) }
         if db.root == "/", let info = metadata(DataVolume.path) { devices.insert(info.st_dev) }
-        let started = Date()
         // Keep the working pages for the bulk write/ancestor pass resident. Idle readers retain
         // the smaller cache, and the scanner releases these pages again at its checkpoint.
         try db.execute("PRAGMA cache_size=-16384")
@@ -91,24 +90,16 @@ struct DiskDatabaseScanner {
             progress?(0)
             if initial {
                 try db.beginInitialCollection()
-                let walkStarted = Date()
                 try initialScan()
-                db.phase?("walk", Date().timeIntervalSince(walkStarted), visited)
-                let indexStarted = Date()
                 try db.createIndexes(progress: { progress?(0.7 + 0.1 * $0) })
-                db.phase?("indexes", Date().timeIntervalSince(indexStarted), visited)
             } else if refreshesWholeRoot && parallelRootRefresh {
-                let walkStarted = Date()
                 try nativeRefresh()
-                db.phase?("parallel-refresh", Date().timeIntervalSince(walkStarted), visited)
             } else {
                 for path in covered { try read(path, recursive: true) }
             }
             for path in shallow { try read(path, recursive: false) }
             progress?(0.8)
-            let totalsStarted = Date()
             try db.reconcileTotals(all: initial || refreshesWholeRoot, initial: initial, progress: { progress?(0.8 + 0.19 * $0) })
-            db.phase?("totals", Date().timeIntervalSince(totalsStarted), visited)
             if initial { state.storageRevision = 4; state.personalInventoryVersion = DiskIndex.personalInventorySchemaVersion }
             state.eventID = cursor; state.revision += 1
             if initial || changes.recursive.contains(db.root) {
@@ -123,7 +114,6 @@ struct DiskDatabaseScanner {
             progress?(1)
         }
         try db.checkpoint()
-        db.phase?("scan", Date().timeIntervalSince(started), visited)
     }
     private static func bundleIdentifier(_ path: String, parent: String, entry: DirectoryWalk.Entry) -> String? {
         guard path.hasSuffix("/Info.plist"), entry.logicalBytes <= 1_048_576,
@@ -150,9 +140,6 @@ struct DiskDatabaseScanner {
             var files: [(DiskFile, String)] = []
             var folders: [DiskDirectory] = []
         }
-        let lease = DirectoryListingArchive.experimentalLease()
-        defer { lease?.finish() }
-        let archive = lease?.archive
         let db = db, metadata = metadata, devices = devices, isExcluded = walkExclusions(), report = report, cancelled = cancelled
         let inventoryIncludes = db.inventoryIncludes, uid = getuid()
         let personalPolicy = db.usesPersonalPolicy, enumeratedMetadata = usesEnumeratedMetadata
@@ -204,7 +191,7 @@ struct DiskDatabaseScanner {
             totals.files.removeAll(keepingCapacity: true); totals.folders.removeAll(keepingCapacity: true)
             return rowID
         }
-        DirectoryWalk.scan(db.root, devices: devices, pool: ScanPool(free: 7), archive: archive, makeState: { Totals() }, directoryStarted: { totals, uid in totals.ownerUID = uid }, visit: { totals, makePath, entry in
+        DirectoryWalk.scan(db.root, devices: devices, pool: ScanPool(free: 7), makeState: { Totals() }, directoryStarted: { totals, uid in totals.ownerUID = uid }, visit: { totals, makePath, entry in
             totals.items += 1
             if cancelled() { writing { throw CancellationError() }; return false }
             guard devices.contains(entry.device), entry.isDirectory || (entry.isRegularFile && !entry.isDataless) else { return false }
@@ -406,7 +393,6 @@ extension DiskDatabaseScanner {
             batch.pendingItems = 0
             batch.files.removeAll(keepingCapacity: true); batch.folders.removeAll(keepingCapacity: true)
         }
-        let walkStarted = Date()
         DirectoryWalk.scan(db.root, devices: devices, pool: ScanPool(free: 7), makeState: { Batch() }, visit: { batch, makePath, entry in
             batch.items += 1; batch.pendingItems += 1
             if cancelled() { writing { throw CancellationError() }; return false }
@@ -452,7 +438,6 @@ extension DiskDatabaseScanner {
             batch = Batch()
         })
         if let error = failure.error { throw error }
-        db.phase?("native-walk", Date().timeIntervalSince(walkStarted), directories)
         report?(0.72)
         let bundlesChanged = try db.finishNativeRefresh(cancelled: cancelled, progress: { report?(0.72 + 0.08 * $0) })
         catalogChanged = catalogChanged || changedCatalog || bundlesChanged

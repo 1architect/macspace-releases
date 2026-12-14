@@ -22,7 +22,6 @@ final class DiskDatabase: @unchecked Sendable {
     var smallerWindowEnd: String?
     var smallerRevision: UInt64 = 0
     var smallerAt = Date.distantPast
-    var phase: ((String, Double, Int) -> Void)?
     var smallerLimit = 20_000
     let root: String
     let home: String
@@ -90,11 +89,6 @@ final class DiskDatabase: @unchecked Sendable {
                 cursor = last
             }
             if var metadata = try state() { metadata.summaryVersion = DiskIndex.summarySchemaVersion; try saveState(metadata) }
-        }
-        if ProcessInfo.processInfo.environment["MACSPACE_DISK_METRICS"] == "1" {
-            phase = { name, seconds, directories in
-                DiskScanMetrics.write("DISK_PHASE phase=\(name) seconds=\(seconds) directories=\(directories)")
-            }
         }
         try access.validate()
         initialized = true

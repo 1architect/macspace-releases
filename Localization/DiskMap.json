@@ -503,6 +503,33 @@
   "開発用データのクリーンアップ",
   "개발 데이터 정리"
  ],
+ "Disk inventory changed. Refresh and try again.": [
+  "O inventário do disco mudou. Atualize e tente novamente.",
+  "L’inventaire du disque a changé. Actualisez et réessayez.",
+  "El inventario del disco cambió. Actualiza e inténtalo de nuevo.",
+  "Das Festplatteninventar hat sich geändert. Aktualisiere und versuche es erneut.",
+  "磁盘清单已更改。请刷新并重试。",
+  "ディスク一覧が変更されました。更新してもう一度お試しください。",
+  "디스크 목록이 변경되었습니다. 새로 고침 후 다시 시도하세요."
+ ],
+ "Disk inventory is incomplete. Wait for the scan to finish.": [
+  "O inventário do disco está incompleto. Aguarde a leitura terminar.",
+  "L’inventaire du disque est incomplet. Attendez la fin de l’analyse.",
+  "El inventario del disco está incompleto. Espera a que termine el análisis.",
+  "Das Festplatteninventar ist unvollständig. Warte, bis der Scan abgeschlossen ist.",
+  "磁盘清单不完整。请等待扫描完成。",
+  "ディスク一覧が不完全です。スキャンの完了をお待ちください。",
+  "디스크 목록이 완료되지 않았습니다. 스캔이 끝날 때까지 기다리세요."
+ ],
+ "Disk inventory is unavailable.": [
+  "O inventário do disco não está disponível.",
+  "L’inventaire du disque n’est pas disponible.",
+  "El inventario del disco no está disponible.",
+  "Das Festplatteninventar ist nicht verfügbar.",
+  "磁盘清单不可用。",
+  "ディスク一覧を利用できません。",
+  "디스크 목록을 사용할 수 없습니다."
+ ],
  "Documents": [
   "Documentos",
   "Documents",
@@ -592,6 +619,15 @@
   "文件自选择后已更改。请重新查看。",
   "選択後にファイルが変更されました。再確認してください。",
   "선택 이후 파일이 변경되었습니다. 다시 검토하세요."
+ ],
+ "File removal is using this selection. Wait for it to finish.": [
+  "A remoção de arquivos está usando esta seleção. Aguarde terminar.",
+  "La suppression de fichiers utilise cette sélection. Attendez la fin.",
+  "La eliminación de archivos está usando esta selección. Espera a que termine.",
+  "Die Dateientfernung verwendet diese Auswahl. Warte, bis sie beendet ist.",
+  "文件移除正在使用此选择。请等待完成。",
+  "ファイル削除でこの選択を使用中です。完了までお待ちください。",
+  "파일 제거에서 이 선택을 사용 중입니다. 완료될 때까지 기다리세요."
  ],
  "File removal settings changed. Reopen the list and confirm again.": [
   "A configuração de exclusão mudou. Reabra a lista e confirme novamente.",
@@ -790,6 +826,15 @@
   "安装程序",
   "インストーラ",
   "설치 프로그램"
+ ],
+ "Invalid selection.": [
+  "Seleção inválida.",
+  "Sélection non valide.",
+  "Selección no válida.",
+  "Ungültige Auswahl.",
+  "选择无效。",
+  "無効な選択です。",
+  "잘못된 선택입니다."
  ],
  "Inventory incomplete": [
   "Inventário incompleto",
@@ -1358,23 +1403,23 @@
   "アプリを終了し、選択したデータをゴミ箱に移動します。",
   "앱을 종료하고 선택한 데이터를 휴지통으로 이동합니다."
  ],
- "Reading apps…": [
-  "Lendo apps…",
-  "Lecture des apps…",
-  "Leyendo apps…",
-  "Apps werden gelesen…",
-  "正在读取应用…",
-  "アプリを読み込み中…",
-  "앱을 읽는 중…"
+ "Reading apps": [
+  "Lendo apps",
+  "Lecture des apps",
+  "Leyendo apps",
+  "Apps werden gelesen",
+  "正在读取应用",
+  "アプリを読み込み中",
+  "앱을 읽는 중"
  ],
- "Reading files…": [
-  "Lendo arquivos…",
-  "Lecture des fichiers…",
-  "Leyendo archivos…",
-  "Dateien werden gelesen…",
-  "正在读取文件…",
-  "ファイルを読み取り中…",
-  "파일 읽는 중…"
+ "Reading files": [
+  "Lendo arquivos",
+  "Lecture des fichiers",
+  "Leyendo archivos",
+  "Dateien werden gelesen",
+  "正在读取文件",
+  "ファイルを読み取り中",
+  "파일 읽는 중"
  ],
  "Recommended": [
   "Recomendados",
@@ -1600,6 +1645,24 @@
   "所选文件已更改或不可用。请重新检查选择。",
   "選択したファイルが変更されたか利用できません。選択内容を再確認してください。",
   "선택한 파일이 변경되었거나 사용할 수 없습니다. 선택 항목을 다시 검토하세요."
+ ],
+ "Selected files changed. Review them again.": [
+  "Os arquivos selecionados mudaram. Revise novamente.",
+  "Les fichiers sélectionnés ont changé. Vérifiez-les à nouveau.",
+  "Los archivos seleccionados cambiaron. Revísalos de nuevo.",
+  "Die ausgewählten Dateien haben sich geändert. Prüfe sie erneut.",
+  "所选文件已更改。请重新检查。",
+  "選択したファイルが変更されました。もう一度確認してください。",
+  "선택한 파일이 변경되었습니다. 다시 검토하세요."
+ ],
+ "Selection is not locked for removal.": [
+  "A seleção não está pronta para remoção.",
+  "La sélection n’est pas prête pour la suppression.",
+  "La selección no está lista para eliminarse.",
+  "Die Auswahl ist nicht zum Entfernen bereit.",
+  "选择尚未准备好移除。",
+  "選択項目を削除する準備ができていません。",
+  "선택 항목이 제거할 준비가 되지 않았습니다."
  ],
  "Shared data": [
   "Dados compartilhados",
@@ -1898,6 +1961,15 @@
   "このフォルダは空です。",
   "이 폴더는 비어 있습니다."
  ],
+ "This folder is unreadable. Its files were not added to the selection.": [
+  "Esta pasta não pode ser lida. Os arquivos dela não foram adicionados à seleção.",
+  "Ce dossier est illisible. Ses fichiers n’ont pas été ajoutés à la sélection.",
+  "Esta carpeta no se puede leer. Sus archivos no se agregaron a la selección.",
+  "Dieser Ordner kann nicht gelesen werden. Seine Dateien wurden nicht zur Auswahl hinzugefügt.",
+  "无法读取此文件夹。其中的文件未添加到选择中。",
+  "このフォルダは読み取れません。中のファイルは選択に追加されませんでした。",
+  "이 폴더를 읽을 수 없습니다. 폴더의 파일은 선택에 추가되지 않았습니다."
+ ],
  "This permanently deletes only the selected app-data folders.": [
   "Isso apaga permanentemente somente as pastas de dados de apps selecionadas.",
   "Seuls les dossiers de données d’apps sélectionnés seront supprimés définitivement.",
@@ -1942,6 +2014,15 @@
   "这将永久删除所选文件。",
   "選択したファイルは完全に削除されます。",
   "선택한 파일이 영구적으로 삭제됩니다."
+ ],
+ "This selection expired. Review the files again.": [
+  "Esta seleção expirou. Revise os arquivos novamente.",
+  "Cette sélection a expiré. Vérifiez les fichiers à nouveau.",
+  "Esta selección venció. Revisa los archivos de nuevo.",
+  "Diese Auswahl ist abgelaufen. Prüfe die Dateien erneut.",
+  "此选择已过期。请重新检查文件。",
+  "この選択は期限切れになりました。ファイルをもう一度確認してください。",
+  "이 선택이 만료되었습니다. 파일을 다시 검토하세요."
  ],
  "Uncertain ownership": [
   "Propriedade incerta",

@@ -21,7 +21,7 @@ enum DiskMapScreenBuilder {
             let appFolder = folder == index.root ? nil : folder
             let installed = applications(apps, folder: appFolder).filter { $0.classification == .installedUser }
             let leftovers = apps.reviewableLeftovers.filter { $0.bytes > 0 }
-            var rows = [Row(id: "apps", title: loc("Uninstall apps"), subtitle: apps.catalogReadAt == .distantPast ? loc("Reading apps…") : itemCount(UInt64(installed.count)), trailing: installed.allSatisfy(\.measurementComplete) && apps.catalogReadAt != .distantPast ? ByteFormat.string(installed.reduce(0) { $0 + $1.bytes }) : nil, pageID: appsPageID(folder: appFolder))]
+            var rows = [Row(id: "apps", title: loc("Uninstall apps"), subtitle: apps.catalogReadAt == .distantPast ? loc("Reading apps") : itemCount(UInt64(installed.count)), trailing: installed.allSatisfy(\.measurementComplete) && apps.catalogReadAt != .distantPast ? ByteFormat.string(installed.reduce(0) { $0 + $1.bytes }) : nil, pageID: appsPageID(folder: appFolder))]
             rows.append(Row(id: "leftovers", title: loc("Unmatched app data"),
                 subtitle: apps.measurementsComplete ? itemCount(UInt64(leftovers.count)) : loc("Measurements pending"),
                 trailing: apps.measurementsComplete || !leftovers.isEmpty ? ByteFormat.string(leftovers.reduce(0) { $0 + $1.bytes }) : nil,
@@ -34,7 +34,7 @@ enum DiskMapScreenBuilder {
         let categories = DiskCategory.inventoryCategories.compactMap { category -> Row? in
             guard !(folder == index.root && category == .installers), let summary = index.categories?.first(where: { $0.category == category }), summary.count > 0 else { return nil }
             var row = categoryRow(summary, folder: folder, smaller: index.categoriesIncludeSmaller == true || category == .installers)
-            if index.categoryLoadingFraction != nil { row.subtitle = loc("Reading files…"); row.trailing = nil }
+            if index.categoryLoadingFraction != nil { row.subtitle = loc("Reading files"); row.trailing = nil }
             return row
         }
         let duplicates = DiskBrowseRequest(folder: folder, kind: .duplicates)
@@ -60,7 +60,7 @@ enum DiskMapScreenBuilder {
             if !summaries.isEmpty { widgets.append(.list(ListWidget(id: "duplicates", rows: summaries))) }
         } else {
             widgets.append(.list(ListWidget(id: "large-files", title: loc("Large files"),
-                emptyMessage: summaries.isEmpty && categories.isEmpty ? (direct?.loadingFraction != nil || index.categoryLoadingFraction != nil ? loc("Reading files…") : emptyExplanation(index, folder: folder)) : nil,
+                emptyMessage: summaries.isEmpty && categories.isEmpty ? (direct?.loadingFraction != nil || index.categoryLoadingFraction != nil ? loc("Reading files") : emptyExplanation(index, folder: folder)) : nil,
                 rows: summaries + categories)))
         }
         // Overview categories follow the requested Apps, Files, Folders order.
@@ -121,7 +121,7 @@ enum DiskMapScreenBuilder {
     static func segments(_ index: DiskIndex, folder: String, files catalog: [DiskFile]? = nil) -> [UsageSegment] {
         guard let node = index.directories[folder] else { return [] }
         var parts = node.folders.sorted().enumerated().compactMap { n, path -> UsageSegment? in
-            guard let dir = index.directories[path] else { return nil }
+            guard let dir = index.directories[path], dir.bytes > 0 else { return nil }
             let row = folderRow(path, index: index)
             return UsageSegment(id: path, label: row.title, bytes: dir.bytes, tone: .series(n), items: [row], pageID: folderID(path), kind: .folder,
                 contextActions: GraphContextActions(paths: row.paths, delete: DiskDirectoryRemoval.action(path, node: dir)))
@@ -178,7 +178,7 @@ enum DiskMapScreenBuilder {
             return order == .orderedSame ? $0.owner.path < $1.owner.path : order == .orderedAscending
         }
         let rows = installed.map(appRow)
-        return Screen(title: loc("Uninstall apps"), layout: .singleColumn, widgets: [.list(ListWidget(id: "installed-apps", title: loc("Apps"), emptyMessage: apps.catalogReadAt == .distantPast ? loc("Reading apps…") : loc("No apps found"), rows: rows))], selection: uninstallSelection(installed, folder: folder))
+        return Screen(title: loc("Uninstall apps"), layout: .singleColumn, widgets: [.list(ListWidget(id: "installed-apps", title: loc("Apps"), emptyMessage: apps.catalogReadAt == .distantPast ? loc("Reading apps") : loc("No apps found"), rows: rows))], selection: uninstallSelection(installed, folder: folder))
     }
     static func uninstallSelection(_ installed: [DiskApplication], folder: String?) -> Selection {
         let review = installed.compactMap { app -> (String, String, UInt64)? in

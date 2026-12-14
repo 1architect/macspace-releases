@@ -53,7 +53,7 @@ actor DiskSelectionStorage {
         storage = db; return db
     }
     private func version(_ token: String, db: DiskDatabase) throws -> UInt64 {
-        guard let result = frozen[token] else { throw DiskDatabase.Failure(message: "This selection expired. Review the files again.") }
+        guard let result = frozen[token] else { throw DiskDatabase.Failure(message: loc("This selection expired. Review the files again.")) }
         return result.revision
     }
     private func selected(_ path: String, at version: UInt64, db: DiskDatabase) throws -> Bool {
@@ -63,7 +63,7 @@ actor DiskSelectionStorage {
         return try db.query("SELECT 1 FROM selected_rows WHERE path=? AND first<=? AND (last IS NULL OR last>?)", [.text(path), .number(version), .number(version)]) > 0
     }
     private func path(_ id: String) throws -> String {
-        guard id.hasPrefix("file:"), let data = Data(base64Encoded: String(id.dropFirst(5))), let path = String(data: data, encoding: .utf8), DiskDatabase.contains(path, below: root) else { throw DiskDatabase.Failure(message: "Invalid selection.") }; return path
+        guard id.hasPrefix("file:"), let data = Data(base64Encoded: String(id.dropFirst(5))), let path = String(data: data, encoding: .utf8), DiskDatabase.contains(path, below: root) else { throw DiskDatabase.Failure(message: loc("Invalid selection.")) }; return path
     }
     func files(token: String, after: String, limit: Int) throws -> [DiskFile] {
         _ = try version(token, db: database())
@@ -172,10 +172,10 @@ actor DiskSelectionStorage {
     }
     func recordPreflight(_ files: [DiskFile], token: String) throws {
         _ = try version(token, db: database())
-        guard pinned.contains(token), let evidence = preflight[token], let original = frozen[token] else { throw DiskDatabase.Failure(message: "Selection is not locked for removal.") }
+        guard pinned.contains(token), let evidence = preflight[token], let original = frozen[token] else { throw DiskDatabase.Failure(message: loc("Selection is not locked for removal.")) }
         for file in files {
             guard let selected = try original.files.file(at: file.path), selected.identity == file.identity else {
-                throw DiskDatabase.Failure(message: "Selected files changed. Review them again.")
+                throw DiskDatabase.Failure(message: loc("Selected files changed. Review them again."))
             }
             try evidence.append(file)
         }
@@ -183,10 +183,10 @@ actor DiskSelectionStorage {
     func executionFiles(_ files: [DiskFile], token: String) throws -> [DiskFile] {
         let policy = DiskDuplicateEligibility(home: home)
         _ = try version(token, db: database())
-        guard pinned.contains(token), let evidence = preflight[token], evidence.count == frozen[token]!.files.count else { throw DiskDatabase.Failure(message: "Selection is not locked for removal.") }
+        guard pinned.contains(token), let evidence = preflight[token], evidence.count == frozen[token]!.files.count else { throw DiskDatabase.Failure(message: loc("Selection is not locked for removal.")) }
         return try files.map { original in
             let reviewed = try evidence.file(at: original.path)
-            guard let reviewed, reviewed.identity == original.identity else { throw DiskDatabase.Failure(message: "Selected files changed. Review them again.") }
+            guard let reviewed, reviewed.identity == original.identity else { throw DiskDatabase.Failure(message: loc("Selected files changed. Review them again.")) }
             if let proof = reviewed.duplicateVerification {
                 guard policy.allows(reviewed.path), policy.allows(proof.keeper) else { throw DiskDatabase.Failure(message: loc("Project resources are excluded from duplicate cleanup.")) }
             }
@@ -199,7 +199,7 @@ actor DiskSelectionStorage {
         try db.query("SELECT count,bytes FROM selected_versions ORDER BY version DESC LIMIT 1") { count = DiskDatabase.number($0, 0); bytes = DiskDatabase.number($0, 1) }
         try db.query("SELECT COUNT(*),COALESCE(SUM(bytes),0) FROM selected_rows WHERE first=? AND last IS NULL", [.number(version)]) { added = DiskDatabase.number($0, 0); addedBytes = DiskDatabase.number($0, 1) }
         try db.query("SELECT COUNT(*),COALESCE(SUM(bytes),0) FROM selected_rows WHERE last=? AND first<?", [.number(version), .number(version)]) { removed = DiskDatabase.number($0, 0); removedBytes = DiskDatabase.number($0, 1) }
-        guard count + added >= removed, bytes + addedBytes >= removedBytes else { throw DiskDatabase.Failure(message: "Selection totals are inconsistent. Review the files again.") }
+        guard count + added >= removed, bytes + addedBytes >= removedBytes else { throw DiskDatabase.Failure(message: loc("Selected files changed. Review them again.")) }
         try db.query("INSERT INTO selected_versions VALUES(?,?,?,?,?)", [.text(token), .number(version), .number(count + added - removed), .number(bytes + addedBytes - removedBytes), .date(Date())])
         // Historical confirmations remain immutable; only old, unreferenced versions are disposable.
         var expired: [String] = []
@@ -210,11 +210,11 @@ actor DiskSelectionStorage {
         let snapshot = try DiskSelectionSnapshot()
         try db.query("SELECT path,data FROM selected_rows WHERE first<=? AND (last IS NULL OR last>?) ORDER BY path", [.number(version), .number(version)]) {
             let file = try JSONDecoder().decode(DiskFile.self, from: DiskDatabase.data($0, 1))
-            guard file.path.utf8.elementsEqual(DiskDatabase.text($0, 0).utf8) else { throw DiskDatabase.Failure(message: "Selected files changed. Review them again.") }
+            guard file.path.utf8.elementsEqual(DiskDatabase.text($0, 0).utf8) else { throw DiskDatabase.Failure(message: loc("Selected files changed. Review them again.")) }
             try snapshot.append(file)
         }
         guard snapshot.count == count + added - removed, snapshot.bytes == bytes + addedBytes - removedBytes else {
-            throw DiskDatabase.Failure(message: "Selection totals are inconsistent. Review the files again.")
+            throw DiskDatabase.Failure(message: loc("Selected files changed. Review them again."))
         }
         frozen[token] = Frozen(revision: version, files: snapshot)
         for token in expired {
@@ -296,14 +296,14 @@ actor DiskSelectionStorage {
     func apply(_ request: SelectionBulkRequest, sourceURL: URL) throws -> SelectionBulk {
         let db = try database()
         accepted = request.token
-        guard ["read", "membership"].contains(request.operation) || pinned.isEmpty else { throw DiskDatabase.Failure(message: "File removal is using this selection. Wait for it to finish.") }
-        guard ["read", "membership", "toggle", "toggleAll"].contains(request.operation) else { throw DiskDatabase.Failure(message: "Invalid selection operation.") }
+        guard ["read", "membership"].contains(request.operation) || pinned.isEmpty else { throw DiskDatabase.Failure(message: loc("File removal is using this selection. Wait for it to finish.")) }
+        guard ["read", "membership", "toggle", "toggleAll"].contains(request.operation) else { throw DiskDatabase.Failure(message: loc("Invalid selection.")) }
         if request.operation == "membership", let token = request.token {
             return try summary(token: token, visible: request.visible, sections: request.sections)
         }
-        guard FileManager.default.fileExists(atPath: sourceURL.path) else { throw DiskDatabase.Failure(message: "Disk inventory changed. Refresh and try again.") }
+        guard FileManager.default.fileExists(atPath: sourceURL.path) else { throw DiskDatabase.Failure(message: loc("Disk inventory changed. Refresh and try again.")) }
         let source = try DiskDatabase(url: sourceURL, root: root, home: home), next = try nextVersion(db)
-        guard try source.state() != nil else { throw DiskDatabase.Failure(message: "Disk inventory is incomplete. Wait for the scan to finish.") }
+        guard try source.state() != nil else { throw DiskDatabase.Failure(message: loc("Disk inventory is incomplete. Wait for the scan to finish.")) }
         if request.operation == "read", let token = request.token {
             try scopes(request.sections, token: token, source: source, db: db)
             return try validatedSummary(token: token, request: request, source: source)
@@ -316,7 +316,7 @@ actor DiskSelectionStorage {
                 try db.query("UPDATE selected_rows SET last=? WHERE last IS NULL", [.number(next)])
                 let ids = Set(request.ids)
                 if !ids.isEmpty && !(request.operation == "toggleAll" && request.scopePageID == nil) {
-                    guard let files = try source.selectedFiles(ids, folder: root, reviewed: request.reviewed, origins: request.origins) else { throw DiskDatabase.Failure(message: "Selected files changed. Review them again.") }
+                    guard let files = try source.selectedFiles(ids, folder: root, reviewed: request.reviewed, origins: request.origins) else { throw DiskDatabase.Failure(message: loc("Selected files changed. Review them again.")) }
                     for file in files { try insert(file, at: next, db: db) }
                 }
             }
@@ -328,7 +328,7 @@ actor DiskSelectionStorage {
                     try db.query("INSERT INTO selected_scopes SELECT ?,path FROM candidates", [.text(scope)])
                     try db.query("INSERT OR REPLACE INTO scope_stamps VALUES(?,?,?)", [.text(scope), .number(try source.state()?.revision ?? 0), .date(Date())])
                 } else {
-                    guard let files = try source.selectedFiles(Set(request.ids), folder: root, reviewed: request.reviewed, origins: request.origins) else { throw DiskDatabase.Failure(message: "Selected files changed. Review them again.") }
+                    guard let files = try source.selectedFiles(Set(request.ids), folder: root, reviewed: request.reviewed, origins: request.origins) else { throw DiskDatabase.Failure(message: loc("Selected files changed. Review them again.")) }
                     for file in files { try stage(file, db: db) }
                 }
             } else if request.operation == "toggle", let id = request.toggledID {
@@ -336,7 +336,7 @@ actor DiskSelectionStorage {
                 if try selected(path, at: request.token == nil ? next : previous, db: db) {
                     try db.query("SELECT data FROM selected_rows WHERE path=? AND last IS NULL", [.text(path)]) { try stage(JSONDecoder().decode(DiskFile.self, from: DiskDatabase.data($0, 0)), db: db) }
                 } else {
-                    guard let file = try source.selectedFiles([id], folder: root, reviewed: request.reviewed, origins: request.origins)?.first else { throw DiskDatabase.Failure(message: "The file changed. Review it again.") }; try stage(file, db: db)
+                    guard let file = try source.selectedFiles([id], folder: root, reviewed: request.reviewed, origins: request.origins)?.first else { throw DiskDatabase.Failure(message: loc("Selected files changed. Review them again.")) }; try stage(file, db: db)
                 }
             }
             if request.operation != "read" {
@@ -362,7 +362,7 @@ actor DiskSelectionStorage {
 extension DiskDatabase {
     /// Full scope streaming is independent of the bounded browse cache. No item-count or elapsed-time truncation.
     func streamScope(_ request: DiskBrowseRequest, visit: (DiskFile) throws -> Void) throws {
-        guard request.kind != .managed, Self.contains(request.folder, below: root), try directory(request.folder) != nil else { throw Failure(message: "Invalid selection scope.") }
+        guard request.kind != .managed, Self.contains(request.folder, below: root), try directory(request.folder) != nil else { throw Failure(message: loc("Invalid selection.")) }
         var pending: [DiskFile] = []
         func flush() throws {
             let open = OpenFileUse.inspect(Set(pending.map(\.path)))
@@ -375,7 +375,7 @@ extension DiskDatabase {
             try flush(); return
         }
         if !request.usesMetadataInventory {
-            guard let filter = browseFilter(request) else { throw Failure(message: "This selection scope is unavailable.") }
+            guard let filter = browseFilter(request) else { throw Failure(message: loc("Invalid selection.")) }
             try query("SELECT path,bytes,logical,uid,modified FROM file_details f WHERE " + filter.0 + " AND " + countedDetails + " ORDER BY category,parent,logical DESC,path", filter.1) {
                 try Task.checkCancellation()
                 let file = try decodeDetail($0)
@@ -416,7 +416,7 @@ extension DiskDatabase {
                 }
                 if let failure { throw failure }
                 try flush()
-                guard complete else { throw Failure(message: "This folder is unreadable. Its files were not added to the selection.") }
+                guard complete else { throw Failure(message: loc("This folder is unreadable. Its files were not added to the selection.")) }
             }
             after = last
         }

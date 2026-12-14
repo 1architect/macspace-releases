@@ -150,7 +150,7 @@ actor SiriStore {
         let parts = progress.parallelParts(weights: [0.15, 0.15, 0.35, 0.25, 0.1])
         async let accountRead = Task.detached(priority: Task.currentPriority) {
             defer { parts[1](1) }
-            return ModuleLoadMetrics.measure("siri", "accounts") { AppleIntelligenceAccountsReport.live() }
+            return AppleIntelligenceAccountsReport.live()
         }.value
         async let purgeableRead = Task.detached(priority: Task.currentPriority) {
             defer { parts[2](1) }
@@ -158,12 +158,12 @@ actor SiriStore {
         }.value
         async let modelRead = Task.detached(priority: Task.currentPriority) {
             defer { parts[3](1) }
-            return ModuleLoadMetrics.measure("siri", "model-inventory") { modelBytes() }
+            return modelBytes()
         }.value
         let guardian = AppleIntelligenceLanguageGuard()
         let environment = LiveSiriLanguageEnvironment()
         let statusAt = Date()
-        let context = ModuleLoadMetrics.measure("siri", "language-context") { environment.context() }
+        let context = environment.context()
         let status = guardian.evaluate(guardian.readInputs(using: context), now: statusAt)
         let plan: Result<SiriLanguageChangePlan, SiriPlanFailure>
         do {
@@ -191,18 +191,16 @@ actor SiriStore {
         snapshot.lockedModelBytes = models.locked
         snapshot.assetsRetrying = PurgeRetrier.shared.isRetrying(CacheDeleteService.mobileAsset)
         snapshot.cloudSyncEnabled = SiriCloudSync.isEnabled()
-        snapshot.phoneFeatures = ModuleLoadMetrics.measure("siri", "phone-status") { PhoneFeatureFlags().status() }
-        snapshot.featureSettings = ModuleLoadMetrics.measure("siri", "feature-settings") {
-            Dictionary(uniqueKeysWithValues: ModelFeatureSettings.Feature.allCases.map { ($0, ModelFeatureSettings().status($0)) })
-        }
-        ModuleLoadMetrics.measure("siri", "feature-models") { readFeatureModels(into: &snapshot) }
+        snapshot.phoneFeatures = PhoneFeatureFlags().status()
+        snapshot.featureSettings = Dictionary(uniqueKeysWithValues: ModelFeatureSettings.Feature.allCases.map { ($0, ModelFeatureSettings().status($0)) })
+        readFeatureModels(into: &snapshot)
         parts[4](1)
         return snapshot
     }
 
     private static func livePurgeableEstimate() -> UInt64? {
         SnapshotEstimateScheduling.shared.targeted {
-            ModuleLoadMetrics.measure("siri", "purgeable") { PurgeRun(service: CacheDeleteService.mobileAsset).estimate() }
+            PurgeRun(service: CacheDeleteService.mobileAsset).estimate()
         }
     }
 

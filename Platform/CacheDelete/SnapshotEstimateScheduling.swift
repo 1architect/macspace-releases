@@ -53,9 +53,7 @@ public final class SnapshotEstimateScheduling: @unchecked Sendable {
             }
         }
         // A delayed or stuck targeted OS service must not hold every other module indefinitely.
-        let admitted = ModuleLoadMetrics.measure("cache-delete", "snapshot-admission") {
-            ready.wait(timeout: .now() + maximumWait)
-        }
+        let admitted = ready.wait(timeout: .now() + maximumWait)
         if admitted == .timedOut {
             lock.withLock { waiting.removeAll { $0 === ready } }
         }

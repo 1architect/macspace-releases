@@ -109,7 +109,8 @@ struct PurgeableService: Equatable {
         for suffix in [".cachedelete", ".cache-delete", ".CacheDelete", ".cacheDelete", "-cache-delete", ".CacheDeleteExtension", ".cache-delete_fspurgeable"] where name.hasSuffix(suffix) {
             name = String(name.dropLast(suffix.count))
         }
-        return loc("\(name.replacingOccurrences(of: ".", with: " ")) cache")
+        let readable = AppNames.normalizedCase(name.replacingOccurrences(of: ".", with: " "))
+        return loc("\(readable) cache")
     }
 }
 

@@ -204,7 +204,7 @@ struct TileCaption: View, @preconcurrency Animatable {
         set { size = newValue }
     }
 
-    static func joined(_ title: String, _ figure: String?) -> String { figure.map { "\(title) \($0)" } ?? title }
+    nonisolated static func joined(_ title: String, _ figure: String?) -> String { figure.map { "\(title) \($0)" } ?? title }
 
     var body: some View {
         let bold = Font(CaptionFont.title(size: size))

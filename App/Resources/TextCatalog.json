@@ -196,7 +196,7 @@
     "key" : "%lld items",
     "kind" : "Row subtitle",
     "places" : [
-      "Sdk\/Interface\/Widgets.swift:630"
+      "Sdk\/Interface\/Widgets.swift:648"
     ],
     "table" : "App",
     "translations" : {
@@ -215,7 +215,7 @@
     "key" : "%lld needed",
     "kind" : "Text",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:89"
+      "App\/Settings\/GeneralSettings.swift:91"
     ],
     "table" : "App",
     "translations" : {
@@ -329,7 +329,7 @@
     "key" : "1 item",
     "kind" : "Row subtitle",
     "places" : [
-      "Sdk\/Interface\/Widgets.swift:630"
+      "Sdk\/Interface\/Widgets.swift:648"
     ],
     "table" : "App",
     "translations" : {
@@ -348,7 +348,7 @@
     "key" : "1 needed",
     "kind" : "Text",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:89"
+      "App\/Settings\/GeneralSettings.swift:91"
     ],
     "table" : "App",
     "translations" : {
@@ -558,7 +558,7 @@
     "key" : "Approve in Settings",
     "kind" : "Button",
     "places" : [
-      "App\/Settings\/SettingsView.swift:250"
+      "App\/Settings\/SettingsView.swift:253"
     ],
     "table" : "App",
     "translations" : {
@@ -732,8 +732,8 @@
     "key" : "Cancel",
     "kind" : "Text",
     "places" : [
-      "App\/Settings\/AboutMacSpace.swift:41",
-      "App\/Renderer\/ActionButton.swift:39"
+      "App\/Settings\/AboutMacSpace.swift:40",
+      "App\/Renderer\/ActionButton.swift:52"
     ],
     "table" : "App",
     "translations" : {
@@ -752,7 +752,7 @@
     "key" : "Check Now",
     "kind" : "Button",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:117"
+      "App\/Settings\/GeneralSettings.swift:119"
     ],
     "table" : "App",
     "translations" : {
@@ -790,7 +790,7 @@
     "key" : "Check for updates automatically",
     "kind" : "Label",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:116"
+      "App\/Settings\/GeneralSettings.swift:118"
     ],
     "table" : "App",
     "translations" : {
@@ -828,7 +828,7 @@
     "key" : "Cleaned selected items",
     "kind" : "Message",
     "places" : [
-      "Sdk\/Contract\/CleanupTarget.swift:144"
+      "Sdk\/Contract\/CleanupTarget.swift:147"
     ],
     "table" : "App",
     "translations" : {
@@ -1001,8 +1001,8 @@
     "key" : "Could not install the helper: %@",
     "kind" : "Tooltip",
     "places" : [
-      "App\/Settings\/SettingsView.swift:235",
-      "App\/Settings\/SettingsView.swift:255"
+      "App\/Settings\/SettingsView.swift:238",
+      "App\/Settings\/SettingsView.swift:258"
     ],
     "table" : "App",
     "translations" : {
@@ -1040,7 +1040,7 @@
     "key" : "Couldn’t uninstall MacSpace",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/AboutMacSpace.swift:50"
+      "App\/Settings\/AboutMacSpace.swift:49"
     ],
     "table" : "App",
     "translations" : {
@@ -1078,9 +1078,9 @@
     "key" : "Delete",
     "kind" : "Title",
     "places" : [
-      "App\/Renderer\/GraphContextMenu.swift:27",
-      "App\/Renderer\/GraphContextMenu.swift:30",
-      "App\/Renderer\/GraphContextMenu.swift:55"
+      "App\/Renderer\/ContextMenus.swift:45",
+      "App\/Renderer\/ContextMenus.swift:48",
+      "App\/Renderer\/ContextMenus.swift:72"
     ],
     "table" : "App",
     "translations" : {
@@ -1118,7 +1118,7 @@
     "key" : "Delete this item?",
     "kind" : "Confirmation title",
     "places" : [
-      "App\/Renderer\/GraphContextMenu.swift:30"
+      "App\/Renderer\/ContextMenus.swift:48"
     ],
     "table" : "App",
     "translations" : {
@@ -1213,8 +1213,7 @@
     "key" : "Eligible items stay in Trash until it is emptied. Other items follow their usual cleanup rules.",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:70",
-      "App\/Registry\/ModuleHandle.swift:1149"
+      "App\/Settings\/GeneralSettings.swift:70"
     ],
     "table" : "App",
     "translations" : {
@@ -1347,7 +1346,7 @@
     "key" : "Free",
     "kind" : "Confirmation button",
     "places" : [
-      "App\/Registry\/CleanupSelection.swift:40"
+      "App\/Registry\/CleanupSelection.swift:45"
     ],
     "table" : "App",
     "translations" : {
@@ -1386,7 +1385,7 @@
     "kind" : "Button",
     "places" : [
       "App\/Registry\/CleanupSelection.swift:17",
-      "App\/Registry\/CleanupSelection.swift:42"
+      "App\/Registry\/CleanupSelection.swift:47"
     ],
     "table" : "App",
     "translations" : {
@@ -1483,7 +1482,7 @@
     "places" : [
       "App\/Shell\/MainView.swift:198",
       "App\/Registry\/CleanupSelection.swift:18",
-      "App\/Registry\/CleanupSelection.swift:45"
+      "App\/Registry\/CleanupSelection.swift:50"
     ],
     "table" : "App",
     "translations" : {
@@ -1616,7 +1615,7 @@
     "key" : "Granted",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/SettingsView.swift:191"
+      "App\/Settings\/SettingsView.swift:194"
     ],
     "table" : "App",
     "translations" : {
@@ -1673,7 +1672,7 @@
     "key" : "In the background, MacSpace has no menu bar or Dock icon. Open it again from Applications.",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:75"
+      "App\/Settings\/GeneralSettings.swift:77"
     ],
     "table" : "App",
     "translations" : {
@@ -1711,7 +1710,7 @@
     "key" : "Install helper",
     "kind" : "Button",
     "places" : [
-      "App\/Settings\/SettingsView.swift:250"
+      "App\/Settings\/SettingsView.swift:253"
     ],
     "table" : "App",
     "translations" : {
@@ -1826,8 +1825,8 @@
     "kind" : "Tooltip",
     "places" : [
       "App\/Renderer\/ScreenView.swift:264",
-      "App\/Renderer\/ScreenView.swift:821",
-      "App\/Renderer\/ScreenView.swift:822"
+      "App\/Renderer\/ScreenView.swift:811",
+      "App\/Renderer\/ScreenView.swift:812"
     ],
     "table" : "App",
     "translations" : {
@@ -1926,7 +1925,7 @@
     "key" : "MacSpace has not been tested on this release yet.",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:137"
+      "App\/Settings\/GeneralSettings.swift:139"
     ],
     "table" : "App",
     "translations" : {
@@ -2040,7 +2039,7 @@
     "key" : "Modules",
     "kind" : "Text",
     "places" : [
-      "App\/Settings\/SettingsView.swift:28"
+      "App\/Settings\/SettingsView.swift:31"
     ],
     "table" : "App",
     "translations" : {
@@ -2059,7 +2058,7 @@
     "key" : "Modules that could not be used",
     "kind" : "Text",
     "places" : [
-      "App\/Settings\/SettingsView.swift:50"
+      "App\/Settings\/SettingsView.swift:53"
     ],
     "table" : "App",
     "translations" : {
@@ -2116,7 +2115,7 @@
     "key" : "Move MacSpace to the Trash from Applications.",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/AboutMacSpace.swift:73"
+      "App\/Settings\/AboutMacSpace.swift:72"
     ],
     "table" : "App",
     "translations" : {
@@ -2173,7 +2172,7 @@
     "key" : "Move to Trash",
     "kind" : "Title",
     "places" : [
-      "App\/Registry\/ModuleHandle.swift:1151",
+      "App\/Renderer\/ActionButton.swift:34",
       "App\/Registry\/LiveActionContract.swift:21"
     ],
     "table" : "App",
@@ -2193,7 +2192,7 @@
     "key" : "Needed",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/SettingsView.swift:202"
+      "App\/Settings\/SettingsView.swift:205"
     ],
     "table" : "App",
     "translations" : {
@@ -2231,7 +2230,7 @@
     "key" : "Needs %@",
     "kind" : "Result message",
     "places" : [
-      "App\/Registry\/ModuleHandle.swift:1353"
+      "App\/Registry\/ModuleHandle.swift:946"
     ],
     "table" : "App",
     "translations" : {
@@ -2250,7 +2249,7 @@
     "key" : "Needs attention",
     "kind" : "Tooltip",
     "places" : [
-      "App\/Shell\/TileArt.swift:1110"
+      "App\/Shell\/TileArt.swift:1122"
     ],
     "table" : "App",
     "translations" : {
@@ -2289,7 +2288,7 @@
     "kind" : "Result message",
     "places" : [
       "Sdk\/Contract\/CleanupTarget.swift:113",
-      "Sdk\/Contract\/CleanupTarget.swift:123"
+      "Sdk\/Contract\/CleanupTarget.swift:127"
     ],
     "table" : "App",
     "translations" : {
@@ -2327,7 +2326,7 @@
     "key" : "No module needs a permission.",
     "kind" : "Label",
     "places" : [
-      "App\/Settings\/SettingsView.swift:130"
+      "App\/Settings\/SettingsView.swift:133"
     ],
     "table" : "App",
     "translations" : {
@@ -2365,7 +2364,7 @@
     "key" : "No modules were found.",
     "kind" : "Label",
     "places" : [
-      "App\/Settings\/SettingsView.swift:32"
+      "App\/Settings\/SettingsView.swift:35"
     ],
     "table" : "App",
     "translations" : {
@@ -2384,7 +2383,7 @@
     "key" : "Not found",
     "kind" : "Pill",
     "places" : [
-      "App\/Settings\/SettingsView.swift:208"
+      "App\/Settings\/SettingsView.swift:211"
     ],
     "table" : "App",
     "translations" : {
@@ -2403,7 +2402,7 @@
     "key" : "Not in this build",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:123"
+      "App\/Settings\/GeneralSettings.swift:125"
     ],
     "table" : "App",
     "translations" : {
@@ -2422,7 +2421,7 @@
     "key" : "Not installed",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/SettingsView.swift:200"
+      "App\/Settings\/SettingsView.swift:203"
     ],
     "table" : "App",
     "translations" : {
@@ -2441,7 +2440,7 @@
     "key" : "Not responding",
     "kind" : "Tooltip",
     "places" : [
-      "App\/Settings\/SettingsView.swift:222"
+      "App\/Settings\/SettingsView.swift:225"
     ],
     "table" : "App",
     "translations" : {
@@ -2498,7 +2497,7 @@
     "key" : "Notifications",
     "kind" : "Text",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:152"
+      "App\/Settings\/GeneralSettings.swift:154"
     ],
     "table" : "App",
     "translations" : {
@@ -2518,7 +2517,7 @@
     "kind" : "Text",
     "places" : [
       "App\/Settings\/AboutMacSpace.swift:20",
-      "App\/Settings\/AboutMacSpace.swift:52"
+      "App\/Settings\/AboutMacSpace.swift:51"
     ],
     "table" : "App",
     "translations" : {
@@ -2594,7 +2593,7 @@
     "key" : "Open System Settings",
     "kind" : "Button",
     "places" : [
-      "App\/Settings\/SettingsView.swift:194",
+      "App\/Settings\/SettingsView.swift:197",
       "App\/Shell\/Onboarding.swift:245"
     ],
     "table" : "App",
@@ -2614,7 +2613,7 @@
     "key" : "Open at login",
     "kind" : "Label",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:79"
+      "App\/Settings\/GeneralSettings.swift:81"
     ],
     "table" : "App",
     "translations" : {
@@ -2633,7 +2632,7 @@
     "key" : "Open in Finder",
     "kind" : "Label",
     "places" : [
-      "App\/Renderer\/GraphContextMenu.swift:50"
+      "App\/Renderer\/ContextMenus.swift:67"
     ],
     "table" : "App",
     "translations" : {
@@ -2690,7 +2689,7 @@
     "key" : "Permissions",
     "kind" : "Title",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:71"
+      "App\/Settings\/GeneralSettings.swift:73"
     ],
     "table" : "App",
     "translations" : {
@@ -2843,8 +2842,8 @@
     "key" : "Refresh",
     "kind" : "Label",
     "places" : [
-      "App\/Renderer\/GraphContextMenu.swift:60",
-      "App\/Renderer\/DashboardContextMenu.swift:26",
+      "App\/Renderer\/ContextMenus.swift:23",
+      "App\/Renderer\/ContextMenus.swift:77",
       "App\/Shell\/MainView.swift:59"
     ],
     "table" : "App",
@@ -2940,7 +2939,7 @@
     "key" : "Repair helper",
     "kind" : "Button",
     "places" : [
-      "App\/Settings\/SettingsView.swift:230"
+      "App\/Settings\/SettingsView.swift:233"
     ],
     "table" : "App",
     "translations" : {
@@ -2959,7 +2958,7 @@
     "key" : "Repairing",
     "kind" : "Button",
     "places" : [
-      "App\/Settings\/SettingsView.swift:230"
+      "App\/Settings\/SettingsView.swift:233"
     ],
     "table" : "App",
     "translations" : {
@@ -2997,8 +2996,8 @@
     "key" : "Restart to finish",
     "kind" : "Text",
     "places" : [
-      "App\/Renderer\/ScreenView.swift:823",
-      "Sdk\/Interface\/Widgets.swift:242"
+      "App\/Renderer\/ScreenView.swift:813",
+      "Sdk\/Interface\/Widgets.swift:260"
     ],
     "table" : "App",
     "translations" : {
@@ -3017,7 +3016,7 @@
     "key" : "Restart your Mac from the Apple menu.",
     "kind" : "Result message",
     "places" : [
-      "App\/Registry\/ModuleHandle.swift:1343"
+      "App\/Registry\/ModuleHandle.swift:936"
     ],
     "table" : "App",
     "translations" : {
@@ -3074,7 +3073,7 @@
     "key" : "Restores changed settings and moves the app to Trash.",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/AboutMacSpace.swift:39"
+      "App\/Settings\/AboutMacSpace.swift:38"
     ],
     "table" : "App",
     "translations" : {
@@ -3169,8 +3168,8 @@
     "key" : "Selected cleanup items changed. Review your selection again.",
     "kind" : "Result message",
     "places" : [
-      "App\/Registry\/ModuleHandle.swift:1125",
-      "App\/Registry\/ModuleHandle.swift:1400",
+      "App\/Registry\/ModuleHandle.swift:718",
+      "App\/Registry\/ModuleHandle.swift:1002",
       "Sdk\/Contract\/CleanupTarget.swift:110"
     ],
     "table" : "App",
@@ -3190,7 +3189,7 @@
     "key" : "Selected files need review",
     "kind" : "Title",
     "places" : [
-      "App\/Registry\/ModuleHandle.swift:291"
+      "App\/Registry\/ModuleHandle.swift:267"
     ],
     "table" : "App",
     "translations" : {
@@ -3308,8 +3307,8 @@
     "kind" : "Button",
     "places" : [
       "App\/Settings\/ScreenshotToolView.swift:27",
-      "App\/Renderer\/WidgetView.swift:875",
-      "App\/Renderer\/WidgetView.swift:876"
+      "App\/Renderer\/WidgetView.swift:876",
+      "App\/Renderer\/WidgetView.swift:877"
     ],
     "table" : "App",
     "translations" : {
@@ -3328,7 +3327,7 @@
     "key" : "Some selected items could not be cleaned.",
     "kind" : "Message",
     "places" : [
-      "Sdk\/Contract\/CleanupTarget.swift:144"
+      "Sdk\/Contract\/CleanupTarget.swift:147"
     ],
     "table" : "App",
     "translations" : {
@@ -3347,7 +3346,7 @@
     "key" : "System",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:132"
+      "App\/Settings\/GeneralSettings.swift:134"
     ],
     "table" : "App",
     "translations" : {
@@ -3480,9 +3479,9 @@
     "key" : "This selection is unavailable. Refresh and try again.",
     "kind" : "Result message",
     "places" : [
-      "App\/Registry\/ModuleHandle.swift:537",
-      "App\/Registry\/ModuleHandle.swift:599",
-      "App\/Registry\/ModuleHandle.swift:645"
+      "App\/Registry\/ModuleSelection.swift:207",
+      "App\/Registry\/ModuleSelection.swift:255",
+      "App\/Registry\/ModuleSelection.swift:299"
     ],
     "table" : "App",
     "translations" : {
@@ -3501,7 +3500,7 @@
     "key" : "Trash preference changed. Review your selection again.",
     "kind" : "Result message",
     "places" : [
-      "App\/Registry\/ModuleHandle.swift:1417"
+      "App\/Registry\/ModuleHandle.swift:983"
     ],
     "table" : "App",
     "translations" : {
@@ -3558,7 +3557,7 @@
     "key" : "Uninstall",
     "kind" : "Text",
     "places" : [
-      "App\/Settings\/AboutMacSpace.swift:42"
+      "App\/Settings\/AboutMacSpace.swift:41"
     ],
     "table" : "App",
     "translations" : {
@@ -3653,7 +3652,7 @@
     "key" : "Unknown",
     "kind" : "Text",
     "places" : [
-      "App\/Settings\/SettingsView.swift:212"
+      "App\/Settings\/SettingsView.swift:215"
     ],
     "table" : "App",
     "translations" : {
@@ -3672,8 +3671,8 @@
     "key" : "Updates",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:110",
-      "App\/Settings\/GeneralSettings.swift:123"
+      "App\/Settings\/GeneralSettings.swift:112",
+      "App\/Settings\/GeneralSettings.swift:125"
     ],
     "table" : "App",
     "translations" : {
@@ -3692,8 +3691,8 @@
     "key" : "Version",
     "kind" : "Label",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:120",
-      "App\/Settings\/GeneralSettings.swift:122"
+      "App\/Settings\/GeneralSettings.swift:122",
+      "App\/Settings\/GeneralSettings.swift:124"
     ],
     "table" : "App",
     "translations" : {
@@ -3731,7 +3730,7 @@
     "key" : "Wait for the current task to finish, then try again.",
     "kind" : "Message",
     "places" : [
-      "App\/Settings\/AboutMacSpace.swift:75"
+      "App\/Settings\/AboutMacSpace.swift:74"
     ],
     "table" : "App",
     "translations" : {
@@ -3826,7 +3825,7 @@
     "key" : "When the window closes",
     "kind" : "Title",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:75"
+      "App\/Settings\/GeneralSettings.swift:77"
     ],
     "table" : "App",
     "translations" : {
@@ -3845,10 +3844,10 @@
     "key" : "Working",
     "kind" : "Text",
     "places" : [
-      "App\/Renderer\/ScreenView.swift:819",
+      "App\/Renderer\/ScreenView.swift:809",
       "App\/Renderer\/RowActionFlag.swift:106",
       "App\/Renderer\/RowActionFlag.swift:113",
-      "App\/Registry\/ModuleHandle.swift:1473"
+      "App\/Registry\/ModuleHandle.swift:1075"
     ],
     "table" : "App",
     "translations" : {
@@ -3924,7 +3923,7 @@
     "key" : "disabled",
     "kind" : "Text",
     "places" : [
-      "App\/Shell\/HomeView.swift:252"
+      "App\/Shell\/HomeView.swift:261"
     ],
     "table" : "App",
     "translations" : {
@@ -3962,9 +3961,9 @@
     "key" : "enabled",
     "kind" : "Text",
     "places" : [
-      "App\/Settings\/SettingsStore.swift:27",
-      "App\/Settings\/SettingsStore.swift:31",
-      "App\/Shell\/HomeView.swift:253"
+      "App\/Settings\/SettingsStore.swift:30",
+      "App\/Settings\/SettingsStore.swift:34",
+      "App\/Shell\/HomeView.swift:262"
     ],
     "table" : "App",
     "translations" : {
@@ -4002,7 +4001,7 @@
     "key" : "macOS",
     "kind" : "Label",
     "places" : [
-      "App\/Settings\/GeneralSettings.swift:133"
+      "App\/Settings\/GeneralSettings.swift:135"
     ],
     "table" : "App",
     "translations" : {
@@ -4059,7 +4058,7 @@
     "key" : "of %@",
     "kind" : "Text",
     "places" : [
-      "App\/Shell\/HomeView.swift:77",
+      "App\/Shell\/HomeView.swift:75",
       "App\/Shell\/StorageOverview.swift:34"
     ],
     "table" : "App",
@@ -4118,7 +4117,7 @@
     "key" : "undone",
     "kind" : "Text",
     "places" : [
-      "App\/Shell\/HomeView.swift:254"
+      "App\/Shell\/HomeView.swift:263"
     ],
     "table" : "App",
     "translations" : {
@@ -6311,14 +6310,11 @@
   {
     "id" : "Debloat|debloat",
     "key" : "debloat",
-    "kind" : "Text",
+    "kind" : "Tile title",
     "places" : [
-      "Modules\/Debloat\/Module\/Support\/DebloatSnapshot.swift:73",
-      "Modules\/Debloat\/Module\/Support\/DebloatSnapshot.swift:79",
-      "Modules\/Debloat\/Module\/Support\/DebloatSnapshot.swift:81",
-      "Modules\/Debloat\/Module\/Support\/DebloatSnapshot.swift:90",
       "Modules\/Debloat\/Module\/Presentation\/DebloatScreenBuilder.swift:190",
-      "Modules\/Debloat\/Module\/Presentation\/DebloatScreenBuilder.swift:191"
+      "Modules\/Debloat\/Module\/Presentation\/DebloatScreenBuilder.swift:191",
+      "Modules\/Debloat\/Module\/Presentation\/DebloatScreenBuilder.swift:192"
     ],
     "table" : "Debloat",
     "translations" : {
@@ -6451,8 +6447,8 @@
     "key" : "%@ app data",
     "kind" : "Title",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:137",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:156"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:136",
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:155"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6490,7 +6486,7 @@
     "key" : "%lld files could not be removed.",
     "kind" : "Text",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:394"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:391"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6529,7 +6525,7 @@
     "kind" : "Text",
     "places" : [
       "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:9",
-      "Sdk\/Interface\/Widgets.swift:630"
+      "Sdk\/Interface\/Widgets.swift:648"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6548,7 +6544,7 @@
     "key" : "1 file could not be removed.",
     "kind" : "Text",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:394"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:391"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6568,7 +6564,7 @@
     "kind" : "Text",
     "places" : [
       "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:9",
-      "Sdk\/Interface\/Widgets.swift:630"
+      "Sdk\/Interface\/Widgets.swift:648"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6587,7 +6583,7 @@
     "key" : "Additional or unconfirmed app copy; kept separate from installed apps.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:230"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:231"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6625,7 +6621,7 @@
     "key" : "App Data",
     "kind" : "Text",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:254"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:255"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6644,7 +6640,7 @@
     "key" : "App container",
     "kind" : "Text",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:254"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:255"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6680,11 +6676,9 @@
   {
     "id" : "DiskMap|App data changed. Reopen the list and review your selection again.",
     "key" : "App data changed. Reopen the list and review your selection again.",
-    "kind" : "Result message",
+    "kind" : "Other",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:483",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:514",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:535"
+
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6701,12 +6695,9 @@
   {
     "id" : "DiskMap|App ownership changed. Reopen the app list and review it again.",
     "key" : "App ownership changed. Reopen the app list and review it again.",
-    "kind" : "Text",
+    "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:209",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:497",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:506",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:523"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:494"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6725,7 +6716,7 @@
     "key" : "App-data measurements are unavailable or incomplete.",
     "kind" : "Text",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:272"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:273"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6903,7 +6894,7 @@
     "key" : "Available metadata cannot establish exclusive ownership. It is preserved.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:247"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:248"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6922,7 +6913,7 @@
     "key" : "Background component; its removal needs a separate lifecycle.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:229"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:230"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -6960,7 +6951,7 @@
     "key" : "Caches",
     "kind" : "Text",
     "places" : [
-      "Modules\/DiskMap\/Module\/Engine\/DiskApplications.swift:144",
+      "Modules\/DiskMap\/Module\/Engine\/DiskApplications.swift:140",
       "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:13",
       "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:31"
     ],
@@ -7171,7 +7162,7 @@
     "key" : "Contents could not be read. Refresh to retry.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/Engine\/DiskStore.swift:324"
+      "Modules\/DiskMap\/Module\/Engine\/DiskStore.swift:319"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -7248,7 +7239,7 @@
     "key" : "Couldn’t delete the folder",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:451"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:449"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -7267,7 +7258,7 @@
     "key" : "Couldn’t remove the selected files",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:399"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:396"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -7305,7 +7296,7 @@
     "key" : "Data preserved",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:176"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:175"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -7345,10 +7336,10 @@
     "places" : [
       "Modules\/DiskMap\/Module\/Engine\/DiskDirectoryRemoval.swift:16",
       "Modules\/DiskMap\/Module\/Engine\/DiskDirectoryRemoval.swift:20",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:267",
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:268",
       "Modules\/DiskMap\/Module\/Presentation\/DiskFileReview.swift:10",
       "Modules\/DiskMap\/Module\/Presentation\/DiskFileReview.swift:14",
-      "App\/Renderer\/GraphContextMenu.swift:27"
+      "App\/Renderer\/ContextMenus.swift:45"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -7462,7 +7453,7 @@
     "key" : "Deleted folder",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:448"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:446"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -7532,6 +7523,64 @@
       "ko" : "개발 데이터 정리",
       "pt-BR" : "Limpeza de desenvolvimento",
       "zh-Hans" : "开发清理"
+    }
+  },
+  {
+    "id" : "DiskMap|Disk inventory changed. Refresh and try again.",
+    "key" : "Disk inventory changed. Refresh and try again.",
+    "kind" : "Message",
+    "places" : [
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:304"
+    ],
+    "table" : "DiskMap",
+    "translations" : {
+      "de" : "Das Festplatteninventar hat sich geändert. Aktualisiere und versuche es erneut.",
+      "en" : "Disk inventory changed. Refresh and try again.",
+      "es" : "El inventario del disco cambió. Actualiza e inténtalo de nuevo.",
+      "fr" : "L’inventaire du disque a changé. Actualisez et réessayez.",
+      "ja" : "ディスク一覧が変更されました。更新してもう一度お試しください。",
+      "ko" : "디스크 목록이 변경되었습니다. 새로 고침 후 다시 시도하세요.",
+      "pt-BR" : "O inventário do disco mudou. Atualize e tente novamente.",
+      "zh-Hans" : "磁盘清单已更改。请刷新并重试。"
+    }
+  },
+  {
+    "id" : "DiskMap|Disk inventory is incomplete. Wait for the scan to finish.",
+    "key" : "Disk inventory is incomplete. Wait for the scan to finish.",
+    "kind" : "Message",
+    "places" : [
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:306"
+    ],
+    "table" : "DiskMap",
+    "translations" : {
+      "de" : "Das Festplatteninventar ist unvollständig. Warte, bis der Scan abgeschlossen ist.",
+      "en" : "Disk inventory is incomplete. Wait for the scan to finish.",
+      "es" : "El inventario del disco está incompleto. Espera a que termine el análisis.",
+      "fr" : "L’inventaire du disque est incomplet. Attendez la fin de l’analyse.",
+      "ja" : "ディスク一覧が不完全です。スキャンの完了をお待ちください。",
+      "ko" : "디스크 목록이 완료되지 않았습니다. 스캔이 끝날 때까지 기다리세요.",
+      "pt-BR" : "O inventário do disco está incompleto. Aguarde a leitura terminar.",
+      "zh-Hans" : "磁盘清单不完整。请等待扫描完成。"
+    }
+  },
+  {
+    "id" : "DiskMap|Disk inventory is unavailable.",
+    "key" : "Disk inventory is unavailable.",
+    "kind" : "Message",
+    "places" : [
+      "Modules\/DiskMap\/Module\/Engine\/DiskStore.swift:365",
+      "Modules\/DiskMap\/Module\/Engine\/DiskStore.swift:375"
+    ],
+    "table" : "DiskMap",
+    "translations" : {
+      "de" : "Das Festplatteninventar ist nicht verfügbar.",
+      "en" : "Disk inventory is unavailable.",
+      "es" : "El inventario del disco no está disponible.",
+      "fr" : "L’inventaire du disque n’est pas disponible.",
+      "ja" : "ディスク一覧を利用できません。",
+      "ko" : "디스크 목록을 사용할 수 없습니다.",
+      "pt-BR" : "O inventário do disco não está disponível.",
+      "zh-Hans" : "磁盘清单不可用。"
     }
   },
   {
@@ -7658,7 +7707,7 @@
     "key" : "Evidence identifies this installation as the exclusive owner.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:244"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:245"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -7730,11 +7779,30 @@
     }
   },
   {
+    "id" : "DiskMap|File removal is using this selection. Wait for it to finish.",
+    "key" : "File removal is using this selection. Wait for it to finish.",
+    "kind" : "Message",
+    "places" : [
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:299"
+    ],
+    "table" : "DiskMap",
+    "translations" : {
+      "de" : "Die Dateientfernung verwendet diese Auswahl. Warte, bis sie beendet ist.",
+      "en" : "File removal is using this selection. Wait for it to finish.",
+      "es" : "La eliminación de archivos está usando esta selección. Espera a que termine.",
+      "fr" : "La suppression de fichiers utilise cette sélection. Attendez la fin.",
+      "ja" : "ファイル削除でこの選択を使用中です。完了までお待ちください。",
+      "ko" : "파일 제거에서 이 선택을 사용 중입니다. 완료될 때까지 기다리세요.",
+      "pt-BR" : "A remoção de arquivos está usando esta seleção. Aguarde terminar.",
+      "zh-Hans" : "文件移除正在使用此选择。请等待完成。"
+    }
+  },
+  {
     "id" : "DiskMap|File removal settings changed. Reopen the list and confirm again.",
     "key" : "File removal settings changed. Reopen the list and confirm again.",
-    "kind" : "Result message",
+    "kind" : "Other",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:427"
+
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -7772,7 +7840,7 @@
     "key" : "Files changed. Reopen the list and review your selection again.",
     "kind" : "Message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:351"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:348"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -7830,7 +7898,7 @@
     "key" : "Free",
     "kind" : "Confirmation button",
     "places" : [
-      "App\/Registry\/CleanupSelection.swift:40"
+      "App\/Registry\/CleanupSelection.swift:45"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -7868,9 +7936,9 @@
     "key" : "Free selected",
     "kind" : "Button",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:264",
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:265",
       "App\/Registry\/CleanupSelection.swift:17",
-      "App\/Registry\/CleanupSelection.swift:42"
+      "App\/Registry\/CleanupSelection.swift:47"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -7946,9 +8014,9 @@
     "key" : "Freed selected files",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:396",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:473",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:487"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:393",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:471",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:484"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -7968,11 +8036,11 @@
     "kind" : "Result message",
     "places" : [
       "Modules\/DiskMap\/Module\/Engine\/DiskFileRemoval.swift:63",
-      "Modules\/DiskMap\/Module\/Engine\/DiskUnmatchedRemoval.swift:64",
+      "Modules\/DiskMap\/Module\/Engine\/DiskUnmatchedRemoval.swift:78",
       "Modules\/DiskMap\/Module\/Engine\/DiskDirectoryRemoval.swift:20",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:444",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:447",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:268"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:442",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:445",
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:269"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -8067,7 +8135,7 @@
     "key" : "Included with the app",
     "kind" : "Row title",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:124"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:123"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -8105,7 +8173,7 @@
     "key" : "Install the helper in Settings",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:507"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:506"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -8124,7 +8192,7 @@
     "key" : "Installed app. Removal is limited to the exact reviewed targets.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:227"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:228"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -8159,6 +8227,28 @@
     }
   },
   {
+    "id" : "DiskMap|Invalid selection.",
+    "key" : "Invalid selection.",
+    "kind" : "Message",
+    "places" : [
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:66",
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:300",
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:365",
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:378"
+    ],
+    "table" : "DiskMap",
+    "translations" : {
+      "de" : "Ungültige Auswahl.",
+      "en" : "Invalid selection.",
+      "es" : "Selección no válida.",
+      "fr" : "Sélection non valide.",
+      "ja" : "無効な選択です。",
+      "ko" : "잘못된 선택입니다.",
+      "pt-BR" : "Seleção inválida.",
+      "zh-Hans" : "选择无效。"
+    }
+  },
+  {
     "id" : "DiskMap|Inventory incomplete",
     "key" : "Inventory incomplete",
     "kind" : "Notice",
@@ -8183,8 +8273,8 @@
     "kind" : "Title",
     "places" : [
       "Modules\/DiskMap\/Module\/Engine\/DiskCategories.swift:15",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:223",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:227",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:220",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:224",
       "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:62",
       "Modules\/DiskMap\/Module\/Presentation\/DiskBrowseScreenBuilder.swift:9",
       "Modules\/DiskMap\/Module\/Presentation\/DiskBrowseScreenBuilder.swift:13"
@@ -8283,7 +8373,7 @@
     "key" : "Logs",
     "kind" : "Text",
     "places" : [
-      "Modules\/DiskMap\/Module\/Engine\/DiskApplications.swift:144",
+      "Modules\/DiskMap\/Module\/Engine\/DiskApplications.swift:140",
       "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:20",
       "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:38"
     ],
@@ -8480,8 +8570,11 @@
     "kind" : "Confirmation button",
     "places" : [
       "Modules\/DiskMap\/Module\/Engine\/DiskDirectoryRemoval.swift:20",
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:265",
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:268",
       "Modules\/DiskMap\/Module\/Presentation\/DiskFileReview.swift:10",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskFileReview.swift:14"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskFileReview.swift:14",
+      "App\/Renderer\/ActionButton.swift:34"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -8500,7 +8593,7 @@
     "key" : "Moved to Trash",
     "kind" : "Message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:570"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:568"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -8559,8 +8652,8 @@
     "key" : "No app data to remove",
     "kind" : "Text",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:138",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:157"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:137",
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:156"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -8617,8 +8710,8 @@
     "key" : "No files are selected.",
     "kind" : "Text",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:298",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:341",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:295",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:338",
       "Modules\/DiskMap\/Module\/Presentation\/DiskFileReview.swift:23"
     ],
     "table" : "DiskMap",
@@ -8676,7 +8769,7 @@
     "key" : "No installed app was matched to this data. This does not prove the app was removed. Review the locations before selecting user-owned data to free; it may contain documents and settings.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:251"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:252"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -8733,7 +8826,7 @@
     "key" : "No unmatched app data found",
     "kind" : "Text",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:272"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:273"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9042,7 +9135,7 @@
     "key" : "Outside your user Library",
     "kind" : "Row title",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:113"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:112"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9157,7 +9250,7 @@
     "key" : "Possible app data",
     "kind" : "Title",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:238"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:239"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9272,7 +9365,7 @@
     "key" : "Protected or unreadable data",
     "kind" : "Row title",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:113"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:112"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9291,7 +9384,7 @@
     "key" : "Protected system component; cannot be removed here.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:228"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:229"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9348,7 +9441,7 @@
     "key" : "Quits the apps and permanently deletes selected data.",
     "kind" : "Confirmation message",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:166"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:165"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9367,7 +9460,7 @@
     "key" : "Quits the apps and trashes selected data.",
     "kind" : "Confirmation message",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:166"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:165"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9382,8 +9475,8 @@
     }
   },
   {
-    "id" : "DiskMap|Reading apps…",
-    "key" : "Reading apps…",
+    "id" : "DiskMap|Reading apps",
+    "key" : "Reading apps",
     "kind" : "Row subtitle",
     "places" : [
       "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:24",
@@ -9391,19 +9484,19 @@
     ],
     "table" : "DiskMap",
     "translations" : {
-      "de" : "Apps werden gelesen…",
-      "en" : "Reading apps…",
-      "es" : "Leyendo apps…",
-      "fr" : "Lecture des apps…",
-      "ja" : "アプリを読み込み中…",
-      "ko" : "앱을 읽는 중…",
-      "pt-BR" : "Lendo apps…",
-      "zh-Hans" : "正在读取应用…"
+      "de" : "Apps werden gelesen",
+      "en" : "Reading apps",
+      "es" : "Leyendo apps",
+      "fr" : "Lecture des apps",
+      "ja" : "アプリを読み込み中",
+      "ko" : "앱을 읽는 중",
+      "pt-BR" : "Lendo apps",
+      "zh-Hans" : "正在读取应用"
     }
   },
   {
-    "id" : "DiskMap|Reading files…",
-    "key" : "Reading files…",
+    "id" : "DiskMap|Reading files",
+    "key" : "Reading files",
     "kind" : "Title",
     "places" : [
       "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:37",
@@ -9412,14 +9505,14 @@
     ],
     "table" : "DiskMap",
     "translations" : {
-      "de" : "Dateien werden gelesen…",
-      "en" : "Reading files…",
-      "es" : "Leyendo archivos…",
-      "fr" : "Lecture des fichiers…",
-      "ja" : "ファイルを読み取り中…",
-      "ko" : "파일 읽는 중…",
-      "pt-BR" : "Lendo arquivos…",
-      "zh-Hans" : "正在读取文件…"
+      "de" : "Dateien werden gelesen",
+      "en" : "Reading files",
+      "es" : "Leyendo archivos",
+      "fr" : "Lecture des fichiers",
+      "ja" : "ファイルを読み取り中",
+      "ko" : "파일 읽는 중",
+      "pt-BR" : "Lendo arquivos",
+      "zh-Hans" : "正在读取文件"
     }
   },
   {
@@ -9446,7 +9539,7 @@
     "key" : "Removal was canceled.",
     "kind" : "Text",
     "places" : [
-      "Modules\/DiskMap\/Module\/Engine\/DiskUnmatchedRemoval.swift:35"
+      "Modules\/DiskMap\/Module\/Engine\/DiskUnmatchedRemoval.swift:46"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9463,9 +9556,9 @@
   {
     "id" : "DiskMap|Reopen the list and confirm deletion again.",
     "key" : "Reopen the list and confirm deletion again.",
-    "kind" : "Result message",
+    "kind" : "Other",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:479"
+
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9484,9 +9577,9 @@
     "key" : "Reopen the list and review your selection again.",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:438",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:455",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:476"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:436",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:453",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:474"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9524,9 +9617,8 @@
     "key" : "Review app data",
     "kind" : "Title",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:209",
       "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:56",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:160"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:159"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9545,7 +9637,7 @@
     "key" : "Review before freeing",
     "kind" : "Notice",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:271"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:272"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9602,7 +9694,7 @@
     "key" : "Review selected files",
     "kind" : "Button",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:289",
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:290",
       "Modules\/DiskMap\/Module\/Presentation\/DiskFileReview.swift:27",
       "Modules\/DiskMap\/Module\/Presentation\/DiskFileReview.swift:34",
       "Modules\/DiskMap\/Module\/Presentation\/DiskFileReview.swift:40"
@@ -9624,7 +9716,7 @@
     "key" : "Reviewing selected files",
     "kind" : "Message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:362"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:359"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9681,7 +9773,7 @@
     "key" : "Select an app to uninstall.",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:499"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:496"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9814,10 +9906,12 @@
     "key" : "Selected cleanup items changed. Review your selection again.",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:422",
-      "App\/Registry\/ModuleHandle.swift:1125",
-      "App\/Registry\/ModuleHandle.swift:1400",
-      "Sdk\/Contract\/CleanupTarget.swift:110"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:419",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:425",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:480",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:504",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:526",
+      "App\/Registry\/ModuleHandle.swift:718"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9836,7 +9930,7 @@
     "key" : "Selected data is permanently deleted.",
     "kind" : "Confirmation message",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:267"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:268"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9875,7 +9969,7 @@
     "key" : "Selected files changed or are open. Review them again.",
     "kind" : "Message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:359"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:356"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9895,10 +9989,10 @@
     "kind" : "Row detail",
     "places" : [
       "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:125",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:287",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:374",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:460",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:464"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:284",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:371",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:458",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:462"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9913,11 +10007,55 @@
     }
   },
   {
+    "id" : "DiskMap|Selected files changed. Review them again.",
+    "key" : "Selected files changed. Review them again.",
+    "kind" : "Message",
+    "places" : [
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:178",
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:189",
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:202",
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:213",
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:217",
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:319"
+    ],
+    "table" : "DiskMap",
+    "translations" : {
+      "de" : "Die ausgewählten Dateien haben sich geändert. Prüfe sie erneut.",
+      "en" : "Selected files changed. Review them again.",
+      "es" : "Los archivos seleccionados cambiaron. Revísalos de nuevo.",
+      "fr" : "Les fichiers sélectionnés ont changé. Vérifiez-les à nouveau.",
+      "ja" : "選択したファイルが変更されました。もう一度確認してください。",
+      "ko" : "선택한 파일이 변경되었습니다. 다시 검토하세요.",
+      "pt-BR" : "Os arquivos selecionados mudaram. Revise novamente.",
+      "zh-Hans" : "所选文件已更改。请重新检查。"
+    }
+  },
+  {
+    "id" : "DiskMap|Selection is not locked for removal.",
+    "key" : "Selection is not locked for removal.",
+    "kind" : "Message",
+    "places" : [
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:175",
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:186"
+    ],
+    "table" : "DiskMap",
+    "translations" : {
+      "de" : "Die Auswahl ist nicht zum Entfernen bereit.",
+      "en" : "Selection is not locked for removal.",
+      "es" : "La selección no está lista para eliminarse.",
+      "fr" : "La sélection n’est pas prête pour la suppression.",
+      "ja" : "選択項目を削除する準備ができていません。",
+      "ko" : "선택 항목이 제거할 준비가 되지 않았습니다.",
+      "pt-BR" : "A seleção não está pronta para remoção.",
+      "zh-Hans" : "选择尚未准备好移除。"
+    }
+  },
+  {
     "id" : "DiskMap|Shared data",
     "key" : "Shared data",
     "kind" : "Title",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:237"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:238"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10010,10 +10148,13 @@
   {
     "id" : "DiskMap|Some app data could not be removed",
     "key" : "Some app data could not be removed",
-    "kind" : "Result message",
+    "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:487",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:538"
+      "Modules\/DiskMap\/Module\/Engine\/DiskAppDataRemoval.swift:15",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:484",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:515",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:537",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:542"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10032,7 +10173,7 @@
     "key" : "Some apps could not be uninstalled",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:559"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:563"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10051,9 +10192,9 @@
     "key" : "Some files could not be removed",
     "kind" : "Result message",
     "places" : [
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:393",
       "Modules\/DiskMap\/Module\/DiskMapModule.swift:396",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:399",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:473"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:471"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10262,7 +10403,7 @@
     "key" : "The identifier or location suggests an association, but does not prove ownership. It is preserved.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:246"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:247"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10338,7 +10479,7 @@
     "key" : "The selected apps are still in use. Finish saving or close them, then try again.",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:517"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:519"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10376,7 +10517,7 @@
     "key" : "The selection changed. Review the files again.",
     "kind" : "Message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:364"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:361"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10472,9 +10613,9 @@
     "kind" : "Text",
     "places" : [
       "Modules\/DiskMap\/Module\/Engine\/DiskFileRemoval.swift:44",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:381",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:469",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:295"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:378",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:467",
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:296"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10512,7 +10653,7 @@
     "key" : "This folder cannot be deleted here.",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:442"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:440"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10543,6 +10684,25 @@
       "ko" : "이 폴더는 비어 있습니다.",
       "pt-BR" : "Esta pasta está vazia.",
       "zh-Hans" : "此文件夹为空。"
+    }
+  },
+  {
+    "id" : "DiskMap|This folder is unreadable. Its files were not added to the selection.",
+    "key" : "This folder is unreadable. Its files were not added to the selection.",
+    "kind" : "Message",
+    "places" : [
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:419"
+    ],
+    "table" : "DiskMap",
+    "translations" : {
+      "de" : "Dieser Ordner kann nicht gelesen werden. Seine Dateien wurden nicht zur Auswahl hinzugefügt.",
+      "en" : "This folder is unreadable. Its files were not added to the selection.",
+      "es" : "Esta carpeta no se puede leer. Sus archivos no se agregaron a la selección.",
+      "fr" : "Ce dossier est illisible. Ses fichiers n’ont pas été ajoutés à la sélection.",
+      "ja" : "このフォルダは読み取れません。中のファイルは選択に追加されませんでした。",
+      "ko" : "이 폴더를 읽을 수 없습니다. 폴더의 파일은 선택에 추가되지 않았습니다.",
+      "pt-BR" : "Esta pasta não pode ser lida. Os arquivos dela não foram adicionados à seleção.",
+      "zh-Hans" : "无法读取此文件夹。其中的文件未添加到选择中。"
     }
   },
   {
@@ -10641,11 +10801,30 @@
     }
   },
   {
+    "id" : "DiskMap|This selection expired. Review the files again.",
+    "key" : "This selection expired. Review the files again.",
+    "kind" : "Message",
+    "places" : [
+      "Modules\/DiskMap\/Module\/Engine\/DiskSelectionStorage.swift:56"
+    ],
+    "table" : "DiskMap",
+    "translations" : {
+      "de" : "Diese Auswahl ist abgelaufen. Prüfe die Dateien erneut.",
+      "en" : "This selection expired. Review the files again.",
+      "es" : "Esta selección venció. Revisa los archivos de nuevo.",
+      "fr" : "Cette sélection a expiré. Vérifiez les fichiers à nouveau.",
+      "ja" : "この選択は期限切れになりました。ファイルをもう一度確認してください。",
+      "ko" : "이 선택이 만료되었습니다. 파일을 다시 검토하세요.",
+      "pt-BR" : "Esta seleção expirou. Revise os arquivos novamente.",
+      "zh-Hans" : "此选择已过期。请重新检查文件。"
+    }
+  },
+  {
     "id" : "DiskMap|Uncertain ownership",
     "key" : "Uncertain ownership",
     "kind" : "Title",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:239"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:240"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10665,9 +10844,9 @@
     "kind" : "Button",
     "places" : [
       "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:202",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:59",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:167",
-      "App\/Settings\/AboutMacSpace.swift:42"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:58",
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:166",
+      "App\/Settings\/AboutMacSpace.swift:41"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10744,7 +10923,7 @@
     "key" : "Uninstalled",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:559"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:563"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10763,10 +10942,10 @@
     "key" : "Uninstalling",
     "kind" : "Message",
     "places" : [
-      "Modules\/DiskMap\/Module\/Engine\/DiskAppDataRemoval.swift:156",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:552",
+      "Modules\/DiskMap\/Module\/Engine\/DiskAppDataRemoval.swift:164",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:556",
       "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:205",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:62"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:61"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10785,7 +10964,7 @@
     "key" : "Unknown action",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:560"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:564"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10805,8 +10984,8 @@
     "kind" : "Row title",
     "places" : [
       "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:25",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:270",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:272"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:271",
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:273"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10844,7 +11023,7 @@
     "key" : "Use MacSpace’s uninstall option in Settings.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:231"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:232"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10863,8 +11042,8 @@
     "key" : "Used by other apps",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:245",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:113"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:246",
+      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:112"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10902,7 +11081,7 @@
     "key" : "Verified app data",
     "kind" : "Title",
     "places" : [
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:236"
+      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:237"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10995,9 +11174,9 @@
   {
     "id" : "OtherSystemFiles|%@ cache",
     "key" : "%@ cache",
-    "kind" : "Other",
+    "kind" : "Text",
     "places" : [
-
+      "Modules\/OtherSystemFiles\/Module\/Support\/PurgeableSnapshot.swift:113"
     ],
     "table" : "OtherSystemFiles",
     "translations" : {
@@ -11599,7 +11778,7 @@
       "Modules\/OtherSystemFiles\/Module\/Presentation\/OtherSystemFilesScreenBuilder.swift:151",
       "Modules\/OtherSystemFiles\/Module\/Presentation\/OtherSystemFilesScreenBuilder.swift:154",
       "Modules\/OtherSystemFiles\/Module\/Presentation\/OtherSystemFilesScreenBuilder.swift:201",
-      "App\/Registry\/CleanupSelection.swift:40"
+      "App\/Registry\/CleanupSelection.swift:45"
     ],
     "table" : "OtherSystemFiles",
     "translations" : {
@@ -11734,7 +11913,7 @@
     "places" : [
       "Modules\/OtherSystemFiles\/Module\/Presentation\/OtherSystemFilesScreenBuilder.swift:198",
       "App\/Registry\/CleanupSelection.swift:17",
-      "App\/Registry\/CleanupSelection.swift:42"
+      "App\/Registry\/CleanupSelection.swift:47"
     ],
     "table" : "OtherSystemFiles",
     "translations" : {
@@ -12201,8 +12380,8 @@
     "kind" : "Result message",
     "places" : [
       "Modules\/OtherSystemFiles\/Module\/OtherSystemFilesModule.swift:59",
-      "App\/Registry\/ModuleHandle.swift:1125",
-      "App\/Registry\/ModuleHandle.swift:1400",
+      "App\/Registry\/ModuleHandle.swift:718",
+      "App\/Registry\/ModuleHandle.swift:1002",
       "Sdk\/Contract\/CleanupTarget.swift:110"
     ],
     "table" : "OtherSystemFiles",
@@ -13685,7 +13864,7 @@
     "places" : [
       "Modules\/Siri\/Module\/Presentation\/SiriScreenBuilder.swift:245",
       "Modules\/Siri\/Module\/Presentation\/SiriScreenBuilder.swift:314",
-      "App\/Registry\/CleanupSelection.swift:40"
+      "App\/Registry\/CleanupSelection.swift:45"
     ],
     "table" : "Siri",
     "translations" : {
@@ -14427,7 +14606,7 @@
       "fr" : "Modèles Apple Intelligence libérés",
       "ja" : "解放されたApple Intelligenceモデル",
       "ko" : "해제된 Apple Intelligence 모델",
-      "pt-BR" : "Modelos do Apple Intelligence liberados",
+      "pt-BR" : "Modelos sem uso do Apple Intelligence",
       "zh-Hans" : "已释放的 Apple 智能模型"
     }
   },
@@ -14446,7 +14625,7 @@
       "fr" : "Modèles Apple Intelligence libérés et ressources système inutilisées",
       "ja" : "解放されたApple Intelligenceモデルと未使用のシステムアセット",
       "ko" : "해제된 Apple Intelligence 모델 및 미사용 시스템 에셋",
-      "pt-BR" : "Modelos do Apple Intelligence liberados e recursos do sistema sem uso",
+      "pt-BR" : "Modelos sem uso do Apple Intelligence e recursos do sistema",
       "zh-Hans" : "已释放的 Apple 智能模型与未使用的系统资源"
     }
   },
@@ -14456,8 +14635,8 @@
     "kind" : "Title",
     "places" : [
       "Modules\/Siri\/Module\/SiriModule.swift:144",
-      "App\/Renderer\/ScreenView.swift:823",
-      "Sdk\/Interface\/Widgets.swift:242"
+      "App\/Renderer\/ScreenView.swift:813",
+      "Sdk\/Interface\/Widgets.swift:260"
     ],
     "table" : "Siri",
     "translations" : {
@@ -15654,7 +15833,7 @@
     "key" : "%@ is outside the cleanable locations.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1051"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1049"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -15673,8 +15852,8 @@
     "key" : "%@ is running; quit it first.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1075",
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1080"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1079",
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1084"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -15695,7 +15874,7 @@
     "places" : [
       "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:118",
       "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:317",
-      "Sdk\/Interface\/Widgets.swift:630"
+      "Sdk\/Interface\/Widgets.swift:648"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -15733,7 +15912,7 @@
     "key" : "%lld places couldn't be measured.",
     "kind" : "Notice message",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:676"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:677"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -15752,7 +15931,7 @@
     "key" : "%lld places only the helper can measure: %@. Turn it on in Settings.",
     "kind" : "Notice message",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:681"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:682"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -15771,7 +15950,7 @@
     "key" : "%lld places weren't measured. Reopen MacSpace.",
     "kind" : "Notice message",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:685"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:686"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -15790,7 +15969,7 @@
     "key" : "%lld reports",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:447"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:448"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -15830,7 +16009,7 @@
     "places" : [
       "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:118",
       "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:317",
-      "Sdk\/Interface\/Widgets.swift:630"
+      "Sdk\/Interface\/Widgets.swift:648"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -15868,7 +16047,7 @@
     "key" : "1 place couldn't be measured.",
     "kind" : "Notice message",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:676"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:677"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -15887,7 +16066,7 @@
     "key" : "1 place only the helper can measure: %@. Turn it on in Settings.",
     "kind" : "Notice message",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:681"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:682"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -15906,7 +16085,7 @@
     "key" : "1 place wasn't measured. Reopen MacSpace.",
     "kind" : "Notice message",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:685"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:686"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -15925,7 +16104,7 @@
     "key" : "1 report",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:447"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:448"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16001,7 +16180,7 @@
     "key" : "All done",
     "kind" : "Message",
     "places" : [
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:445",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:481",
       "App\/Renderer\/ScreenView.swift:585"
     ],
     "table" : "SystemData",
@@ -16021,7 +16200,7 @@
     "key" : "All users",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:571"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:572"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16040,7 +16219,7 @@
     "key" : "Allow",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:677"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:678"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16059,7 +16238,7 @@
     "key" : "Allow Full Disk Access to see everything",
     "kind" : "Notice",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:675"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:676"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16078,10 +16257,12 @@
     "key" : "Already gone",
     "kind" : "Result message",
     "places" : [
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:86",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:90",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:198",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:396"
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:89",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:93",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:117",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:119",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:125",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:208"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16119,7 +16300,8 @@
     "key" : "An app is using these files. Try again later.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1085"
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:240",
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1089"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16176,7 +16358,7 @@
     "key" : "App cache",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:562",
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:563",
       "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:17"
     ],
     "table" : "SystemData",
@@ -16216,7 +16398,7 @@
     "key" : "App container",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:560"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:561"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16254,7 +16436,7 @@
     "key" : "App data",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:482"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:483"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16273,7 +16455,7 @@
     "key" : "App group data",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:560"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:561"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16311,7 +16493,7 @@
     "key" : "App not installed",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:90"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:92"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16406,7 +16588,7 @@
     "key" : "Apps and macOS rebuild these by themselves.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:524"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:525"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16425,7 +16607,7 @@
     "key" : "Apps' support files for all users",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:981"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:975"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16482,7 +16664,7 @@
     "key" : "Audio plug-ins and sounds",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:984"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:978"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16558,7 +16740,7 @@
     "key" : "Caches for all users",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:985"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:979"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16577,8 +16759,8 @@
     "key" : "Caches you can free",
     "kind" : "Row title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:249",
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:262"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:257",
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:270"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16654,9 +16836,9 @@
     "key" : "Cannot be undone",
     "kind" : "Pill",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:391",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:412",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:618"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:392",
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:413",
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:619"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16732,7 +16914,7 @@
     "key" : "Cloud storage",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:564"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:565"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16789,7 +16971,7 @@
     "key" : "Come back with use",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:283"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:291"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16846,12 +17028,12 @@
     "key" : "Couldn't free it",
     "kind" : "Result message",
     "places" : [
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:238",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:359",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:371",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:372",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:262",
       "Modules\/SystemData\/Module\/SystemDataModule.swift:395",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:410"
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:407",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:408",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:431",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:446"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -16946,9 +17128,9 @@
     "key" : "Delete",
     "kind" : "Title",
     "places" : [
-      "App\/Renderer\/GraphContextMenu.swift:27",
-      "App\/Renderer\/GraphContextMenu.swift:30",
-      "App\/Renderer\/GraphContextMenu.swift:55"
+      "App\/Renderer\/ContextMenus.swift:45",
+      "App\/Renderer\/ContextMenus.swift:48",
+      "App\/Renderer\/ContextMenus.swift:72"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17010,7 +17192,7 @@
       "Modules\/SystemData\/Module\/Engine\/DeveloperCaches.swift:239",
       "Modules\/SystemData\/Module\/Engine\/DeveloperCaches.swift:271",
       "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:21",
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:284"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:292"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17068,7 +17250,7 @@
     "kind" : "Item name",
     "places" : [
       "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:592",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:617"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:618"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17125,7 +17307,7 @@
     "key" : "Downloads again when needed",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:143"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:146"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17144,7 +17326,7 @@
     "key" : "Downloads macOS no longer needs, like released Apple Intelligence models.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:361"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:362"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17163,7 +17345,7 @@
     "key" : "Downloads you can turn off",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:637"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:638"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17182,7 +17364,7 @@
     "key" : "Earlier versions of your documents (File > Revert To). Only keeps the latest version.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:619"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:620"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17201,7 +17383,7 @@
     "key" : "Empties after 30 days",
     "kind" : "Pill",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:391"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:392"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17239,7 +17421,7 @@
     "key" : "Empty the Trash?",
     "kind" : "Confirmation title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:394"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:395"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17258,7 +17440,7 @@
     "key" : "Erase Console records used for troubleshooting.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:413"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:414"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17277,7 +17459,7 @@
     "key" : "Everything else",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:509"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:510"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17315,7 +17497,7 @@
     "key" : "Everything inside is permanently deleted.",
     "kind" : "Confirmation message",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:395"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:396"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17373,11 +17555,11 @@
     "kind" : "Confirmation button",
     "places" : [
       "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:331",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:348",
       "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:349",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:362",
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:350",
       "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:363",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:393"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:364",
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:394"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17510,7 +17692,7 @@
     "key" : "Free now",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:376"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:377"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17529,7 +17711,7 @@
     "key" : "Free old reports?",
     "kind" : "Confirmation title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:349"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:350"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17548,7 +17730,7 @@
     "key" : "Free old update files?",
     "kind" : "Confirmation title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:586"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:587"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17567,7 +17749,7 @@
     "key" : "Free recommended",
     "kind" : "Button",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:270"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:278"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17586,10 +17768,10 @@
     "key" : "Free selected",
     "kind" : "Button",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:265",
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:272",
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:273",
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:280",
       "App\/Registry\/CleanupSelection.swift:17",
-      "App\/Registry\/CleanupSelection.swift:42"
+      "App\/Registry\/CleanupSelection.swift:47"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17722,7 +17904,7 @@
     "key" : "Free the system log?",
     "kind" : "Confirmation title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:415"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:416"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17798,12 +17980,12 @@
     "key" : "Freeing space",
     "kind" : "Result message",
     "places" : [
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:92",
       "Modules\/SystemData\/Module\/SystemDataModule.swift:95",
       "Modules\/SystemData\/Module\/SystemDataModule.swift:98",
       "Modules\/SystemData\/Module\/SystemDataModule.swift:101",
       "Modules\/SystemData\/Module\/SystemDataModule.swift:104",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:107"
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:107",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:110"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17860,7 +18042,7 @@
     "key" : "From an update that's already installed.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:584"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:585"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17937,7 +18119,7 @@
     "kind" : "Item name",
     "places" : [
       "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:570",
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:904",
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:900",
       "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:22"
     ],
     "table" : "SystemData",
@@ -17976,7 +18158,7 @@
     "key" : "Homebrew downloads",
     "kind" : "Row title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:142"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:145"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -17995,7 +18177,7 @@
     "key" : "Homebrew is busy. Try again when it's done.",
     "kind" : "Result message",
     "places" : [
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:342"
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:375"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18033,7 +18215,7 @@
     "key" : "Homebrew's cleanup failed",
     "kind" : "Result message",
     "places" : [
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:350"
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:383"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18147,7 +18329,7 @@
     "key" : "In use",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:194",
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:197",
       "App\/Renderer\/AppUseBadge.swift:42"
     ],
     "table" : "SystemData",
@@ -18167,7 +18349,7 @@
     "key" : "Install the helper in Settings",
     "kind" : "Result message",
     "places" : [
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:367"
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:403"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18186,7 +18368,7 @@
     "key" : "Installed fonts",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:982"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:976"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18244,7 +18426,7 @@
     "kind" : "Pill",
     "places" : [
       "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:123",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:358"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:359"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18283,7 +18465,7 @@
     "kind" : "Item name",
     "places" : [
       "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:601",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:582"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:583"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18302,7 +18484,7 @@
     "key" : "Leftover update files",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:589"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:590"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18359,7 +18541,7 @@
     "key" : "Logs for all users",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:986"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:980"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18454,10 +18636,10 @@
     "key" : "Moved to Trash",
     "kind" : "Result message",
     "places" : [
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:256",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:384",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:536",
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1116"
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:265",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:393",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:553",
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1110"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18495,7 +18677,7 @@
     "key" : "Not a cleanable item (%@).",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1037"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1035"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18533,7 +18715,7 @@
     "key" : "Not opened for %lld days",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:92"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:94"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18552,8 +18734,8 @@
     "key" : "Nothing was freed: MacSpace couldn't check which apps are open.",
     "kind" : "Result message",
     "places" : [
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:341",
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1069"
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:374",
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1073"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18572,7 +18754,7 @@
     "key" : "Nothing was freed: MacSpace couldn't check which files are in use.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1087"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:1091"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18591,7 +18773,7 @@
     "key" : "Old Homebrew versions",
     "kind" : "Row title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:137"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:140"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18629,7 +18811,7 @@
     "key" : "Old diagnostic and crash reports",
     "kind" : "Row title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:345"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:346"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18706,7 +18888,7 @@
     "key" : "Open %@",
     "kind" : "Button",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:250"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:258"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18725,7 +18907,7 @@
     "key" : "Open now",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:185"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:188"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18744,7 +18926,7 @@
     "key" : "Other",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:518"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:519"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18934,7 +19116,7 @@
     "key" : "Quits apps using the selected caches.",
     "kind" : "Message",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:295"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:303"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -18972,7 +19154,7 @@
     "key" : "Recommended",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:282"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:290"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -19010,7 +19192,7 @@
     "key" : "Reports older than %lld days. macOS writes new ones as needed.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:347"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:348"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -19125,7 +19307,7 @@
     "key" : "Save and close documents first. Earlier versions are lost.",
     "kind" : "Confirmation message",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:622"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:623"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -19202,10 +19384,10 @@
     "kind" : "Result message",
     "places" : [
       "Modules\/SystemData\/Module\/SystemDataModule.swift:67",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:117",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:181",
-      "App\/Registry\/ModuleHandle.swift:1125",
-      "App\/Registry\/ModuleHandle.swift:1400",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:123",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:191",
+      "App\/Registry\/ModuleHandle.swift:718",
+      "App\/Registry\/ModuleHandle.swift:1002",
       "Sdk\/Contract\/CleanupTarget.swift:110"
     ],
     "table" : "SystemData",
@@ -19244,7 +19426,7 @@
     "key" : "Shared frameworks",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:983"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:977"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -19377,7 +19559,7 @@
     "key" : "Smaller items",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:856",
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:852",
       "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:254"
     ],
     "table" : "SystemData",
@@ -19512,7 +19694,7 @@
     "kind" : "Item name",
     "places" : [
       "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:609",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:432"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:433"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -19550,9 +19732,9 @@
     "key" : "System Data",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:87",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:419",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:428",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:90",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:455",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:464",
       "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:302",
       "App\/Settings\/ScreenshotToolView.swift:89"
     ],
@@ -19592,7 +19774,7 @@
     "key" : "System cache",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:563",
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:564",
       "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:19"
     ],
     "table" : "SystemData",
@@ -19651,7 +19833,7 @@
     "key" : "System extensions",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:987"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:981"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -19670,7 +19852,7 @@
     "key" : "System log",
     "kind" : "Row title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:412"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:413"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -19803,7 +19985,7 @@
     "key" : "The Finder can delete items that have been in it for 30 days: Finder > Settings > Advanced.",
     "kind" : "Row title",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:392"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:393"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -19860,7 +20042,7 @@
     "key" : "The helper did not answer",
     "kind" : "Notice",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:684"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:685"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -19879,7 +20061,7 @@
     "key" : "The log history is permanently deleted.",
     "kind" : "Confirmation message",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:416"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:417"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -19917,7 +20099,7 @@
     "key" : "Tool cache",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:563"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:564"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -19994,7 +20176,7 @@
     "kind" : "Item name",
     "places" : [
       "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:696",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:390"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:391"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20013,7 +20195,7 @@
     "key" : "Turn on the helper to see everything",
     "kind" : "Notice",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:680"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:681"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20034,7 +20216,7 @@
     "places" : [
       "Modules\/SystemData\/Module\/Engine\/DeveloperCaches.swift:110",
       "Modules\/SystemData\/Module\/Engine\/DeveloperCaches.swift:169",
-      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:93"
+      "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:95"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20091,7 +20273,7 @@
     "key" : "Unknown action %@.",
     "kind" : "Result message",
     "places" : [
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:144"
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:152"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20129,9 +20311,9 @@
     "key" : "Unused system assets",
     "kind" : "Message",
     "places" : [
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:420",
-      "Modules\/SystemData\/Module\/SystemDataModule.swift:429",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:359"
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:456",
+      "Modules\/SystemData\/Module\/SystemDataModule.swift:465",
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:360"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20150,7 +20332,7 @@
     "key" : "Virtual machine",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:564"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:565"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20188,8 +20370,8 @@
     "key" : "Wallpaper and screen saver downloads",
     "kind" : "Title",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:937",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:602"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:931",
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:603"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20208,8 +20390,8 @@
     "key" : "Wallpapers and screen savers macOS is downloading. A large size means stuck downloads.",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:940",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:603"
+      "Modules\/SystemData\/Module\/Engine\/SystemDataInspector.swift:934",
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:604"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20228,7 +20410,7 @@
     "key" : "Web cache",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:562",
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:563",
       "Modules\/SystemData\/Module\/Presentation\/CachesPage.swift:18"
     ],
     "table" : "SystemData",
@@ -20287,7 +20469,7 @@
     "key" : "What macOS keeps to read crash reports. It's rebuilt when needed.",
     "kind" : "Row detail",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:433"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:434"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20477,7 +20659,7 @@
     "key" : "Your Library",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:565"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:566"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20496,7 +20678,7 @@
     "key" : "Your home folder",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:565"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:566"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20515,7 +20697,7 @@
     "key" : "and %lld more",
     "kind" : "Text",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:694"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:695"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20572,8 +20754,8 @@
     "key" : "macOS downloads them again as needed.",
     "kind" : "Confirmation message",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:363",
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:606"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:364",
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:607"
     ],
     "table" : "SystemData",
     "translations" : {
@@ -20632,7 +20814,7 @@
     "key" : "macOS rebuilds them as needed.",
     "kind" : "Confirmation message",
     "places" : [
-      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:436"
+      "Modules\/SystemData\/Module\/Presentation\/SystemDataScreenBuilder.swift:437"
     ],
     "table" : "SystemData",
     "translations" : {

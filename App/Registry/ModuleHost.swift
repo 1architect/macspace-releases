@@ -144,8 +144,6 @@ public final class ModuleHost: ObservableObject {
     private var hadCanvas = false
 
     func setVisibleDestination(_ destination: Destination?, for canvas: UUID, window: WindowBox? = nil) {
-        let canvasWindow = (window ?? canvasWindows[canvas])?.window
-        ModuleHandle.logLoad("canvas=\(canvas) destination=\(String(describing: destination)) window=\(canvasWindow?.windowNumber ?? -1) visible=\(canvasWindow?.isVisible ?? false)")
         visibleDestinations[canvas] = destination
         canvasWindows[canvas] = destination == nil ? nil : window
         if destination != nil { hadCanvas = true }
@@ -202,7 +200,6 @@ public final class ModuleHost: ObservableObject {
 
     private func updateWatched(closing: NSWindow?) {
         let now = !NSApp.isHidden && BackgroundPresence.hasOpenWindow(besides: closing, includingMiniaturized: false)
-        ModuleHandle.logLoad("window-visibility watched=\(now) hidden=\(NSApp.isHidden) closing=\(closing != nil) visibleWindows=\(NSApp.windows.filter(\.isVisible).count)")
         watched = now
         updateModuleVisibility()
     }

@@ -16,7 +16,7 @@ final class DiskSelectionSnapshot {
     private static let maximumManifestBytes = 2_147_483_648
 
     private static func failure() -> DiskDatabase.Failure {
-        .init(message: "Selected files changed. Review them again.")
+        .init(message: loc("Selected files changed. Review them again."))
     }
 
     init() throws {

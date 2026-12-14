@@ -14,6 +14,17 @@ enum DiskUnmatchedRemoval {
         return DiskAppDataRemoval.target(path, home: home)
     }
 
+    private static func matchesReviewed(_ reviewed: AppLeftover, _ current: DiskAppDataRemoval.Target) -> Bool {
+        guard let expected = reviewed.identity,
+              expected.device == current.identity.device,
+              expected.inode == current.identity.inode,
+              expected.uid == current.identity.uid else { return false }
+        if reviewed.fileIdentity != nil || current.fileIdentity != nil {
+            return reviewed.fileIdentity == current.fileIdentity && expected == current.identity
+        }
+        return true
+    }
+
     static func execute(ids: Set<String>, candidates: [AppLeftover], moveToTrash: Bool = false,
                         home: String = FileManager.default.homeDirectoryForCurrentUser.path,
                         remove: ((String) throws -> Void)? = nil,
@@ -23,7 +34,7 @@ enum DiskUnmatchedRemoval {
         guard !ids.isEmpty, Set(targets.map(\.choiceID)) == ids,
               Set(targets.map(\.path)).count == targets.count else { return nil }
         let snapshots = targets.compactMap { target($0.path, home: home) }
-        guard snapshots.count == targets.count, zip(targets, snapshots).allSatisfy({ $0.identity == $1.identity && $0.fileIdentity == $1.fileIdentity }) else { return nil }
+        guard snapshots.count == targets.count, zip(targets, snapshots).allSatisfy(matchesReviewed) else { return nil }
 
         // These locations are independent. Keep just one directory plan open and report
         // failures per location while continuing with the rest of the reviewed selection.
@@ -36,20 +47,21 @@ enum DiskUnmatchedRemoval {
                 break
             }
             do {
-                guard DiskAppDataRemoval.target(target.path, home: home) == target else { throw CocoaError(.fileReadUnknown) }
-                if let identity = target.fileIdentity {
-                    guard OpenFileUse.inspect([target.path])[target.path]?.isEmpty != false else { throw DiskAppDataRemoval.Failure.openFiles }
-                    result.targets.append(target.path)
-                    if let remove { try remove(target.path) }
-                    else { try ReviewedFileRemoval.removeAppData(target.path, expected: identity, moveToTrash: moveToTrash, home: home) }
+                guard let current = DiskAppDataRemoval.target(target.path, home: home), current.id == target.id else { throw CocoaError(.fileReadUnknown) }
+                if let identity = current.fileIdentity {
+                    guard OpenFileUse.inspect([current.path])[current.path]?.isEmpty != false else { throw DiskAppDataRemoval.Failure.openFiles }
+                    result.targets.append(current.path)
+                    if let remove { try remove(current.path) }
+                    else { try ReviewedFileRemoval.removeAppData(current.path, expected: identity, moveToTrash: moveToTrash, home: home) }
                 } else {
-                    let identity = target.identity
-                    let plan = try ReviewedDirectoryRemoval.prepare([.init(path: target.path, expected: .init(device: identity.device,
-                        inode: identity.inode, uid: identity.uid, modifiedSeconds: identity.modifiedSeconds, modifiedNanos: identity.modifiedNanos))], home: home)
-                    result.targets.append(target.path)
+                    let identity = current.identity
+                    let plan = try ReviewedDirectoryRemoval.prepare([.init(path: current.path, expected: .init(device: identity.device,
+                        inode: identity.inode, uid: identity.uid, modifiedSeconds: identity.modifiedSeconds, modifiedNanos: identity.modifiedNanos))],
+                        home: home, permitsDescendantLinks: true, permitsOrphanedSockets: true)
+                    result.targets.append(current.path)
                     if let remove {
                         try plan.validate(at: 0)
-                        try remove(target.path)
+                        try remove(current.path)
                     } else if moveToTrash {
                         try plan.trash(at: 0)
                     } else {

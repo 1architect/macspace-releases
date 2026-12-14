@@ -236,13 +236,14 @@ struct WidgetForm<Top: View>: View {
                     .geometryGroup()
                     .modifier(positions.item(widget.id + ":header"))
             }
+            let canvas = listCanvas
             Group {
                 if localCascade {
                     CascadingRows(rows: rows, shown: positions.visible && (list?.visibleWhenSelected.map { rowChoice?.checked.contains($0) == true } ?? true),
                                   focusedID: handle?.focusedRowID)
                 } else { Rows(rows: rows, positions: positions, focusedID: handle?.focusedRowID) }
             }
-            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(listCanvas)).minY } action: { top in
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(canvas)).minY } action: { top in
                 if case let .list(list) = widget, list.fillsRemainingSpace == true { overviewRowsTop[list.id] = top }
             }
         }

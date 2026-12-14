@@ -367,6 +367,15 @@ final class AppCacheTests: XCTestCase {
                          RunningProcess(pid: 13, name: "opencode", executablePath: "/Applications/OpenCode.app/Contents/MacOS/opencode"),
                          RunningProcess(pid: 99, name: "opencode", executablePath: "/x/opencode")]
         XCTAssertEqual(AppQuitter.tools(["opencode"], processes: processes, appPIDs: [13], ownPID: 99).map(\.pid), [10])
+        let helperProcesses = [
+            RunningProcess(pid: 20, name: "EnscapeRenderer", executablePath: "/Applications/Enscape.app/Contents/Helpers/EnscapeRenderer"),
+            RunningProcess(pid: 21, name: "SyncAgent", executablePath: "/Applications/SyncTray.app/Contents/MacOS/SyncAgent"),
+            RunningProcess(pid: 22, name: "MacSpaceHelper", executablePath: "/Applications/MacSpace.app/Contents/MacOS/MacSpaceHelper"),
+        ]
+        XCTAssertEqual(AppQuitter.tools(["com.enscape.app"], processes: helperProcesses, appPIDs: [], ownPID: 99,
+                                        appPath: { $0 == "com.enscape.app" ? "/Applications/Enscape.app" : nil }).map(\.pid), [20])
+        XCTAssertEqual(AppQuitter.tools(["com.synctray.app"], processes: helperProcesses, appPIDs: [], ownPID: 99, exact: true,
+                                        bundleOf: { $0.contains("SyncTray.app") ? "com.synctray.app" : nil }).map(\.pid), [21])
     }
 
     /// An app of macOS is never matched by name nor quit: "Siri" is in `SiriEntityCache`, and quitting it for that cache brought up

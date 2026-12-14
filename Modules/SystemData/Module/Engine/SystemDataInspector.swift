@@ -801,47 +801,43 @@ public struct SystemDataInspector {
             let sizes = LockedArray(repeating: UInt64(0), count: caches.count)
             let dates = LockedArray<(lastChange: Date, recentBytes: UInt64, dataLikeBytes: UInt64, bytes: UInt64)?>(repeating: nil, count: caches.count)
             let queue = JobCounter(count: caches.count)
-            return ModuleLoadMetrics.measure("system-data", "container-cache-measurements") {
-                DispatchQueue.concurrentPerform(iterations: min(Self.scanWorkers, max(caches.count, 1))) { _ in
-                    while let index = queue.next() {
-                        sizes.set(index, FileTreeSizer().size(at: URL(fileURLWithPath: caches[index].path))?.bytes ?? 0)
-                        if caches[index].offered { dates.set(index, AppCaches.measure(caches[index].path, now: now, skippingApple: true)) }
-                    }
+            DispatchQueue.concurrentPerform(iterations: min(Self.scanWorkers, max(caches.count, 1))) { _ in
+                while let index = queue.next() {
+                    sizes.set(index, FileTreeSizer().size(at: URL(fileURLWithPath: caches[index].path))?.bytes ?? 0)
+                    if caches[index].offered { dates.set(index, AppCaches.measure(caches[index].path, now: now, skippingApple: true)) }
                 }
-                return (sizes: sizes.values, dates: dates.values)
             }
+            return (sizes: sizes.values, dates: dates.values)
         } : nil
-        ModuleLoadMetrics.measure("system-data", "item-measurements") { finish() }
+        finish()
         // What System Settings lists in another category is not System Data: an item in such a place (or in the home folder outside
         // ~/Library, which is Documents) is left out whole, and such a place inside an item is taken off it. The same places make
         // Settings' categories (`SettingsStorageMeter`), so the page's items and its total agree on what is System Data.
-        let claimed = ModuleLoadMetrics.measure("system-data", "category-claims") { claimedPlaces() }
+        let claimed = claimedPlaces()
         func plain(_ path: String) -> String { path.hasPrefix("/System/Volumes/Data/") ? String(path.dropFirst("/System/Volumes/Data".count)) : path }
         func isClaimed(_ path: String) -> Bool {
             claimed.contains { path == $0 || path.hasPrefix($0 + "/") } || SettingsStorageMeter.isDocuments(path, home: home)
         }
-        ModuleLoadMetrics.measure("system-data", "nested-category-sizes") {
-            // A nested claim can contribute to more than one displayed item. Measure that exact path once while
-            // retaining the independent hard-link counting used by every deduction.
-            var nestedSizes: [Data: UInt64] = [:]
-            for index in items.indices where (items[index].bytes ?? 0) > 0 && !items[index].paths.isEmpty {
-                let roots = items[index].paths.map(plain)
-                if roots.allSatisfy(isClaimed) {
-                    items[index].elsewhereBytes = items[index].bytes
-                    continue
-                }
-                // Only the outermost: iOS backups are inside ~/Library/Application Support, and both are claimed.
-                let nested = claimed.filter { place in roots.contains { place.hasPrefix($0.hasSuffix("/") ? $0 : $0 + "/") } }
-                let inside = nested.filter { place in !nested.contains { place.hasPrefix($0 + "/") } }
-                let bytes = inside.reduce(UInt64(0)) { sum, path in
-                    let key = Data(path.utf8)
-                    if let measured = nestedSizes[key] { return sum + measured }
-                    let measured = AllocatedSize.allocatedBytes(path, excluding: [])
-                    nestedSizes[key] = measured
-                    return sum + measured
-                }
-                if bytes > 0 { items[index].elsewhereBytes = min(bytes, items[index].bytes ?? 0) }
+        // A nested claim can contribute to more than one displayed item. Measure that exact path once while
+        // retaining the independent hard-link counting used by every deduction.
+        var nestedSizes: [Data: UInt64] = [:]
+        for index in items.indices where (items[index].bytes ?? 0) > 0 && !items[index].paths.isEmpty {
+            let roots = items[index].paths.map(plain)
+            if roots.allSatisfy(isClaimed) {
+                items[index].elsewhereBytes = items[index].bytes
+                continue
             }
+            // Only the outermost: iOS backups are inside ~/Library/Application Support, and both are claimed.
+            let nested = claimed.filter { place in roots.contains { place.hasPrefix($0.hasSuffix("/") ? $0 : $0 + "/") } }
+            let inside = nested.filter { place in !nested.contains { place.hasPrefix($0 + "/") } }
+            let bytes = inside.reduce(UInt64(0)) { sum, path in
+                let key = Data(path.utf8)
+                if let measured = nestedSizes[key] { return sum + measured }
+                let measured = AllocatedSize.allocatedBytes(path, excluding: [])
+                nestedSizes[key] = measured
+                return sum + measured
+            }
+            if bytes > 0 { items[index].elsewhereBytes = min(bytes, items[index].bytes ?? 0) }
         }
         // The caches inside an app's Application Support folder were measured twice: on their own and in the app's folder.
         for (id, cache) in measuredTotals where id.hasPrefix("supportcache:") {
@@ -907,10 +903,8 @@ public struct SystemDataInspector {
         // Their dates are read side by side, as the sizes were: one after the other, every cache folder was walked again alone.
         let cacheDates = LockedArray<(lastChange: Date, recentBytes: UInt64, dataLikeBytes: UInt64, bytes: UInt64)?>(repeating: nil, count: candidates.count)
         let nextCache = JobCounter(count: candidates.count)
-        ModuleLoadMetrics.measure("system-data", "app-cache-dates") {
-            DispatchQueue.concurrentPerform(iterations: min(Self.scanWorkers, max(candidates.count, 1))) { _ in
-                while let index = nextCache.next() { cacheDates.set(index, AppCaches.measure(candidates[index].path, now: now)) }
-            }
+        DispatchQueue.concurrentPerform(iterations: min(Self.scanWorkers, max(candidates.count, 1))) { _ in
+            while let index = nextCache.next() { cacheDates.set(index, AppCaches.measure(candidates[index].path, now: now)) }
         }
         report.appCaches = zip(candidates, cacheDates.values).compactMap { candidate, dates -> AppCache? in
             guard let dates else { return nil }
@@ -931,7 +925,7 @@ public struct SystemDataInspector {
             if let path = locations.userSystemDirectory?.path { roots.append((path, 3)) }
             // The per-user folders are visited from this account's own; the databases, from their own root.
             let skipped = Set([system["varFolders"], system["systemDatabases"]].compactMap { $0 })
-            report.protectedFolders = ModuleLoadMetrics.measure("system-data", "protected-folders") { Self.protectedFolders(under: roots, skipping: skipped) }
+            report.protectedFolders = Self.protectedFolders(under: roots, skipping: skipped)
         }
         report.rootOnly = otherAccountFolders.map { folder in
             RootOnlyPlace(id: "downloads:idleassetsd:\((folder as NSString).lastPathComponent)", title: loc("Wallpaper and screen saver downloads"), kind: .systemLibrary,

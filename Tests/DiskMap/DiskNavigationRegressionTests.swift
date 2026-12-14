@@ -283,7 +283,7 @@ extension DiskNavigationRegressionTests {
         let module = DiskMapModule(store: store)
         let screenValue = await module.page(id: request.pageID, context: context()), screen = try XCTUnwrap(screenValue)
         XCTAssertNil(screen.loadingFraction); XCTAssertNil(screen.hero); XCTAssertEqual(screen.layout, .singleColumn)
-        XCTAssertFalse(screen.widgets.contains { if case let .list(list) = $0 { return list.emptyMessage == "Reading files…" }; return false })
+        XCTAssertFalse(screen.widgets.contains { if case let .list(list) = $0 { return list.emptyMessage == "Reading files" }; return false })
         await module.setActive(false)
     }
     func testOldCachePreparesPersonalMetadataOnceBeforeAllFilesNavigation() throws {

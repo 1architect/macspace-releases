@@ -256,6 +256,7 @@ final class OtherSystemFilesScreenBuilderTests: XCTestCase {
         XCTAssertTrue(rows.contains { $0.title == "Other purgeable documents" }, "5 GB no cloud folder holds")
         XCTAssertEqual(OtherSystemFilesScreenBuilder.title(CacheDeleteService.fsPurgeableDocument, snap), "Cloud files on this Mac")
         XCTAssertEqual(PurgeableService.describe("com.apple.geod.cachedelete").title, "geod cache", "an unknown service still reads as words")
+        XCTAssertEqual(PurgeableService.describe("com.apple.PODCAST.cachedelete").title, "Podcast cache", "all-caps service names normalize to sentence case")
         XCTAssertEqual(PurgeableDocuments.displayName("OneDrive-Pessoal"), "OneDrive (Pessoal)")
         XCTAssertEqual(PurgeableDocuments.displayName("Dropbox"), "Dropbox")
     }

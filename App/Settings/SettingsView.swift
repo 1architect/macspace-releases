@@ -13,7 +13,10 @@ struct SettingsView: View {
     /// Bumped to redraw after an option changes or the app becomes active again (permissions may have been granted meanwhile).
     @State private var tick = 0
 
-    private var activeHandles: [ModuleHandle] { host.handles.filter { $0.isEnabled && $0.state != .off } }
+    private var sortedHandles: [ModuleHandle] {
+        host.handles.sorted { $0.manifest.name.localizedStandardCompare($1.manifest.name) == .orderedAscending }
+    }
+    private var activeHandles: [ModuleHandle] { sortedHandles.filter { $0.isEnabled && $0.state != .off } }
     private var moduleOptions: [ModuleHandle] {
         activeHandles.filter { !$0.manifest.options.isEmpty || $0.manifest.backgroundTasks.contains { $0.hidden != true } }
     }
@@ -26,7 +29,7 @@ struct SettingsView: View {
             CleanupSection(cleaner: host.autoCleaner, host: host)
             NotificationSettingsSection()
             PageSection("Modules") {
-                ForEach(host.handles) { handle in
+                ForEach(sortedHandles) { handle in
                     ModuleToggleRow(host: host, handle: handle)
                 }
                 if host.handles.isEmpty { Text("No modules were found.").foregroundStyle(.secondary) }

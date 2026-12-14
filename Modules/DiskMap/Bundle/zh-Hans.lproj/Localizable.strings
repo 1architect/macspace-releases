@@ -56,6 +56,9 @@
 "Deleting" = "正在删除";
 "Desktop" = "桌面";
 "Developer cleanup" = "开发清理";
+"Disk inventory changed. Refresh and try again." = "磁盘清单已更改。请刷新并重试。";
+"Disk inventory is incomplete. Wait for the scan to finish." = "磁盘清单不完整。请等待扫描完成。";
+"Disk inventory is unavailable." = "磁盘清单不可用。";
 "Documents" = "文稿";
 "Documents and media, including smaller files, not modified for over a year. This does not establish when they were last used or whether they can be deleted." = "一年多未修改的文稿与媒体，包括较小的文件。这不代表它们的最后使用时间，也不表示可以删除。";
 "Downloads" = "下载";
@@ -66,6 +69,7 @@
 "Explore disk" = "浏览磁盘";
 "Explore disk usage, uninstall apps and remove large files." = "浏览磁盘使用情况、卸载应用并删除大文件。";
 "File changed since selection. Review it again." = "文件自选择后已更改。请重新查看。";
+"File removal is using this selection. Wait for it to finish." = "文件移除正在使用此选择。请等待完成。";
 "File removal settings changed. Reopen the list and confirm again." = "文件移除设置已更改。请重新打开列表并确认。";
 "File types" = "文件类型";
 "Files changed. Reopen the list and review your selection again." = "文件已更改。请重新打开列表并检查所选项目。";
@@ -88,6 +92,7 @@
 "Install the helper in Settings" = "在设置中安装辅助程序";
 "Installed app. Removal is limited to the exact reviewed targets." = "已安装的应用。仅移除已检查的确切目标。";
 "Installers" = "安装程序";
+"Invalid selection." = "选择无效。";
 "Inventory incomplete" = "清单不完整";
 "Large files" = "大文件";
 "Large files and duplicates" = "大文件和重复文件";
@@ -151,8 +156,8 @@
 "Quit the selected apps before uninstalling them." = "请先退出选中的 App，再卸载。";
 "Quits the apps and permanently deletes selected data." = "退出这些 App 并永久删除选中的数据。";
 "Quits the apps and trashes selected data." = "退出这些 App，并将选中的数据移到废纸篓。";
-"Reading apps…" = "正在读取应用…";
-"Reading files…" = "正在读取文件…";
+"Reading apps" = "正在读取应用";
+"Reading files" = "正在读取文件";
 "Recommended" = "建议检查";
 "Removal was canceled." = "移除操作已取消。";
 "Reopen the list and confirm deletion again." = "请重新打开列表并确认删除。";
@@ -178,6 +183,8 @@
 "Selected files" = "所选文件";
 "Selected files changed or are open. Review them again." = "所选文件已更改或正在打开。请重新检查。";
 "Selected files changed or are unavailable. Review your selection again." = "所选文件已更改或不可用。请重新检查选择。";
+"Selected files changed. Review them again." = "所选文件已更改。请重新检查。";
+"Selection is not locked for removal." = "选择尚未准备好移除。";
 "Shared data" = "共享数据";
 "Show files smaller than 100 MB" = "显示小于 100 MB 的文件";
 "Show smaller files" = "显示较小文件";
@@ -211,11 +218,13 @@
 "This folder and all its contents will be moved to Trash." = "此文件夹及其所有内容将移到废纸篓。";
 "This folder cannot be deleted here." = "无法在此处删除此文件夹。";
 "This folder is empty." = "此文件夹为空。";
+"This folder is unreadable. Its files were not added to the selection." = "无法读取此文件夹。其中的文件未添加到选择中。";
 "This permanently deletes only the selected app-data folders." = "这只会永久删除所选的应用数据文件夹。";
 "This permanently deletes only the selected app-data locations." = "这只会永久删除选中的 App 数据位置。";
 "This permanently deletes the file." = "这将永久删除该文件。";
 "This permanently deletes the folder and all its contents." = "这会永久删除此文件夹及其所有内容。";
 "This permanently deletes the selected files." = "这将永久删除所选文件。";
+"This selection expired. Review the files again." = "此选择已过期。请重新检查文件。";
 "Uncertain ownership" = "归属不确定";
 "Uninstall" = "卸载";
 "Uninstall %@?" = "卸载 %@？";

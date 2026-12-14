@@ -56,6 +56,9 @@
 "Deleting" = "Suppression";
 "Desktop" = "Bureau";
 "Developer cleanup" = "Nettoyage des outils de développement";
+"Disk inventory changed. Refresh and try again." = "L’inventaire du disque a changé. Actualisez et réessayez.";
+"Disk inventory is incomplete. Wait for the scan to finish." = "L’inventaire du disque est incomplet. Attendez la fin de l’analyse.";
+"Disk inventory is unavailable." = "L’inventaire du disque n’est pas disponible.";
 "Documents" = "Documents";
 "Documents and media, including smaller files, not modified for over a year. This does not establish when they were last used or whether they can be deleted." = "Documents et médias, y compris les petits fichiers, non modifiés depuis plus d’un an. Cela ne prouve ni leur dernière utilisation ni la possibilité de les supprimer.";
 "Downloads" = "Téléchargements";
@@ -66,6 +69,7 @@
 "Explore disk" = "Explorer le disque";
 "Explore disk usage, uninstall apps and remove large files." = "Explorez le disque, désinstallez des apps et supprimez les fichiers volumineux.";
 "File changed since selection. Review it again." = "Le fichier a changé depuis la sélection. Vérifiez-le à nouveau.";
+"File removal is using this selection. Wait for it to finish." = "La suppression de fichiers utilise cette sélection. Attendez la fin.";
 "File removal settings changed. Reopen the list and confirm again." = "Le réglage de suppression a changé. Rouvrez la liste et confirmez à nouveau.";
 "File types" = "Types de fichiers";
 "Files changed. Reopen the list and review your selection again." = "Les fichiers ont changé. Rouvrez la liste et vérifiez votre sélection.";
@@ -88,6 +92,7 @@
 "Install the helper in Settings" = "Installez l’assistant dans Réglages";
 "Installed app. Removal is limited to the exact reviewed targets." = "App installée. Seules les cibles exactes vérifiées seront supprimées.";
 "Installers" = "Programmes d’installation";
+"Invalid selection." = "Sélection non valide.";
 "Inventory incomplete" = "Inventaire incomplet";
 "Large files" = "Fichiers volumineux";
 "Large files and duplicates" = "Fichiers volumineux et doublons";
@@ -151,8 +156,8 @@
 "Quit the selected apps before uninstalling them." = "Quittez les apps sélectionnées avant de les désinstaller.";
 "Quits the apps and permanently deletes selected data." = "Ferme les apps et efface les données choisies définitivement.";
 "Quits the apps and trashes selected data." = "Ferme les apps et met les données choisies à la corbeille.";
-"Reading apps…" = "Lecture des apps…";
-"Reading files…" = "Lecture des fichiers…";
+"Reading apps" = "Lecture des apps";
+"Reading files" = "Lecture des fichiers";
 "Recommended" = "Recommandations";
 "Removal was canceled." = "La suppression a été annulée.";
 "Reopen the list and confirm deletion again." = "Rouvrez la liste et confirmez à nouveau la suppression.";
@@ -178,6 +183,8 @@
 "Selected files" = "Fichiers sélectionnés";
 "Selected files changed or are open. Review them again." = "Les fichiers sélectionnés ont changé ou sont ouverts. Vérifiez-les à nouveau.";
 "Selected files changed or are unavailable. Review your selection again." = "Les fichiers sélectionnés ont changé ou sont indisponibles. Vérifiez à nouveau votre sélection.";
+"Selected files changed. Review them again." = "Les fichiers sélectionnés ont changé. Vérifiez-les à nouveau.";
+"Selection is not locked for removal." = "La sélection n’est pas prête pour la suppression.";
 "Shared data" = "Données partagées";
 "Show files smaller than 100 MB" = "Afficher les fichiers de moins de 100 Mo";
 "Show smaller files" = "Afficher les fichiers plus petits";
@@ -211,11 +218,13 @@
 "This folder and all its contents will be moved to Trash." = "Ce dossier et tout son contenu seront placés dans la corbeille.";
 "This folder cannot be deleted here." = "Ce dossier ne peut pas être supprimé ici.";
 "This folder is empty." = "Ce dossier est vide.";
+"This folder is unreadable. Its files were not added to the selection." = "Ce dossier est illisible. Ses fichiers n’ont pas été ajoutés à la sélection.";
 "This permanently deletes only the selected app-data folders." = "Seuls les dossiers de données d’apps sélectionnés seront supprimés définitivement.";
 "This permanently deletes only the selected app-data locations." = "Seuls les emplacements de données d’app sélectionnés seront supprimés définitivement.";
 "This permanently deletes the file." = "Le fichier sera supprimé définitivement.";
 "This permanently deletes the folder and all its contents." = "Le dossier et tout son contenu seront supprimés définitivement.";
 "This permanently deletes the selected files." = "Les fichiers sélectionnés seront définitivement supprimés.";
+"This selection expired. Review the files again." = "Cette sélection a expiré. Vérifiez les fichiers à nouveau.";
 "Uncertain ownership" = "Propriété incertaine";
 "Uninstall" = "Désinstaller";
 "Uninstall %@?" = "Désinstaller %@ ?";

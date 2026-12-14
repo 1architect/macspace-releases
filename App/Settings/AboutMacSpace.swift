@@ -49,7 +49,7 @@ public enum AboutMacSpace {
                 failure.messageText = String(localized: "Couldn’t uninstall MacSpace")
                 failure.informativeText = error.localizedDescription
                 failure.addButton(withTitle: String(localized: "OK"))
-                failure.runModal()
+                _ = failure.runModal()
             }
         }
     }

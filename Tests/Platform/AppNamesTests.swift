@@ -42,6 +42,8 @@ final class AppNamesTests: XCTestCase {
         XCTAssertEqual(AppNames.display("Sublime Text", lookup: lookup()), "Sublime Text")
         XCTAssertEqual(AppNames.display("pip", lookup: lookup()), "pip")
         XCTAssertEqual(AppNames.display("Google Chrome.app", lookup: lookup()), "Google Chrome.app")
+        XCTAssertEqual(AppNames.display("PODCAST", lookup: lookup()), "Podcast")
+        XCTAssertEqual(AppNames.display("UTM", lookup: lookup()), "UTM")
     }
 
     func testIdentifierShape() {

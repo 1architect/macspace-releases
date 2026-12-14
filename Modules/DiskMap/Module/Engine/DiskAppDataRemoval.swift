@@ -35,8 +35,9 @@ enum DiskAppDataRemoval {
     struct Result { var removed: [String] = []; var failures: [String] = [] }
     static func target(_ path: String, home: String) -> Target? {
         var info = stat()
+        let baseBlocked = UInt32(SF_RESTRICTED | SF_IMMUTABLE | UF_IMMUTABLE | SF_APPEND | UF_APPEND | SF_NOUNLINK | UF_DATAVAULT | SF_FIRMLINK)
         guard AppOwnership.safeExisting(path), lstat(path, &info) == 0, info.st_uid == getuid(),
-              info.st_flags & UInt32(SF_DATALESS | SF_RESTRICTED | SF_IMMUTABLE | UF_IMMUTABLE | SF_APPEND | UF_APPEND | SF_NOUNLINK | UF_DATAVAULT) == 0,
+              info.st_flags & (info.st_mode & S_IFMT == S_IFDIR ? baseBlocked | UInt32(SF_DATALESS) : baseBlocked) == 0,
               let identity = AppFileIdentity(path: path), identity.device == info.st_dev, identity.inode == info.st_ino,
               identity.uid == info.st_uid else { return nil }
         if info.st_mode & S_IFMT == S_IFDIR, AppDataReviewPolicy.includesDirectory(path, home: home) {
@@ -139,7 +140,7 @@ enum DiskAppDataRemoval {
         guard ids.count <= 32 else { throw Failure.tooMany }
         let selected = candidates.filter { ids.contains($0.id) }
         guard Set(selected.map(\.id)) == ids, AppOwnership.normalizedPaths(selected.map(\.path)).count == selected.count,
-              selected.allSatisfy({ target($0.path, home: home) == $0 }) else { throw CocoaError(.fileReadUnknown) }
+              selected.allSatisfy({ target($0.path, home: home)?.id == $0.id }) else { throw CocoaError(.fileReadUnknown) }
         let open = OpenFileUse.inspect(Set(selected.map(\.path)), includesDescendants: true)
         guard selected.allSatisfy({ open[$0.path]?.isEmpty != false }) else { throw Failure.openFiles }
         let folders = selected.filter { $0.fileIdentity == nil }
@@ -150,7 +151,7 @@ enum DiskAppDataRemoval {
         var result = Result(), finished: [String] = []
         for item in selected {
             do {
-                guard target(item.path, home: home) == item else { throw CocoaError(.fileReadUnknown) }
+                guard target(item.path, home: home)?.id == item.id else { throw CocoaError(.fileReadUnknown) }
                 if let removeForTesting {
                     if let n = folders.firstIndex(of: item) { try plan?.validate(at: n) }
                     try removeForTesting(item.path)

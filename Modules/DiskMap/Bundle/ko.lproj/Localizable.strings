@@ -56,6 +56,9 @@
 "Deleting" = "삭제 중";
 "Desktop" = "데스크탑";
 "Developer cleanup" = "개발 데이터 정리";
+"Disk inventory changed. Refresh and try again." = "디스크 목록이 변경되었습니다. 새로 고침 후 다시 시도하세요.";
+"Disk inventory is incomplete. Wait for the scan to finish." = "디스크 목록이 완료되지 않았습니다. 스캔이 끝날 때까지 기다리세요.";
+"Disk inventory is unavailable." = "디스크 목록을 사용할 수 없습니다.";
 "Documents" = "문서";
 "Documents and media, including smaller files, not modified for over a year. This does not establish when they were last used or whether they can be deleted." = "작은 파일을 포함해 1년 넘게 수정되지 않은 문서와 미디어입니다. 마지막 사용 시점이나 삭제 가능 여부를 나타내지는 않습니다.";
 "Downloads" = "다운로드";
@@ -66,6 +69,7 @@
 "Explore disk" = "디스크 탐색";
 "Explore disk usage, uninstall apps and remove large files." = "디스크 사용량을 탐색하고 앱과 큰 파일을 제거합니다.";
 "File changed since selection. Review it again." = "선택 이후 파일이 변경되었습니다. 다시 검토하세요.";
+"File removal is using this selection. Wait for it to finish." = "파일 제거에서 이 선택을 사용 중입니다. 완료될 때까지 기다리세요.";
 "File removal settings changed. Reopen the list and confirm again." = "파일 제거 설정이 변경되었습니다. 목록을 다시 열고 확인하세요.";
 "File types" = "파일 유형";
 "Files changed. Reopen the list and review your selection again." = "파일이 변경되었습니다. 목록을 다시 열고 선택을 검토하세요.";
@@ -88,6 +92,7 @@
 "Install the helper in Settings" = "설정에서 보조 프로그램 설치";
 "Installed app. Removal is limited to the exact reviewed targets." = "설치된 앱입니다. 검토한 정확한 대상만 제거합니다.";
 "Installers" = "설치 프로그램";
+"Invalid selection." = "잘못된 선택입니다.";
 "Inventory incomplete" = "목록 불완전";
 "Large files" = "큰 파일";
 "Large files and duplicates" = "대용량 및 중복 파일";
@@ -151,8 +156,8 @@
 "Quit the selected apps before uninstalling them." = "선택한 앱을 종료한 후 제거하세요.";
 "Quits the apps and permanently deletes selected data." = "앱을 종료하고 선택한 데이터를 영구 삭제합니다.";
 "Quits the apps and trashes selected data." = "앱을 종료하고 선택한 데이터를 휴지통으로 이동합니다.";
-"Reading apps…" = "앱을 읽는 중…";
-"Reading files…" = "파일 읽는 중…";
+"Reading apps" = "앱을 읽는 중";
+"Reading files" = "파일 읽는 중";
 "Recommended" = "추천";
 "Removal was canceled." = "제거가 취소되었습니다.";
 "Reopen the list and confirm deletion again." = "목록을 다시 열고 삭제를 확인하세요.";
@@ -178,6 +183,8 @@
 "Selected files" = "선택한 파일";
 "Selected files changed or are open. Review them again." = "선택한 파일이 변경되었거나 열려 있습니다. 다시 검토하세요.";
 "Selected files changed or are unavailable. Review your selection again." = "선택한 파일이 변경되었거나 사용할 수 없습니다. 선택 항목을 다시 검토하세요.";
+"Selected files changed. Review them again." = "선택한 파일이 변경되었습니다. 다시 검토하세요.";
+"Selection is not locked for removal." = "선택 항목이 제거할 준비가 되지 않았습니다.";
 "Shared data" = "공유 데이터";
 "Show files smaller than 100 MB" = "100 MB 미만 파일 표시";
 "Show smaller files" = "작은 파일 표시";
@@ -211,11 +218,13 @@
 "This folder and all its contents will be moved to Trash." = "이 폴더와 모든 내용이 휴지통으로 이동됩니다.";
 "This folder cannot be deleted here." = "이 폴더는 여기에서 삭제할 수 없습니다.";
 "This folder is empty." = "이 폴더는 비어 있습니다.";
+"This folder is unreadable. Its files were not added to the selection." = "이 폴더를 읽을 수 없습니다. 폴더의 파일은 선택에 추가되지 않았습니다.";
 "This permanently deletes only the selected app-data folders." = "선택한 앱 데이터 폴더만 영구적으로 삭제합니다.";
 "This permanently deletes only the selected app-data locations." = "선택한 앱 데이터 위치만 영구적으로 삭제합니다.";
 "This permanently deletes the file." = "이 파일을 영구적으로 삭제합니다.";
 "This permanently deletes the folder and all its contents." = "이 폴더와 모든 내용이 영구적으로 삭제됩니다.";
 "This permanently deletes the selected files." = "선택한 파일이 영구적으로 삭제됩니다.";
+"This selection expired. Review the files again." = "이 선택이 만료되었습니다. 파일을 다시 검토하세요.";
 "Uncertain ownership" = "소유 관계 불확실";
 "Uninstall" = "제거";
 "Uninstall %@?" = "%@을(를) 제거할까요?";
