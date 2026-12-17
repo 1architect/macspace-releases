@@ -45,18 +45,23 @@ enum DiskAppLifecycle {
     /// proceeds until every matching running application, including embedded apps, has ended.
     @MainActor
     static func quit(_ paths: [String], timeout: TimeInterval = 30, client: Client? = nil) async -> Bool {
+        await quitReporting(paths, timeout: timeout, client: client).ok
+    }
+
+    @MainActor
+    static func quitReporting(_ paths: [String], timeout: TimeInterval = 30, client: Client? = nil) async -> (ok: Bool, terminatedAny: Bool) {
         let client = client ?? .live
         let deadline = client.now().addingTimeInterval(timeout)
         var requested = Set<pid_t>()
         while true {
-            guard !Task.isCancelled else { return false }
+            guard !Task.isCancelled else { return (false, !requested.isEmpty) }
             let running = client.running().filter { process in paths.contains { belongs(process, to: $0) } }
-            if running.isEmpty { return true }
-            guard client.now() < deadline else { return false }
+            if running.isEmpty { return (true, !requested.isEmpty) }
+            guard client.now() < deadline else { return (false, !requested.isEmpty) }
             for process in running where requested.insert(process.pid).inserted {
-                guard client.terminate(process) else { return false }
+                guard client.terminate(process) else { return (false, true) }
             }
-            do { try await client.pause() } catch { return false }
+            do { try await client.pause() } catch { return (false, !requested.isEmpty) }
         }
     }
 }

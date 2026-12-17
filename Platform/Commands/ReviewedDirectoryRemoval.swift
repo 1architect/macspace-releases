@@ -146,7 +146,7 @@ public enum ReviewedDirectoryRemoval {
             roots.contains { root in FileReviewPolicy.isNormalizedAbsolutePath(root, allowTrailingSlash: false) && root != "/" && target.path.hasPrefix(root + "/") }
         }) else { throw Failure("", "Cleanup target is outside its allowed root") }
         let pinned = try roots.filter { root in targets.contains { $0.path.hasPrefix(root + "/") } }.map(CleanupRoot.init)
-        let plan = try prepareAuthorized(targets, home: FileManager.default.homeDirectoryForCurrentUser.path, uid: getuid())
+        let plan = try prepareAuthorized(targets, home: FileManager.default.homeDirectoryForCurrentUser.path, uid: getuid(), permitsOrphanedSockets: true)
         for root in pinned { try root.validate() }
         plan.cleanupRoots = pinned
         return plan
@@ -154,7 +154,7 @@ public enum ReviewedDirectoryRemoval {
 
     /// The helper must first authorize an exact ownership plan. This routine adds no path authorization;
     /// it pins that plan's files/directories and uses the same guarded, manifest-based deletion primitive.
-    public static func prepareAuthorized(_ targets: [Target], home: String, uid: uid_t) throws -> Plan {
+    public static func prepareAuthorized(_ targets: [Target], home: String, uid: uid_t, permitsOrphanedSockets: Bool = false) throws -> Plan {
         guard geteuid() == getuid(), getuid() == 0 || getuid() == uid,
               !targets.isEmpty, targets.count <= 4096,
               Set(targets.map(\.path)).count == targets.count else { throw Failure(home, "Invalid authorized removal plan") }
@@ -167,7 +167,7 @@ public enum ReviewedDirectoryRemoval {
             guard target.expected.uid == uid || (getuid() == 0 && target.expected.uid == 0) else {
                 throw Failure(target.path, "Authorized target has a different owner")
             }
-            let item = try Prepared(target, home: home, permitsSymbolicLinks: true, permitsOrphanedSockets: true, authorizedUID: uid)
+            let item = try Prepared(target, home: home, permitsSymbolicLinks: true, permitsOrphanedSockets: permitsOrphanedSockets, authorizedUID: uid)
             try item.preflight(entries: &entries)
             items.append(item)
         }

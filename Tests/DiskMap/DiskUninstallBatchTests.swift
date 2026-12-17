@@ -169,4 +169,95 @@ final class DiskUninstallBatchTests: DiskSecurityFixtureCase {
             }
         }
     }
+
+    func testFrameworkEmbeddedAppsClassifyAsExtraCopy() throws {
+        let home = "/private/tmp/framework-app-" + UUID().uuidString
+        defer { try? FileManager.default.removeItem(atPath: home) }
+        let updater = home + "/Developer/Build/Sparkle.framework/Versions/B/Updater.app"
+        try FileManager.default.createDirectory(atPath: updater + "/Contents", withIntermediateDirectories: true)
+        try (["CFBundleIdentifier": "org.sparkle-project.Sparkle.Updater", "CFBundleName": "Updater"] as NSDictionary)
+            .write(to: URL(fileURLWithPath: updater + "/Contents/Info.plist"))
+        let owner = try XCTUnwrap(AppOwner(path: updater))
+        let (classification, _) = AppOwnership.classification(owner, home: home, registered: [updater], candidates: [owner])
+        XCTAssertEqual(classification, .extraCopy)
+    }
+
+    private final class MockUninstallHelper: PrivilegedChannel, @unchecked Sendable {
+        let failingApp: String
+        private let lock = NSLock()
+        private var seen: [String] = []
+        var calledApps: [String] { lock.withLock { seen } }
+        init(failingApp: String) { self.failingApp = failingApp }
+        func perform(operation: String, arguments: [String: String]) async throws -> Data {
+            let app = arguments["app"] ?? ""
+            lock.withLock { seen.append(app) }
+            let result = app == failingApp
+                ? AppRemovalResult(removed: [], failures: [app: "Simulated failure"])
+                : AppRemovalResult(removed: [app], failures: [:])
+            return try JSONEncoder().encode(result)
+        }
+    }
+
+    private struct TestOptions: OptionStore {
+        func bool(_ id: String) -> Bool { false }
+        func string(_ id: String) -> String { "" }
+        func isBackgroundTaskEnabled(_ id: String) -> Bool { false }
+    }
+    private struct TestPermissions: PermissionChecker {
+        func status(of permission: Permission) -> PermissionStatus { .granted }
+    }
+
+    func testBatchUninstallReportsImmediateProgressAndContinuesPastSingleAppFailure() async throws {
+        let root = "/private/tmp/uninstall-continue-" + UUID().uuidString
+        defer { try? FileManager.default.removeItem(atPath: root) }
+        var owners: [AppOwner] = []
+        for name in ["Alpha", "Beta"] {
+            let path = root + "/" + name + ".app"
+            try FileManager.default.createDirectory(atPath: path + "/Contents", withIntermediateDirectories: true)
+            try (["CFBundleIdentifier": "org.fixture.batch." + name.lowercased(), "CFBundleName": name] as NSDictionary)
+                .write(to: URL(fileURLWithPath: path + "/Contents/Info.plist"))
+            owners.append(try XCTUnwrap(AppOwner(path: path)))
+        }
+        let home = FileManager.default.homeDirectoryForCurrentUser.path
+        let catalog = AppCatalog(owners: owners, registeredPaths: Set(owners.map(\.path)))
+        let resolver = OwnershipResolver(catalog: catalog)
+        var builtApps = DiskApplications(); builtApps.catalog = catalog; builtApps.catalogReadAt = Date()
+        builtApps.apps = owners.map { owner in
+            DiskApplication(owner: owner, bytes: 8192, dataPaths: [], removable: true, classification: .installedUser,
+                ownership: resolver.claims(for: owner, home: home),
+                plan: resolver.plan(for: owner, home: home))
+        }
+        let apps = builtApps
+        let plans = apps.apps.compactMap(DiskUninstallBatch.plan)
+        XCTAssertEqual(plans.count, 2)
+        let encoded = String(decoding: try JSONEncoder().encode(plans), as: UTF8.self)
+        let cache = URL(fileURLWithPath: root + "/cache.db")
+        let store = DiskStore(root: root, cache: cache, home: home)
+        let inventory = DiskInventory(loader: { _, _ in apps })
+        let module = DiskMapModule(store: store, inventory: inventory)
+        await module.setActive(true)
+        _ = await store.snapshot()
+        let helper = MockUninstallHelper(failingApp: plans[0].owner.path)
+        let manifest = ModuleManifest(id: "com.macspace.disk-map", name: "Apps and files", summary: "", version: "1", symbol: "internaldrive")
+        let context = ModuleContext(manifest: manifest, options: TestOptions(), permissions: TestPermissions(), privileged: helper, prefersTrash: false)
+        let request = ActionRequest(actionID: "uninstallSelected", parameters: ["plans": encoded, "trash": "0", "ids": Selection.parameter([])], moveToTrash: false)
+        let updates = LockedBox<[ActionProgress]>([])
+        let result = await module.perform(request, context: context) { update in
+            updates.withLock { $0.append(update) }
+        }
+        XCTAssertEqual(result.outcome, ActionResult.Outcome.needsAttention)
+        XCTAssertEqual(helper.calledApps, plans.map(\.owner.path), "Second app must still run after the first app fails")
+        let recorded = updates.withLock { $0 }
+        let fractions = recorded.compactMap(\.fraction)
+        XCTAssertGreaterThanOrEqual(fractions.count, 3, "Progress must begin immediately before helper completion")
+        XCTAssertTrue((fractions.first ?? 0) > 0 && (fractions.first ?? 1) < 0.25)
+        XCTAssertEqual(recorded.last?.finished, [plans[1].owner.path])
+    }
+}
+
+private final class LockedBox<Value>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value: Value
+    init(_ value: Value) { self.value = value }
+    func withLock<T>(_ body: (inout Value) -> T) -> T { lock.withLock { body(&value) } }
 }

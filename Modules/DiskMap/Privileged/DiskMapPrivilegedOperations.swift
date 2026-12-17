@@ -5,6 +5,9 @@ import MacSpacePlatform
 public struct AppRemovalResult: Codable, Sendable {
     public var removed: [String]
     public var failures: [String: String]
+    public init(removed: [String], failures: [String: String]) {
+        self.removed = removed; self.failures = failures
+    }
 }
 
 /// Executes only the exact reviewed plan. Missing, stale or expanded plans fail before any removal.
@@ -84,7 +87,7 @@ public enum AppRemovalExecutor {
                                                               modifiedSeconds: identity.modifiedSeconds, modifiedNanos: identity.modifiedNanos))
             }, home: home, uid: uid) : nil
             if let stopStartup { try stopStartup(plan.startupItems ?? []) }
-            else { try AppStartupItems.stop(plan.startupItems ?? [], uid: uid) }
+            else { try AppStartupItems.stop(plan.startupItems ?? [], uid: uid, owner: plan.owner) }
         } catch { return AppRemovalResult(removed: [], failures: [plan.owner.path: error.localizedDescription]) }
         // Data first, bundle last. Preflight verified every target before any side effect.
         for (index, target) in targets.enumerated() {

@@ -64,10 +64,14 @@ enum DiskUninstallBatch {
         let selected = plans.filter { ids.contains($0.owner.path) }
         return selected.isEmpty ? nil : selected
     }
-    static func validate(_ plans: [AppRemovalPlan], apps: DiskApplications, home: String, running: Set<String>) throws -> [DiskApplication] {
+    static func validate(_ plans: [AppRemovalPlan], apps: DiskApplications, home: String, running: Set<String>,
+                         progress: (@Sendable (Double) -> Void)? = nil) throws -> [DiskApplication] {
         guard let selected = resolve(plans, apps: apps) else { throw Failure.ownership }
         guard selected.allSatisfy({ !running.contains($0.owner.identifier) }) else { throw Failure.running }
-        for plan in plans where AppRemovalExecutor.validate(plan: plan, catalog: apps.catalog, home: home) != nil { throw Failure.ownership }
+        for (offset, plan) in plans.enumerated() {
+            if AppRemovalExecutor.validate(plan: plan, catalog: apps.catalog, home: home) != nil { throw Failure.ownership }
+            progress?(Double(offset + 1) / Double(plans.count))
+        }
         return selected
     }
 }

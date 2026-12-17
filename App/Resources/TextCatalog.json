@@ -6697,7 +6697,7 @@
     "key" : "App ownership changed. Reopen the app list and review it again.",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:494"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:497"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -8173,7 +8173,7 @@
     "key" : "Install the helper in Settings",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:506"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:513"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -8593,7 +8593,7 @@
     "key" : "Moved to Trash",
     "kind" : "Message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:568"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:585"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9773,7 +9773,7 @@
     "key" : "Select an app to uninstall.",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:496"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:499"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -9909,8 +9909,8 @@
       "Modules\/DiskMap\/Module\/DiskMapModule.swift:419",
       "Modules\/DiskMap\/Module\/DiskMapModule.swift:425",
       "Modules\/DiskMap\/Module\/DiskMapModule.swift:480",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:504",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:526",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:511",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:538",
       "App\/Registry\/ModuleHandle.swift:718"
     ],
     "table" : "DiskMap",
@@ -10152,9 +10152,9 @@
     "places" : [
       "Modules\/DiskMap\/Module\/Engine\/DiskAppDataRemoval.swift:15",
       "Modules\/DiskMap\/Module\/DiskMapModule.swift:484",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:515",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:537",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:542"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:523",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:551",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:556"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10173,7 +10173,7 @@
     "key" : "Some apps could not be uninstalled",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:563"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:580"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10479,7 +10479,7 @@
     "key" : "The selected apps are still in use. Finish saving or close them, then try again.",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:519"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:528"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10923,7 +10923,7 @@
     "key" : "Uninstalled",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:563"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:580"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10943,9 +10943,11 @@
     "kind" : "Message",
     "places" : [
       "Modules\/DiskMap\/Module\/Engine\/DiskAppDataRemoval.swift:164",
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:556",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskMapScreenBuilder.swift:205",
-      "Modules\/DiskMap\/Module\/Presentation\/DiskUninstallReview.swift:61"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:487",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:489",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:506",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:564",
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:577"
     ],
     "table" : "DiskMap",
     "translations" : {
@@ -10964,7 +10966,7 @@
     "key" : "Unknown action",
     "kind" : "Result message",
     "places" : [
-      "Modules\/DiskMap\/Module\/DiskMapModule.swift:564"
+      "Modules\/DiskMap\/Module\/DiskMapModule.swift:581"
     ],
     "table" : "DiskMap",
     "translations" : {

@@ -147,7 +147,8 @@ public enum AppOwnership {
             return (.protectedSystem, "Filesystem protection or immutable flags prevent ordinary removal.")
         }
         if !safeExisting(owner.path) { return (.extraCopy, "Unavailable or symbolic-link installation.") }
-        if owner.path.contains(".app/") || [home + "/Library/", "/Library/", "/private/var/", "/var/"].contains(where: owner.path.hasPrefix) {
+        if owner.path.contains(".app/") || owner.path.contains(".framework/") || owner.path.contains(".xcframework/")
+            || [home + "/Library/", "/Library/", "/private/var/", "/var/"].contains(where: owner.path.hasPrefix) {
             return (.extraCopy, "Embedded helper or app-data copy; not a standalone application.")
         }
         let inApplications = owner.path.hasPrefix("/Applications/") || owner.path.hasPrefix(home + "/Applications/")

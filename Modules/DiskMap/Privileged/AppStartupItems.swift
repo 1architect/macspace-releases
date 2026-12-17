@@ -71,20 +71,45 @@ public enum AppStartupItems {
 
     /// Verify the loaded job's executable before using its label. A forged plist must
     /// never let an app boot out an unrelated job. Missing jobs need no lifecycle work.
-    public static func stop(_ items: [AppStartupItem], uid: uid_t, runner: any CommandRunning = ProcessCommandRunner(defaultTimeout: 10)) throws {
+    public static func stop(_ items: [AppStartupItem], uid: uid_t, owner: AppOwner? = nil,
+                            runner: any CommandRunning = ProcessCommandRunner(defaultTimeout: 10)) throws {
         for item in items {
             guard AppFileIdentity(path: item.path) == item.identity,
                   AppFileIdentity(path: item.executable) == item.executableIdentity else { throw CocoaError(.fileReadUnknown) }
             for domain in item.system ? ["system"] : ["gui/\(uid)", "user/\(uid)"] {
                 let service = domain + "/" + item.label
-                let status = try runner.run("/bin/launchctl", ["print", service])
+                let status = try runLaunchctl(["print", service], runner: runner)
                 if status.exitCode == 113 || status.exitCode == 3 { continue }
                 guard status.exitCode == 0 else { throw failure(status, service: service) }
                 let lines = String(decoding: status.stdout, as: UTF8.self).split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
-                guard lines.contains("program = " + item.executable) else { throw CocoaError(.fileReadUnknown) }
-                let removed = try runner.run("/bin/launchctl", ["bootout", service])
+                guard matchesLoadedJob(lines, item: item, owner: owner) else { throw CocoaError(.fileReadUnknown) }
+                let removed = try runLaunchctl(["bootout", service], runner: runner)
                 guard removed.exitCode == 0 || removed.exitCode == 113 || removed.exitCode == 3 else { throw failure(removed, service: service) }
             }
+        }
+    }
+
+    private static func matchesLoadedJob(_ lines: [String], item: AppStartupItem, owner: AppOwner?) -> Bool {
+        if lines.contains("program = " + item.executable) { return true }
+        // ServiceManagement-managed embedded LoginItems/LaunchAgents omit `program =` in `launchctl print`
+        // and instead identify their owning bundle and team.
+        guard let owner, item.path.hasPrefix(owner.path + "/"),
+              lines.contains("managed_by = com.apple.xpc.ServiceManagement"),
+              lines.contains("parent bundle identifier = " + owner.identifier),
+              lines.contains(where: { $0 == "program identifier = " + item.label || $0.hasPrefix("program identifier = " + item.label + " ") }) else {
+            return false
+        }
+        if let team = owner.team, let teamLine = lines.first(where: { $0.hasPrefix("\"team-identifier\" => ") }) {
+            return teamLine == "\"team-identifier\" => \"\(team)\""
+        }
+        return true
+    }
+
+    private static func runLaunchctl(_ arguments: [String], runner: any CommandRunning) throws -> CommandResult {
+        do {
+            return try runner.run("/bin/launchctl", arguments)
+        } catch CommandRunnerError.nonZeroExit(_, _, let code, let stderr) {
+            return CommandResult(stdout: Data(), stderr: Data(stderr.utf8), exitCode: code)
         }
     }
 

@@ -108,4 +108,63 @@ final class DiskStartupItemsTests: DiskSecurityFixtureCase {
             XCTAssertFalse(runner.calls.contains { $0.first == "bootout" })
         }
     }
+
+    private final class ThrowingRunner: CommandRunning, @unchecked Sendable {
+        var calls: [[String]] = []
+        var printCode: Int32 = 113
+        var printStdout = ""
+        var bootoutCode: Int32 = 0
+        func run(_ executable: String, _ arguments: [String]) throws -> CommandResult {
+            calls.append(arguments)
+            let code = arguments.first == "print" ? printCode : bootoutCode
+            if code != 0 {
+                throw CommandRunnerError.nonZeroExit(executable: executable, arguments: arguments, code: code, stderr: "Could not find service")
+            }
+            return CommandResult(stdout: Data(printStdout.utf8), stderr: Data(), exitCode: 0)
+        }
+    }
+
+    func testStopHandlesThrowingProcessCommandRunnerExit113And3AndServiceManagementJobs() throws {
+        try fixture { home, owner, catalog in
+            let helper = owner.path + "/Contents/Library/LoginItems/Helper.app/Contents"
+            try FileManager.default.createDirectory(atPath: helper + "/MacOS", withIntermediateDirectories: true)
+            try (["CFBundleIdentifier": "org.fixture.example.login", "CFBundleExecutable": "Helper"] as NSDictionary)
+                .write(to: URL(fileURLWithPath: helper + "/Info.plist"))
+            try Data([1]).write(to: URL(fileURLWithPath: helper + "/MacOS/Helper"))
+            let items = AppStartupItems.discover(owner: owner, catalog: catalog, home: home, systemLibrary: home + "/SystemLibrary")
+            let loginItem = try XCTUnwrap(items.first { $0.label == "org.fixture.example.login" })
+
+            // Real ProcessCommandRunner throws nonZeroExit(113/3) when a service is not loaded.
+            let runner = ThrowingRunner()
+            for missingCode in [Int32(113), Int32(3)] {
+                runner.calls = []; runner.printCode = missingCode
+                try AppStartupItems.stop(items, uid: 502, owner: owner, runner: runner)
+                XCTAssertFalse(runner.calls.contains { $0.first == "bootout" })
+            }
+
+            // Unexpected launchctl errors must still fail the uninstall.
+            runner.calls = []; runner.printCode = 1
+            XCTAssertThrowsError(try AppStartupItems.stop([loginItem], uid: 502, owner: owner, runner: runner))
+
+            // ServiceManagement-managed embedded jobs report parent bundle identifier instead of `program =`.
+            runner.calls = []; runner.printCode = 0; runner.bootoutCode = 113
+            runner.printStdout = """
+            \tmanaged_by = com.apple.xpc.ServiceManagement
+            \tprogram identifier = org.fixture.example.login (mode: 1)
+            \tparent bundle identifier = org.fixture.example
+            """
+            try AppStartupItems.stop([loginItem], uid: 502, owner: owner, runner: runner)
+            XCTAssertEqual(runner.calls.filter { $0.first == "bootout" }.count, 2)
+
+            // A different parent bundle identifier must be rejected.
+            runner.calls = []
+            runner.printStdout = """
+            \tmanaged_by = com.apple.xpc.ServiceManagement
+            \tprogram identifier = org.fixture.example.login (mode: 1)
+            \tparent bundle identifier = org.other.app
+            """
+            XCTAssertThrowsError(try AppStartupItems.stop([loginItem], uid: 502, owner: owner, runner: runner))
+            XCTAssertFalse(runner.calls.contains { $0.first == "bootout" })
+        }
+    }
 }

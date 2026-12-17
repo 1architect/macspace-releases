@@ -484,7 +484,10 @@ public struct DiskMapModule: MacSpaceModule, ModulePresentationReading {
                                   message: removal.failures.isEmpty ? loc("Freed selected files") : loc("Some app data could not be removed"),
                                   details: removal.failures, removedBytes: removal.removedBytes)
         case "uninstall", "uninstallSelected":
-            let apps = await inventory.read(index, force: true)
+            progress(.init(fraction: 0.02, message: loc("Uninstalling")))
+            let apps = await inventory.read(index, force: true, progress: { fraction in
+                progress(.init(fraction: 0.02 + 0.18 * fraction, message: loc("Uninstalling")))
+            })
             let reviewedPlans: [AppRemovalPlan]
             if request.actionID == "uninstall", let text = request.parameters["plan"], text.utf8.count <= 1_048_576,
                let plan = try? JSONDecoder().decode(AppRemovalPlan.self, from: Data(text.utf8)),
@@ -495,10 +498,14 @@ public struct DiskMapModule: MacSpaceModule, ModulePresentationReading {
             guard let plans = DiskUninstallBatch.selectedPlans(reviewedPlans, parameters: request.parameters) else {
                 return .failed(loc("Select an app to uninstall."))
             }
+            let home = FileManager.default.homeDirectoryForCurrentUser.path
             let selectedApps: [DiskApplication]
             do {
-                selectedApps = try DiskUninstallBatch.validate(plans, apps: apps, home: FileManager.default.homeDirectoryForCurrentUser.path,
-                    running: [])
+                selectedApps = try await Task.detached(priority: .userInitiated) {
+                    try DiskUninstallBatch.validate(plans, apps: apps, home: home, running: [], progress: { fraction in
+                        progress(.init(fraction: 0.20 + 0.15 * fraction, message: loc("Uninstalling")))
+                    })
+                }.value
             }
             catch {
                 return .init(outcome: .needsAttention, message: loc("Selected cleanup items changed. Review your selection again."), refresh: true)
@@ -507,7 +514,8 @@ public struct DiskMapModule: MacSpaceModule, ModulePresentationReading {
             var selected = Set(Selection.ids(request.parameters["ids"]))
             if request.parameters["selectApps"] == "1" { selected.subtract(reviewedPlans.map { $0.owner.path }) }
             guard selected.count <= 32 else { return .failed(DiskAppDataRemoval.Failure.tooMany.localizedDescription) }
-            let dataShare = selected.isEmpty ? 0.0 : 0.7
+            let dataStart = 0.35
+            let dataEnd = selected.isEmpty ? dataStart : 0.60
             let candidates = DiskUninstallBatch.dataCandidates(selectedApps, apps: apps)
             let original: [DiskAppDataRemoval.Target]
             do { original = try DiskAppDataRemoval.resolveReviewedIDs(selected, candidates: candidates) }
@@ -515,22 +523,28 @@ public struct DiskMapModule: MacSpaceModule, ModulePresentationReading {
                 return .init(outcome: .needsAttention, message: loc("Some app data could not be removed"),
                              details: [error.localizedDescription], refresh: true)
             }
-            guard await DiskAppLifecycle.quit(selectedApps.map { $0.owner.path }) else {
+            let quit = await DiskAppLifecycle.quitReporting(selectedApps.map { $0.owner.path })
+            guard quit.ok else {
                 return .failed(loc("The selected apps are still in use. Finish saving or close them, then try again."))
             }
-            // Quitting can run an updater or rewrite startup metadata. Recheck the frozen
-            // bundle/lifecycle plans before any optional user data is touched.
-            do {
-                _ = try DiskUninstallBatch.validate(plans, apps: apps, home: FileManager.default.homeDirectoryForCurrentUser.path, running: [])
-            } catch {
-                return .init(outcome: .needsAttention, message: loc("Selected cleanup items changed. Review your selection again."), refresh: true)
+            if quit.terminatedAny {
+                // Quitting can run an updater or rewrite startup metadata. Recheck the frozen
+                // bundle/lifecycle plans before any optional user data is touched.
+                do {
+                    _ = try await Task.detached(priority: .userInitiated) {
+                        try DiskUninstallBatch.validate(plans, apps: apps, home: home, running: [])
+                    }.value
+                } catch {
+                    return .init(outcome: .needsAttention, message: loc("Selected cleanup items changed. Review your selection again."), refresh: true)
+                }
             }
             let dataRemoval: DiskAppDataRemoval.Result
             do {
-                let current = try DiskAppDataRemoval.refreshedAfterQuitting(original, home: FileManager.default.homeDirectoryForCurrentUser.path)
+                let current = try DiskAppDataRemoval.refreshedAfterQuitting(original, home: home)
                 dataRemoval = try DiskAppDataRemoval.remove(ids: Set(current.map(\.id)), candidates: current, moveToTrash: moveToTrash,
                     progress: { update in
-                        var mapped = update; mapped.fraction = (update.fraction ?? 0) * dataShare
+                        var mapped = update
+                        mapped.fraction = dataStart + (dataEnd - dataStart) * (update.fraction ?? 0)
                         progress(mapped)
                     })
             } catch {
@@ -543,21 +557,24 @@ public struct DiskMapModule: MacSpaceModule, ModulePresentationReading {
                 break
             }
             var failures: [String] = [], finished = original.map(\.id)
+            let appSpan = 0.98 - dataEnd
             for (offset, plan) in plans.enumerated() {
+                let stepStart = dataEnd + appSpan * Double(offset) / Double(plans.count)
+                let stepEnd = dataEnd + appSpan * Double(offset + 1) / Double(plans.count)
+                progress(.init(fraction: stepStart, message: loc("Uninstalling"), finished: finished))
                 do {
                     try await DiskLoginItems.remove(for: plan.owner)
                     // Every app was preflighted before data removal; the helper revalidates each frozen bundle again.
                     let removal = try await helper.perform(AppRemovalResult.self, operation: DiskMapPrivilegedOperations.uninstall,
                         arguments: ["app": plan.owner.path, "identifier": plan.owner.identifier, "plan": try plan.encoded()])
                     await store.mark((removal.removed + Array(removal.failures.keys)).map { DiskApplications.measuredPath($0, index: index) }, recursive: true)
-                    failures += removal.failures.sorted { $0.key < $1.key }.map { $0.key + ": " + $0.value }
-                    if !failures.isEmpty { break }
-                    finished.append(plan.owner.path)
-                    progress(.init(fraction: dataShare + (1 - dataShare) * Double(offset + 1) / Double(plans.count), message: loc("Uninstalling"), finished: finished))
+                    let appFailures = removal.failures.sorted { $0.key < $1.key }.map { $0.key + ": " + $0.value }
+                    if appFailures.isEmpty { finished.append(plan.owner.path) }
+                    else { failures += appFailures }
                 } catch {
                     failures.append(plan.owner.path + ": " + error.localizedDescription)
-                    break
                 }
+                progress(.init(fraction: stepEnd, message: loc("Uninstalling"), finished: finished))
             }
             result = ActionResult(outcome: failures.isEmpty ? .succeeded : .needsAttention,
                 message: failures.isEmpty ? loc("Uninstalled") : loc("Some apps could not be uninstalled"), details: failures)

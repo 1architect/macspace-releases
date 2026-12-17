@@ -120,7 +120,7 @@ struct DiskApplications: Sendable {
         guard index.inventoryAuthoritative == true || index.appPaths != nil && index.knownBundleIdentifiers != nil else { return previous ?? DiskApplications() }
         let home = FileManager.default.homeDirectoryForCurrentUser.path
         var result: DiskApplications
-        if let previous, previous.catalogRevision == index.catalogRevision {
+        if let previous, let revision = previous.catalogRevision, revision == index.catalogRevision {
             // Byte revisions do not force signature verification or ownership discovery.
             result = previous
         } else {
